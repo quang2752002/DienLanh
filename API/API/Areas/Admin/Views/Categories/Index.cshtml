@@ -1,0 +1,106 @@
+@model IEnumerable<CategoryDto>
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục Thiết Bị (Area Admin)";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Danh Mục Dịch Vụ & Thiết Bị</h4>
+        <p class="text-muted small mb-0">Phân loại các thiết bị điện lạnh (Area Admin &bull; Role: Admin)</p>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm" id="btnNewCategory">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Danh Mục Mới
+    </button>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-grid text-primary me-2"></i>Danh Sách Danh Mục (@Model.Count() mục)
+        </h5>
+        <span class="badge bg-light text-muted border">AJAX CRUD</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle" id="categoriesTable">
+            <thead>
+                <tr>
+                    <th style="width: 70px;">Mã</th>
+                    <th>Tên Danh Mục</th>
+                    <th>Mô Tả Chi Tiết</th>
+                    <th>Trạng Thái</th>
+                    <th class="text-end" style="width: 120px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr id="cat-row-@c.Id">
+                        <td><span class="badge bg-light text-dark border">#@c.Id</span></td>
+                        <td class="fw-bold text-dark">@c.Name</td>
+                        <td class="small text-muted">@c.Description</td>
+                        <td>
+                            @if (c.IsActive)
+                            {
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                    <i class="bi bi-check-circle me-1"></i>Đang hiển thị
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
+                                    <i class="bi bi-dash-circle me-1"></i>Tạm ẩn
+                                </span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-action btn-outline-primary btn-edit-category me-1" data-id="@c.Id" title="Sửa danh mục">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button type="button" class="btn btn-action btn-outline-danger btn-delete-category" data-id="@c.Id" title="Xóa danh mục">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm / Sửa Category (AJAX) -->
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-primary text-white p-3">
+                <h5 class="modal-title fw-bold" id="categoryModalLabel">Thêm Danh Mục Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="categoryModalForm">
+                <input type="hidden" id="catFormId" />
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên danh mục <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="catFormName" placeholder="Ví dụ: Máy Lạnh & Điều Hòa" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mô tả ngắn</label>
+                        <textarea class="form-control" id="catFormDescription" rows="3" placeholder="Mô tả các dịch vụ thuộc nhóm thiết bị này..."></textarea>
+                    </div>
+
+                    <div class="form-check form-switch mt-3">
+                        <input class="form-check-input" type="checkbox" id="catFormIsActive" checked />
+                        <label class="form-check-label fw-semibold" for="catFormIsActive">Kích hoạt hiển thị</label>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold px-4 shadow-sm">
+                        <i class="bi bi-save me-1"></i> Lưu Danh Mục
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

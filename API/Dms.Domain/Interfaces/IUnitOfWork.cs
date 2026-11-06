@@ -9,6 +9,7 @@ namespace Dms.Domain.Interfaces
         IGenericRepository<SystemSetting> SystemSettings { get; }
         IGenericRepository<Repair> Repairs { get; }
         IGenericRepository<RepairBooking> RepairBookings { get; }
+        IGenericRepository<Slide> Slides { get; }
         Task<int> CompleteAsync();
     }
 }

@@ -1,0 +1,268 @@
+@model RepairBookingDto?
+@inject Dms.Application.Interfaces.ISystemSettingService SettingService
+@{
+    ViewData["Title"] = "Đặt Lịch Sửa Chữa & Bảo Dưỡng Điện Lạnh Tại Nhà - DMS";
+    ViewData["MetaDescription"] = "Đăng ký đặt lịch sửa chữa, bảo dưỡng máy lạnh, tủ lạnh, máy giặt tận nhà. Kỹ thuật viên DMS có mặt sau 30 phút, kiểm tra miễn phí, báo giá trước.";
+
+    var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
+    var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
+    int selectedRepairId = ViewBag.SelectedRepairId is int sId ? sId : 0;
+    string customerName = ViewBag.CustomerName as string ?? Model?.CustomerName ?? "";
+    string phoneNumber = ViewBag.PhoneNumber as string ?? Model?.PhoneNumber ?? "";
+    string notes = ViewBag.Notes as string ?? Model?.Notes ?? "";
+
+    var hotline = await SettingService.GetValueAsync(SystemSettingKeys.Hotline, "0909 123 456");
+    var address = await SettingService.GetValueAsync(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, Q.7, TP.HCM");
+    var workingHours = await SettingService.GetValueAsync(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
+    var email = await SettingService.GetValueAsync(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
+    var hotlineRaw = hotline.Replace(" ", "");
+}
+
+<!-- Page Header Banner -->
+<div class="bg-dark text-white py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+    <div class="container py-4">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-white-50 text-decoration-none"><i class="bi bi-house-door me-1"></i>Trang chủ</a></li>
+                <li class="breadcrumb-item active text-white" aria-current="page">Đặt Lịch Sửa Chữa</li>
+            </ol>
+        </nav>
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold mb-3">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> Phục Vụ Tận Nơi 24/7
+                </span>
+                <h1 class="fw-bold display-6 mb-2">Đăng Ký Đặt Lịch Sửa Chữa & Bảo Dưỡng</h1>
+                <p class="text-white-50 fs-6 mb-0">Kỹ thuật viên có mặt sau 30 phút • Kiểm tra lỗi miễn phí • Báo giá công khai trước khi sửa</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <div class="d-inline-flex align-items-center gap-3 bg-white bg-opacity-10 px-4 py-3 rounded-4 backdrop-blur">
+                    <i class="bi bi-headset text-warning fs-1"></i>
+                    <div class="text-start">
+                        <small class="text-white-50 d-block">Tổng đài tiếp nhận khẩn cấp</small>
+                        <a href="tel:@hotlineRaw" class="text-white fw-bold fs-5 text-decoration-none">@hotline</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Form Section -->
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Booking Form Column -->
+        <div class="col-lg-8">
+            <div class="card border-0 rounded-4 shadow-sm bg-white p-4 p-md-5">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+                    <div class="bg-primary text-white rounded-3 p-3 d-flex align-items-center justify-content-center shadow-sm" style="width: 52px; height: 52px;">
+                        <i class="bi bi-calendar2-check-fill fs-3"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0 text-dark">Phiếu Đăng Ký Dịch Vụ</h4>
+                        <small class="text-secondary">Vui lòng điền thông tin bên dưới, nhân viên kỹ thuật sẽ gọi lại xác nhận ngay</small>
+                    </div>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+                {
+                    <div class="alert alert-danger rounded-3 shadow-sm border-0 d-flex align-items-center gap-2 mb-4">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <div>
+                            @foreach (var error in ViewData.ModelState[string.Empty]!.Errors)
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <form asp-action="Index" method="post" id="pageBookingForm">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Service Selection -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark">
+                            1. Thiết bị / Dịch vụ bạn cần sửa chữa <span class="text-danger">*</span>
+                        </label>
+                        <select name="RepairId" id="pageBookingRepairId" class="form-select form-select-lg rounded-3 border-secondary-subtle" required>
+                            <option value="">-- Chọn dịch vụ cần bảo dưỡng / sửa chữa --</option>
+                            @foreach (var cat in categories)
+                            {
+                                var catRepairs = repairs.Where(r => r.CategoryId == cat.Id).ToList();
+                                if (catRepairs.Any())
+                                {
+                                    <optgroup label="@cat.Name">
+                                        @foreach (var r in catRepairs)
+                                        {
+                                            <option value="@r.Id" selected="@(selectedRepairId == r.Id ? "selected" : null)">
+                                                @r.Name
+                                            </option>
+                                        }
+                                    </optgroup>
+                                }
+                            }
+                            @{
+                                var otherList = repairs.Where(r => !r.CategoryId.HasValue || !categories.Any(c => c.Id == r.CategoryId.Value)).ToList();
+                                if (otherList.Any())
+                                {
+                                    <optgroup label="Dịch Vụ Khác">
+                                        @foreach (var r in otherList)
+                                        {
+                                            <option value="@r.Id" selected="@(selectedRepairId == r.Id ? "selected" : null)">
+                                                @r.Name
+                                            </option>
+                                        }
+                                    </optgroup>
+                                }
+                            }
+                        </select>
+                        <div class="form-text">Nếu không thấy đúng pan bệnh, hãy chọn dịch vụ gần nhất và ghi chú chi tiết ở phần bên dưới.</div>
+                    </div>
+
+                    <!-- Customer Name & Phone Number -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">
+                                2. Họ và tên của bạn <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-secondary-subtle border-end-0">
+                                    <i class="bi bi-person text-secondary"></i>
+                                </span>
+                                <input type="text" name="CustomerName" id="pageBookingCustomerName" class="form-control rounded-end-3 border-secondary-subtle" 
+                                       value="@customerName" placeholder="Ví dụ: Anh Nam, Chị Lan..." required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-dark">
+                                3. Số điện thoại liên hệ <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-secondary-subtle border-end-0">
+                                    <i class="bi bi-telephone text-secondary"></i>
+                                </span>
+                                <input type="tel" name="PhoneNumber" id="pageBookingPhoneNumber" class="form-control rounded-end-3 border-secondary-subtle" 
+                                       value="@phoneNumber" placeholder="0909 xxx xxx" required />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desired Date & Time -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark">
+                            4. Ngày và giờ hẹn mong muốn thợ tới
+                        </label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-light border-secondary-subtle border-end-0">
+                                <i class="bi bi-clock text-secondary"></i>
+                            </span>
+                            <input type="datetime-local" name="BookingDate" id="pageBookingDate" class="form-control rounded-end-3 border-secondary-subtle" 
+                                   value="@(Model?.BookingDate != null && Model.BookingDate != default ? Model.BookingDate.ToString("yyyy-MM-ddTHH:mm") : "")" />
+                        </div>
+                        <div class="form-text">Để trống nếu bạn muốn kỹ thuật viên đến kiểm tra ngay trong vòng 30 phút.</div>
+                    </div>
+
+                    <!-- Address & Notes -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark">
+                            5. Địa chỉ nhà & Mô tả tình trạng máy
+                        </label>
+                        <textarea name="Notes" id="pageBookingNotes" class="form-control rounded-3 border-secondary-subtle" rows="3" 
+                                  placeholder="Ví dụ: Số 123 đường Nguyễn Thị Thập, P. Tân Hưng, Q.7. Máy lạnh Daikin chảy nước nhiều ở cục lạnh, bật không mát...">@notes</textarea>
+                    </div>
+
+                    <!-- Commitments Banner -->
+                    <div class="p-3 rounded-4 bg-light border mb-4">
+                        <div class="row g-2 text-secondary small">
+                            <div class="col-sm-4 d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                                <span>Linh kiện chính hãng 100%</span>
+                            </div>
+                            <div class="col-sm-4 d-flex align-items-center gap-2">
+                                <i class="bi bi-shield-check text-primary fs-5"></i>
+                                <span>Bảo hành 6 - 12 tháng</span>
+                            </div>
+                            <div class="col-sm-4 d-flex align-items-center gap-2">
+                                <i class="bi bi-cash-stack text-warning fs-5"></i>
+                                <span>Không phụ phí phát sinh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="btnSubmitPageBooking" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold py-3 shadow">
+                        <i class="bi bi-send-check-fill me-2"></i> Xác Nhận Đặt Lịch Sửa Chữa
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sidebar Info & Support Column -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px; z-index: 5;">
+                <!-- 4 Steps Flow Card -->
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4 mb-4">
+                    <h5 class="fw-bold mb-3 pb-2 border-bottom text-dark">
+                        <i class="bi bi-diagram-3-fill text-primary me-2"></i>Quy Trình Phục Vụ
+                    </h5>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex gap-3">
+                            <div class="bg-primary-subtle text-primary fw-bold rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">1</div>
+                            <div>
+                                <div class="fw-bold small">Tiếp nhận yêu cầu</div>
+                                <small class="text-secondary">Gửi thông tin qua form hoặc gọi hotline</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-primary-subtle text-primary fw-bold rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">2</div>
+                            <div>
+                                <div class="fw-bold small">Xác nhận trong 15-30 phút</div>
+                                <small class="text-secondary">Kỹ thuật viên liên hệ tư vấn sơ bộ</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-primary-subtle text-primary fw-bold rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">3</div>
+                            <div>
+                                <div class="fw-bold small">Kiểm tra & Báo giá tại chỗ</div>
+                                <small class="text-secondary">Khám đúng bệnh, báo đúng giá niêm yết</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="bg-primary-subtle text-primary fw-bold rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 32px; height: 32px;">4</div>
+                            <div>
+                                <div class="fw-bold small">Bàn giao & Viết phiếu bảo hành</div>
+                                <small class="text-secondary">Chạy thử ổn định, xuất hóa đơn & tem bảo hành</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact Card -->
+                <div class="card border-0 rounded-4 shadow-sm bg-dark text-white p-4 mb-4 text-center">
+                    <div class="small text-white-50 mb-1 text-uppercase fw-semibold">Hỗ Trợ Khẩn Cấp 24/7</div>
+                    <h3 class="fw-bold text-danger mb-2">
+                        <a href="tel:@hotlineRaw" class="text-danger text-decoration-none">@hotline</a>
+                    </h3>
+                    <p class="small text-white-50 mb-3">Gọi ngay nếu máy lạnh xì gas nồng nặc, máy giặt chạm điện hoặc tủ lạnh có khói khét.</p>
+                    <a href="tel:@hotlineRaw" class="btn btn-outline-light rounded-pill w-100 py-2 fw-semibold">
+                        <i class="bi bi-telephone-outbound-fill text-danger me-2"></i> Gọi Điện Trực Tiếp
+                    </a>
+                </div>
+
+                <!-- Office info Card -->
+                <div class="card border-0 rounded-4 shadow-sm bg-white p-4">
+                    <h6 class="fw-bold mb-3 text-dark text-uppercase small">
+                        <i class="bi bi-geo-alt-fill text-primary me-2"></i>Thông Tin Trung Tâm
+                    </h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary mb-0">
+                        <li><i class="bi bi-building me-2 text-primary"></i> Trụ sở: @address</li>
+                        <li><i class="bi bi-clock me-2 text-primary"></i> Giờ làm: @workingHours</li>
+                        <li><i class="bi bi-envelope me-2 text-primary"></i> Email: @email</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

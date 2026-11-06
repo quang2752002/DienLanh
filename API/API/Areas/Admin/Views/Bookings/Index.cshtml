@@ -1,0 +1,184 @@
+@model IEnumerable<RepairBookingDto>
+@{
+    ViewData["Title"] = "Quản Lý Đặt Lịch Sửa Chữa (Area Admin)";
+    var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
+}
+
+<!-- Filters Bar -->
+<div class="card p-3 rounded-4 border-0 shadow-sm mb-4 bg-white">
+    <div class="row g-3 align-items-center">
+        <!-- Search Input -->
+        <div class="col-md-5">
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" class="form-control border-start-0" id="bookingSearchInput" placeholder="Tìm kiếm theo tên khách hàng, số điện thoại..." />
+            </div>
+        </div>
+
+        <!-- Status Filter Select -->
+        <div class="col-md-4">
+            <select class="form-select" id="bookingStatusFilter">
+                <option value="all">-- Tất Cả Trạng Thái (@Model.Count()) --</option>
+                <option value="Pending">Chờ xử lý (@Model.Count(b => b.Status == "Pending"))</option>
+                <option value="Confirmed">Đã xác nhận (@Model.Count(b => b.Status == "Confirmed"))</option>
+                <option value="Completed">Đã hoàn thành (@Model.Count(b => b.Status == "Completed"))</option>
+                <option value="Cancelled">Đã hủy (@Model.Count(b => b.Status == "Cancelled"))</option>
+            </select>
+        </div>
+
+        <!-- Add Booking Button -->
+        <div class="col-md-3 text-md-end">
+            <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm w-100 w-md-auto" data-bs-toggle="modal" data-bs-target="#adminNewBookingModal">
+                <i class="bi bi-plus-circle me-1"></i> Thêm Lịch Hẹn Mới
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bookings Table Card -->
+<div class="table-card">
+    <div class="table-card-header">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-calendar2-range text-primary me-2"></i>Danh Sách Đặt Lịch (@Model.Count() đơn)
+        </h5>
+        <span class="badge bg-light text-muted border">Area Admin &bull; AJAX Live Update</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle" id="adminBookingsTable">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Khách Hàng</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Dịch Vụ Yêu Cầu</th>
+                    <th>Ngày Hẹn</th>
+                    <th>Ghi Chú</th>
+                    <th>Trạng Thái (Đổi Trực Tiếp)</th>
+                    <th class="text-end">Hành Động</th>
+                </tr>
+            </thead>
+            <tbody id="bookingTableBody">
+                @foreach (var b in Model)
+                {
+                    <tr id="booking-row-@b.Id" data-status="@b.Status">
+                        <td><span class="badge bg-light text-dark border">#@b.Id</span></td>
+                        <td class="col-customer fw-semibold">@b.CustomerName</td>
+                        <td class="col-phone small text-muted"><i class="bi bi-telephone me-1"></i>@b.PhoneNumber</td>
+                        <td class="small">@(string.IsNullOrEmpty(b.RepairName) ? "Dịch vụ điện lạnh" : b.RepairName)</td>
+                        <td class="small">@b.BookingDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="small text-secondary" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="@b.Notes">
+                            @(string.IsNullOrEmpty(b.Notes) ? "-" : b.Notes)
+                        </td>
+                        <td>
+                            <select class="form-select form-select-sm fw-semibold booking-status-select @(b.Status switch { "Pending" => "bg-warning-subtle text-warning-emphasis border-warning", "Confirmed" => "bg-info-subtle text-info-emphasis border-info", "Completed" => "bg-success-subtle text-success-emphasis border-success", _ => "bg-secondary-subtle text-secondary-emphasis border-secondary" })" 
+                                    data-id="@b.Id" data-current="@b.Status">
+                                <option value="Pending" selected="@(b.Status == "Pending")">Chờ xử lý</option>
+                                <option value="Confirmed" selected="@(b.Status == "Confirmed")">Đã xác nhận</option>
+                                <option value="Completed" selected="@(b.Status == "Completed")">Hoàn thành</option>
+                                <option value="Cancelled" selected="@(b.Status == "Cancelled")">Đã hủy</option>
+                            </select>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-action btn-outline-primary btn-view-booking me-1" data-id="@b.Id" title="Xem chi tiết">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button type="button" class="btn btn-action btn-outline-danger btn-delete-booking" data-id="@b.Id" title="Xóa lịch hẹn">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm Mới Lịch Hẹn (Admin) -->
+<div class="modal fade" id="adminNewBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold"><i class="bi bi-calendar-plus me-2"></i>Thêm Lịch Hẹn Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="adminBookingCreateForm" onsubmit="event.preventDefault(); const p={repairId:parseInt(this.rId.value),customerName:this.cName.value,phoneNumber:this.cPhone.value,bookingDate:this.bDate.value?new Date(this.bDate.value).toISOString():new Date().toISOString(),notes:this.notes.value,status:this.status.value}; DMS.bookings.create(p).then(()=>{ DMS.notify.toast('success', 'Đã thêm lịch hẹn!'); bootstrap.Modal.getInstance(document.getElementById('adminNewBookingModal')).hide(); setTimeout(()=>window.location.reload(), 500); }).catch(e=>DMS.notify.error('Lỗi', e.message));">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Chọn Dịch Vụ <span class="text-danger">*</span></label>
+                        <select name="rId" class="form-select" required>
+                            @foreach (var r in repairs)
+                            {
+                                <option value="@r.Id">@r.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Họ tên khách hàng <span class="text-danger">*</span></label>
+                            <input type="text" name="cName" class="form-control" placeholder="Nguyễn Văn A" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" name="cPhone" class="form-control" placeholder="0909 xxx xxx" required />
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ngày hẹn sửa chữa</label>
+                            <input type="datetime-local" name="bDate" class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Trạng thái ban đầu</label>
+                            <select name="status" class="form-select">
+                                <option value="Pending">Chờ xử lý</option>
+                                <option value="Confirmed">Đã xác nhận</option>
+                                <option value="Completed">Hoàn thành</option>
+                                <option value="Cancelled">Đã hủy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ghi chú địa chỉ & lỗi</label>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="Địa chỉ nhà, tình trạng thiết bị..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold"><i class="bi bi-save me-1"></i> Lưu Lịch Hẹn</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Chi Tiết Lịch Hẹn -->
+<div class="modal fade" id="viewBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Chi Tiết Lịch Hẹn <span id="viewBookingId" class="text-primary"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted small">Trạng thái:</span>
+                    <div id="viewStatusBadge"></div>
+                </div>
+                <div class="d-flex flex-column gap-2 small">
+                    <div><strong>Khách hàng:</strong> <span id="viewCustomerName"></span></div>
+                    <div><strong>Số điện thoại:</strong> <span id="viewPhoneNumber"></span></div>
+                    <div><strong>Dịch vụ:</strong> <span id="viewRepairName"></span></div>
+                    <div><strong>Ngày hẹn:</strong> <span id="viewBookingDate"></span></div>
+                    <div class="mt-2 p-3 bg-light rounded-3">
+                        <strong>Ghi chú chi tiết:</strong>
+                        <p id="viewNotes" class="mb-0 text-secondary mt-1"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light p-2">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

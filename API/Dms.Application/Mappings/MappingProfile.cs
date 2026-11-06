@@ -55,6 +55,7 @@ namespace Dms.Application.Mappings
 
             #region SystemSetting Mappings
             CreateMap<SystemSetting, SystemSettingDto>().ReverseMap();
+            CreateMap<Slide, SlideDto>().ReverseMap();
             #endregion
 
 

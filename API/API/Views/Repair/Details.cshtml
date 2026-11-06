@@ -1,0 +1,388 @@
+@model RepairDto
+@{
+    var title = $"{Model.Name} - Báo Giá & Dịch Vụ Uy Tín | DMS Điện Lạnh";
+    ViewData["Title"] = title;
+    var metaDescription = !string.IsNullOrEmpty(Model.Description) 
+        ? Model.Description 
+        : $"Dịch vụ {Model.Name} uy tín, chuyên nghiệp tại Hà Nội & TP.HCM. Kỹ thuật viên có mặt sau 30 phút, linh kiện chính hãng, bảo hành 6 - 12 tháng.";
+    ViewData["MetaDescription"] = metaDescription;
+    ViewData["MetaKeywords"] = $"{Model.Name}, dịch vụ {Model.Name}, sửa {Model.Name}, bảo dưỡng {Model.Name}, thợ điện lạnh uy tín";
+    
+    var slugUrl = !string.IsNullOrEmpty(Model.Slug) ? Model.Slug : Model.Id.ToString();
+    var canonicalUrl = ViewBag.CanonicalUrl as string ?? $"{Context.Request.Scheme}://{Context.Request.Host}/repair/{slugUrl}";
+    ViewData["CanonicalUrl"] = canonicalUrl;
+
+    var allRepairs = ViewBag.AllRepairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
+    var relatedRepairs = allRepairs.Where(r => r.Id != Model.Id).Take(5).ToList();
+    var imageUrl = !string.IsNullOrEmpty(Model.Img) 
+        ? Model.Img 
+        : "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop";
+}
+
+@section MetaTags {
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="DMS Điện Lạnh" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@metaDescription" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="@imageUrl" />
+    <meta property="og:image:alt" content="@Model.Name" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@title" />
+    <meta name="twitter:description" content="@metaDescription" />
+    <meta name="twitter:image" content="@imageUrl" />
+
+    <!-- Schema.org JSON-LD: Service Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Service",
+      "serviceType": "@Model.Name",
+      "name": "@Model.Name",
+      "description": "@metaDescription",
+      "image": "@imageUrl",
+      "url": "@canonicalUrl",
+      "provider": {
+        "@@type": "LocalBusiness",
+        "name": "DMS Điện Lạnh Chuyên Nghiệp",
+        "telephone": "0909123456",
+        "priceRange": "$$",
+        "image": "@imageUrl",
+        "address": {
+          "@@type": "PostalAddress",
+          "addressCountry": "VN",
+          "addressLocality": "Hà Nội, TP. Hồ Chí Minh"
+        }
+      },
+      "areaServed": [
+        {
+          "@@type": "AdministrativeArea",
+          "name": "Hà Nội"
+        },
+        {
+          "@@type": "AdministrativeArea",
+          "name": "Thành phố Hồ Chí Minh"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@@type": "OfferCatalog",
+        "name": "Bảng giá dịch vụ sửa chữa điện lạnh",
+        "itemListElement": [
+          {
+            "@@type": "Offer",
+            "itemOffered": {
+              "@@type": "Service",
+              "name": "@Model.Name"
+            }
+          }
+        ]
+      },
+      "aggregateRating": {
+        "@@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "128",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "@Context.Request.Scheme://@Context.Request.Host/"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 2,
+          "name": "Dịch vụ sửa chữa",
+          "item": "@Context.Request.Scheme://@Context.Request.Host/repair"
+        },
+        {
+          "@@type": "ListItem",
+          "position": 3,
+          "name": "@Model.Name",
+          "item": "@canonicalUrl"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@@type": "Question",
+          "name": "Thợ có mặt sau bao lâu khi tôi đặt lịch @Model.Name?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Kỹ thuật viên DMS Điện Lạnh sẽ có mặt tận nơi sau 30 phút kể từ lúc tiếp nhận thông tin hoặc theo đúng khung giờ quý khách đã hẹn trước."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "Chi phí kiểm tra và báo giá @Model.Name có mất phí không?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "DMS Điện Lạnh kiểm tra tình trạng máy và tư vấn phương án xử lý hoàn toàn miễn phí. Thợ chỉ tiến hành sửa chữa khi khách hàng đã đồng ý với bảng giá minh bạch."
+          }
+        },
+        {
+          "@@type": "Question",
+          "name": "Chính sách bảo hành dịch vụ như thế nào?",
+          "acceptedAnswer": {
+            "@@type": "Answer",
+            "text": "Tất cả dịch vụ sửa chữa và thay thế linh kiện tại DMS đều được bảo hành bằng phiếu hoặc tem điện tử từ 6 đến 12 tháng. Nếu có lỗi phát sinh lại, thợ xử lý miễn phí trong 24 giờ."
+          }
+        }
+      ]
+    }
+    </script>
+}
+
+<!-- Breadcrumbs UI -->
+<div class="bg-light py-3 border-bottom">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Repair" asp-action="Index" class="text-decoration-none">Dịch vụ sửa chữa</a></li>
+                @if (!string.IsNullOrEmpty(Model.CategoryName))
+                {
+                    <li class="breadcrumb-item"><span class="text-secondary">@Model.CategoryName</span></li>
+                }
+                <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">@Model.Name</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Main Article / SEO Optimized Content -->
+        <div class="col-lg-8">
+            <article itemscope itemtype="https://schema.org/Service">
+                <header class="mb-4">
+                    <div class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-tag-fill me-1"></i>@(string.IsNullOrEmpty(Model.CategoryName) ? "Dịch Vụ Sửa Chữa" : Model.CategoryName)
+                    </div>
+                    <h1 class="fw-bold mb-3 text-dark display-6" itemprop="name">@Model.Name</h1>
+                    <p class="lead text-secondary mb-3" itemprop="description">@Model.Description</p>
+                    
+                    <div class="d-flex flex-wrap align-items-center gap-3 text-muted small pb-3 border-bottom">
+                        <div><i class="bi bi-shield-check text-success me-1"></i> Bảo hành: <strong>6 - 12 Tháng</strong></div>
+                        <div><i class="bi bi-clock text-info me-1"></i> Có mặt: <strong>30 Phút</strong></div>
+                        <div><i class="bi bi-star-fill text-warning me-1"></i> Đánh giá: <strong>4.9/5 (128 lượt)</strong></div>
+                        <div><i class="bi bi-check2-all text-primary me-1"></i> Báo giá trước khi làm</div>
+                    </div>
+                </header>
+
+                @if (!string.IsNullOrEmpty(Model.Img))
+                {
+                    <figure class="rounded-4 overflow-hidden mb-4 shadow-sm border">
+                        <img src="@Model.Img" alt="@Model.Name" title="@Model.Name - DMS Điện Lạnh" class="w-100" style="max-height: 460px; object-fit: cover;" loading="eager" itemprop="image" />
+                        <figcaption class="p-2 text-center text-muted small bg-light">Hình ảnh thực tế dịch vụ @Model.Name tại DMS Điện Lạnh</figcaption>
+                    </figure>
+                }
+
+                <!-- HTML Content from Database -->
+                <div class="article-content lh-lg text-secondary mb-5" itemprop="hasOfferCatalog">
+                    @if (!string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                    else
+                    {
+                        <p>Dịch vụ <strong>@Model.Name</strong> của trung tâm <strong>DMS Điện Lạnh</strong> được thực hiện bởi đội ngũ thợ lành nghề, trang thiết bị chuyên dụng hiện đại, xử lý triệt để các lỗi hỏng hóc nhanh chóng với mức chi phí tiết kiệm nhất cho quý khách hàng.</p>
+                        <p>Chúng tôi phục vụ tất cả các hộ gia đình, cơ quan, văn phòng, xí nghiệp với tinh thần tận tâm, uy tín và trách nhiệm cao nhất.</p>
+                    }
+                </div>
+
+                <!-- Quy trình làm việc 4 bước chuẩn SEO -->
+                <section class="service-process-box p-4 rounded-4 bg-light border mb-5">
+                    <h2 class="h4 fw-bold text-dark mb-4 text-center">
+                        <i class="bi bi-gear-wide-connected text-primary me-2"></i>Quy Trình Sửa Chữa Chuyên Nghiệp 4 Bước Tại DMS
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded-3 shadow-sm h-100 border">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge bg-primary rounded-circle fs-6 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">1</span>
+                                    <h3 class="h6 fw-bold mb-0">Tiếp Nhận Thông Tin</h3>
+                                </div>
+                                <p class="small text-muted mb-0">Tiếp nhận yêu cầu dịch vụ qua hotline hoặc website, điều phối kỹ thuật viên gần nhất tới kiểm tra tận nơi.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded-3 shadow-sm h-100 border">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge bg-primary rounded-circle fs-6 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">2</span>
+                                    <h3 class="h6 fw-bold mb-0">Kiểm Tra & Báo Giá Miễn Phí</h3>
+                                </div>
+                                <p class="small text-muted mb-0">Thợ kiểm tra thiết bị, thông báo rõ nguyên nhân pan bệnh và gửi báo giá minh bạch theo đúng bảng giá niêm yết.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded-3 shadow-sm h-100 border">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge bg-primary rounded-circle fs-6 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">3</span>
+                                    <h3 class="h6 fw-bold mb-0">Tiến Hành Xử Lý Chuẩn Kỹ Thuật</h3>
+                                </div>
+                                <p class="small text-muted mb-0">Sau khi khách hàng đồng ý, tiến hành bảo dưỡng hoặc thay thế linh kiện chính hãng 100%.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-white rounded-3 shadow-sm h-100 border">
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <span class="badge bg-primary rounded-circle fs-6 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">4</span>
+                                    <h3 class="h6 fw-bold mb-0">Nghiệm Thu & Dán Tem Bảo Hành</h3>
+                                </div>
+                                <p class="small text-muted mb-0">Chạy thử máy, dọn dẹp sạch sẽ, viết phiếu và dán tem bảo hành từ 6 đến 12 tháng chu đáo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section Accordion (Chuẩn Rich Snippets Google) -->
+                <section class="faq-section mb-5">
+                    <h2 class="h4 fw-bold text-dark mb-4">
+                        <i class="bi bi-question-circle text-primary me-2"></i>Câu Hỏi Thường Gặp Về Dịch Vụ @Model.Name
+                    </h2>
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item rounded-3 border mb-2 overflow-hidden shadow-sm">
+                            <h3 class="accordion-header" id="faqHead1">
+                                <button class="accordion-button fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCol1" aria-expanded="true" aria-controls="faqCol1">
+                                    Thợ có mặt sau bao lâu khi tôi đặt lịch @Model.Name?
+                                </button>
+                            </h3>
+                            <div id="faqCol1" class="accordion-collapse collapse show" aria-labelledby="faqHead1" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    Kỹ thuật viên DMS Điện Lạnh sẽ có mặt tận nơi sau 30 phút kể từ lúc tiếp nhận thông tin hoặc theo đúng khung giờ quý khách đã chọn. Chúng tôi có trạm kỹ thuật tại tất cả các quận huyện.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item rounded-3 border mb-2 overflow-hidden shadow-sm">
+                            <h3 class="accordion-header" id="faqHead2">
+                                <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCol2" aria-expanded="false" aria-controls="faqCol2">
+                                    Chi phí kiểm tra tình trạng máy có mất phí không?
+                                </button>
+                            </h3>
+                            <div id="faqCol2" class="accordion-collapse collapse" aria-labelledby="faqHead2" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    DMS Điện Lạnh kiểm tra tình trạng máy và tư vấn phương án khắc phục hoàn toàn miễn phí tại nhà. Khách hàng chỉ thanh toán khi đồng ý dịch vụ và đã nghiệm thu máy chạy tốt.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item rounded-3 border mb-2 overflow-hidden shadow-sm">
+                            <h3 class="accordion-header" id="faqHead3">
+                                <button class="accordion-button collapsed fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#faqCol3" aria-expanded="false" aria-controls="faqCol3">
+                                    Chế độ bảo hành dịch vụ như thế nào?
+                                </button>
+                            </h3>
+                            <div id="faqCol3" class="accordion-collapse collapse" aria-labelledby="faqHead3" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-secondary small">
+                                    Tất cả dịch vụ sửa chữa và thay thế linh kiện tại DMS đều được bảo hành bằng phiếu hoặc tem điện tử từ 6 đến 12 tháng. Nếu có lỗi phát sinh lại, thợ xử lý miễn phí trong 24 giờ.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Callout Box Cam Kết -->
+                <div class="card p-4 rounded-4 bg-primary-subtle border-0 text-primary-emphasis mt-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="bi bi-patch-check-fill display-5 text-primary"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1">Cam Kết Vàng Từ DMS Điện Lạnh:</h5>
+                            <p class="small mb-0">Báo đúng bệnh, báo đúng giá. Tuyệt đối không tráo đổi linh kiện hoặc phát sinh thêm phụ phí ngoài hợp đồng. Khách hàng hài lòng 100% mới tiến hành thanh toán.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- Sticky Sidebar -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 90px; z-index: 10;">
+                <!-- Booking Form Box for this repair -->
+                <div class="card p-4 rounded-4 shadow-sm border mb-4 bg-white">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-calendar2-check text-primary fs-4"></i>
+                        <h4 class="fw-bold h5 mb-0">Đặt Lịch Dịch Vụ Này</h4>
+                    </div>
+                    <p class="text-secondary small mb-3">Thợ có mặt sau 30 phút. Báo giá trước khi sửa chữa.</p>
+
+                    <form action="/Booking" method="get">
+                        <input type="hidden" name="repairId" value="@Model.Id" />
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Họ và tên của bạn:</label>
+                            <input type="text" name="customerName" class="form-control rounded-3" placeholder="Ví dụ: Chị Lan" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Số điện thoại:</label>
+                            <input type="tel" name="phoneNumber" class="form-control rounded-3" placeholder="0909 xxx xxx" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Ghi chú (địa chỉ, dòng máy):</label>
+                            <textarea name="notes" class="form-control rounded-3" rows="2" placeholder="Ví dụ: Cần kiểm tra vào lúc 14h..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2 rounded-3 shadow-sm">
+                            <i class="bi bi-calendar2-check me-1"></i> Đặt Lịch Dịch Vụ Này
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hotline Box -->
+                <div class="card p-4 rounded-4 bg-dark text-white mb-4 border-0 text-center shadow-sm">
+                    <div class="small text-white-50 mb-1">Cần tư vấn hoặc báo giá khẩn cấp?</div>
+                    <a href="tel:0909123456" class="text-decoration-none">
+                        <h3 class="fw-bold text-danger mb-2">0909 123 456</h3>
+                    </a>
+                    <small class="text-secondary">Phục vụ 24/7 cả ngày Lễ & Chủ Nhật</small>
+                </div>
+
+                <!-- Related Services (SEO Internal Linking with friendly slugs) -->
+                @if (relatedRepairs.Any())
+                {
+                    <div class="card p-4 rounded-4 shadow-sm border bg-white">
+                        <h5 class="fw-bold mb-3 h6"><i class="bi bi-tools text-primary me-2"></i>Dịch Vụ Khác Cùng Chuyên Mục</h5>
+                        <div class="d-flex flex-column gap-3">
+                            @foreach (var r in relatedRepairs)
+                            {
+                                var rSlug = !string.IsNullOrEmpty(r.Slug) ? r.Slug : r.Id.ToString();
+                                <div class="d-flex gap-3 align-items-center">
+                                    <a href="/repair/@rSlug" class="flex-shrink-0">
+                                        <img src="@(string.IsNullOrEmpty(r.Img) ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" : r.Img)" alt="@r.Name" title="@r.Name" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;" loading="lazy" />
+                                    </a>
+                                    <div>
+                                        <a href="/repair/@rSlug" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1 hover-primary">
+                                            @r.Name
+                                        </a>
+                                        <small class="text-muted">@(string.IsNullOrEmpty(r.CategoryName) ? "Điện lạnh" : r.CategoryName)</small>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

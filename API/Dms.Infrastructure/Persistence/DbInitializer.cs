@@ -361,6 +361,156 @@ namespace Dms.Infrastructure.Persistence
                 await context.RepairBookings.AddRangeAsync(initialBookings);
                 await context.SaveChangesAsync();
             }
+
+            // Khởi tạo các Slide quảng cáo Carousel mặc định
+            if (!await context.Slides.AnyAsync())
+            {
+                var initialSlides = new List<Slide>
+                {
+                    new Slide
+                    {
+                        Title = "Dịch Vụ Sửa Chữa Điện Lạnh Tận Nhà Nhanh Chóng & Chuyên Nghiệp",
+                        SubTitle = "Kỹ thuật viên có mặt chỉ sau 30 phút. Kiểm tra lỗi miễn phí, báo giá trước khi làm, linh kiện chính hãng bảo hành từ 6 đến 12 tháng.",
+                        BadgeText = "Trung Tâm Điện Lạnh Uy Tín #1 TP.HCM & Hà Nội",
+                        ImageUrl = "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1600&auto=format&fit=crop",
+                        ButtonText = "Đặt Lịch Ngay",
+                        ButtonLink = "#services",
+                        SecondaryButtonText = "Gọi 0909 123 456",
+                        SecondaryButtonLink = "tel:0909123456",
+                        SortOrder = 1,
+                        IsActive = true
+                    },
+                    new Slide
+                    {
+                        Title = "Bảo Dưỡng & Vệ Sinh Máy Lạnh Siêu Sạch Chuẩn Kỹ Thuật",
+                        SubTitle = "Xịt rửa sâu dàn lạnh và dàn nóng bằng máy bơm áp lực cao, kiểm tra nạp gas bổ sung R32/R410A. Cam kết máy mát rượi, khử sạch ẩm mốc 99%.",
+                        BadgeText = "Máy Lạnh & Điều Hòa Âm Trần",
+                        ImageUrl = "https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1600&auto=format&fit=crop",
+                        ButtonText = "Xem Dịch Vụ Máy Lạnh",
+                        ButtonLink = "/repair/bao-duong-ve-sinh-may-lanh",
+                        SecondaryButtonText = "Gọi 0909 123 456",
+                        SecondaryButtonLink = "tel:0909123456",
+                        SortOrder = 2,
+                        IsActive = true
+                    },
+                    new Slide
+                    {
+                        Title = "Sửa Chữa Tủ Lạnh Inverter & Side By Side Tận Nơi",
+                        SubTitle = "Bắt đúng pan bệnh tủ không lạnh ngăn mát, không đông đá, xì gas dàn lạnh, hỏng quạt, hỏng sensor, bo mạch nhấp nháy báo lỗi.",
+                        BadgeText = "Tủ Lạnh & Tủ Đông Inverter",
+                        ImageUrl = "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1600&auto=format&fit=crop",
+                        ButtonText = "Xem Dịch Vụ Tủ Lạnh",
+                        ButtonLink = "/repair/sua-chua-tu-lanh-inverter",
+                        SecondaryButtonText = "Gọi 0909 123 456",
+                        SecondaryButtonLink = "tel:0909123456",
+                        SortOrder = 3,
+                        IsActive = true
+                    },
+                    new Slide
+                    {
+                        Title = "Sửa Chữa & Tháo Lồng Vệ Sinh Máy Giặt Tận Nhà",
+                        SubTitle = "Tháo tung lồng giặt xịt rửa nấm mốc cặn bẩn bám sâu. Xử lý triệt để lỗi không vắt, tràn nước, kêu to rung lắc dữ dội, hỏng chốt cửa.",
+                        BadgeText = "Máy Giặt & Máy Sấy Quần Áo",
+                        ImageUrl = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=1600&auto=format&fit=crop",
+                        ButtonText = "Xem Dịch Vụ Máy Giặt",
+                        ButtonLink = "/repair/sua-chua-ve-sinh-may-giat",
+                        SecondaryButtonText = "Gọi 0909 123 456",
+                        SecondaryButtonLink = "tel:0909123456",
+                        SortOrder = 4,
+                        IsActive = true
+                    }
+                };
+
+                await context.Slides.AddRangeAsync(initialSlides);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo Cấu hình hệ thống mặc định (SystemSettings)
+            var requiredKeys = new[]
+            {
+                Dms.Domain.Common.SystemSettingKeys.CompanyName,
+                Dms.Domain.Common.SystemSettingKeys.Address,
+                Dms.Domain.Common.SystemSettingKeys.Hotline,
+                Dms.Domain.Common.SystemSettingKeys.Email,
+                Dms.Domain.Common.SystemSettingKeys.WorkingHours
+            };
+
+            var existingSettings = await context.SystemSettings
+                .Where(s => requiredKeys.Contains(s.Key))
+                .ToListAsync();
+
+            var settingsToAdd = new List<SystemSetting>();
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.CompanyName))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.CompanyName,
+                    Value = "DMS ĐIỆN LẠNH",
+                    Description = "Tên công ty / thương hiệu",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.Address))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.Address,
+                    Value = "123 Nguyễn Thị Thập, Q.7, TP.HCM",
+                    Description = "Địa chỉ trụ sở chính",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.Hotline))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.Hotline,
+                    Value = "0909 123 456",
+                    Description = "Hotline liên hệ trực tiếp",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.Email))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.Email,
+                    Value = "hotro@dienlanhdms.com",
+                    Description = "Email hỗ trợ khách hàng",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.WorkingHours))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.WorkingHours,
+                    Value = "7h30 - 20h00 (Tất cả các ngày)",
+                    Description = "Giờ làm việc phục vụ",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (settingsToAdd.Any())
+            {
+                await context.SystemSettings.AddRangeAsync(settingsToAdd);
+                await context.SaveChangesAsync();
+            }
         }
     }
 }

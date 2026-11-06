@@ -2,6 +2,18 @@ using Dms.Domain.Interfaces;
 
 namespace Dms.Domain.Common
 {
+    public static class SystemSettingKeys
+    {
+        public const string CompanyName = "CompanyName";
+        public const string Address = "Address";
+        public const string Hotline = "Hotline";
+        public const string Email = "Email";
+        public const string WorkingHours = "WorkingHours";
+        
+        // Backward compatibility
+        public const string PhoneNumber = "ContactPhoneNumber";
+    }
+
     public static class AppConstants
     {
         public static class Roles
@@ -24,10 +36,12 @@ namespace Dms.Domain.Common
 
         public static class SystemSettingKeys
         {
-            public const string PhoneNumber = "ContactPhoneNumber";
-            //string phoneKey = AppConstants.SystemSettingKeys.PhoneNumber;
-            //var setting = await _unitOfWork.SystemSettings.FindAsync(s => s.Key == phoneKey);
-            //string phone = setting.FirstOrDefault()?.Value ?? "0987654321";
+            public const string CompanyName = Common.SystemSettingKeys.CompanyName;
+            public const string Address = Common.SystemSettingKeys.Address;
+            public const string Hotline = Common.SystemSettingKeys.Hotline;
+            public const string Email = Common.SystemSettingKeys.Email;
+            public const string WorkingHours = Common.SystemSettingKeys.WorkingHours;
+            public const string PhoneNumber = Common.SystemSettingKeys.PhoneNumber;
         }
     }
 }

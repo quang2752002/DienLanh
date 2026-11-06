@@ -1,0 +1,211 @@
+@inject Dms.Application.Interfaces.ISystemSettingService SettingService
+@{
+    var companyAddress = await SettingService.GetValueAsync(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, Q.7, TP.HCM");
+    var hotline = await SettingService.GetValueAsync(SystemSettingKeys.Hotline, "0909 123 456");
+    var email = await SettingService.GetValueAsync(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
+    var workingHours = await SettingService.GetValueAsync(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
+    var companyName = await SettingService.GetValueAsync(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+    var hotlineRaw = hotline.Replace(" ", "");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "DMS Điện Lạnh Chuyên Nghiệp - Sửa Chữa Tận Nơi 24/7")</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="@(ViewData["MetaDescription"] ?? "DMS Điện Lạnh - Trung tâm dịch vụ kỹ thuật sửa chữa máy lạnh, tủ lạnh, máy giặt tận nơi uy tín, chuyên nghiệp. Có mặt sau 30 phút, linh kiện chính hãng, bảo hành 6 - 12 tháng.")" />
+    <meta name="keywords" content="@(ViewData["MetaKeywords"] ?? "sửa điện lạnh, sửa máy lạnh, sửa tủ lạnh, sửa máy giặt, vệ sinh máy lạnh, bảo dưỡng điện lạnh")" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="DMS Điện Lạnh" />
+    @if (ViewData["CanonicalUrl"] != null)
+    {
+        <link rel="canonical" href="@ViewData["CanonicalUrl"]" />
+    }
+
+    <!-- Custom View Meta & Schema.org JSON-LD -->
+    @await RenderSectionAsync("MetaTags", required: false)
+
+    <!-- Bootstrap 5 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+
+    <!-- Custom Customer CSS -->
+    <link rel="stylesheet" href="~/css/site.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- Top Bar Info -->
+    <div class="bg-dark text-white py-1 d-none d-md-block small">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="bi bi-clock me-1 text-info"></i> Giờ làm việc: @workingHours
+                <span class="mx-2">|</span>
+                <i class="bi bi-geo-alt me-1 text-warning"></i> @companyAddress
+            </div>
+            <div>
+                <a href="tel:@hotlineRaw" class="text-white text-decoration-none me-3">
+                    <i class="bi bi-telephone-fill text-danger me-1"></i> Hotline: <strong>@hotline</strong>
+                </a>
+                @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
+                {
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="text-info text-decoration-none">
+                        <i class="bi bi-shield-lock me-1"></i> Quản trị Admin (@User.Identity.Name)
+                    </a>
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="text-light me-2"><i class="bi bi-person me-1"></i> @User.Identity.Name</span>
+                    <a asp-controller="Account" asp-action="Logout" class="text-white-50 text-decoration-none">Đăng xuất</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="text-light text-decoration-none">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light site-navbar sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand brand-text" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-snow2 brand-dms me-1"></i> DMS <span class="brand-dms">ĐIỆN LẠNH</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-nav"><i class="bi bi-list fs-2"></i></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Repair" asp-action="Index"><i class="bi bi-tools me-1"></i> Dịch vụ sửa chữa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#pricing"><i class="bi bi-tags me-1"></i> Bảng giá</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Booking" ? "active text-primary fw-bold" : "")" 
+                           asp-controller="Booking" asp-action="Index"><i class="bi bi-calendar-check me-1"></i> Đặt lịch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Tips" asp-action="Index"><i class="bi bi-journal-text me-1"></i> Mẹo hay & Cẩm nang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Contact"><i class="bi bi-envelope me-1"></i> Liên hệ</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    <a href="tel:@hotlineRaw" class="hotline-pill d-none d-lg-inline-flex align-items-center">
+                        <i class="bi bi-telephone-inbound-fill me-2"></i> @hotline
+                    </a>
+                    <a asp-controller="Booking" asp-action="Index" class="btn btn-primary fw-semibold px-3 py-2 shadow-sm rounded-pill">
+                        <i class="bi bi-calendar2-check me-1"></i> Đặt Lịch Ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Body Content -->
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- Floating Quick Booking Button for Mobile & Desktop -->
+    <a asp-controller="Booking" asp-action="Index" class="floating-booking-btn">
+        <i class="bi bi-calendar-plus fs-5"></i>
+        <span>Đặt lịch sửa chữa</span>
+    </a>
+
+    <!-- Back to top button -->
+    <button type="button" class="back-to-top d-none" id="backToTopBtn" title="Lên đầu trang">
+        <i class="bi bi-arrow-up fs-5"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">
+                        <i class="bi bi-snow2 text-primary me-2"></i>DMS ĐIỆN LẠNH
+                    </h5>
+                    <p class="small text-secondary">
+                        Trung tâm dịch vụ kỹ thuật điện lạnh hàng đầu tại TP.HCM và Hà Nội. Chuyên bảo dưỡng, sửa chữa và lắp đặt máy lạnh, tủ lạnh, máy giặt tận nơi uy tín, chuyên nghiệp.
+                    </p>
+                    <div class="d-flex gap-2 text-white fs-5 mt-3">
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle"><i class="bi bi-chat-dots-fill"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="text-white fw-bold mb-3 text-uppercase">Dịch vụ chính</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a asp-controller="Repair" asp-action="Index">Sửa máy lạnh</a></li>
+                        <li><a asp-controller="Repair" asp-action="Index">Vệ sinh máy lạnh</a></li>
+                        <li><a asp-controller="Repair" asp-action="Index">Sửa tủ lạnh Inverter</a></li>
+                        <li><a asp-controller="Repair" asp-action="Index">Sửa máy giặt</a></li>
+                        <li><a asp-controller="Repair" asp-action="Index">Tháo lắp di dời máy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold mb-3 text-uppercase">Chính sách & Hỗ trợ</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="/#pricing">Bảng giá dịch vụ</a></li>
+                        <li><a asp-controller="Tips" asp-action="Index">Cẩm nang mẹo vặt</a></li>
+                        <li><a href="#">Chính sách bảo hành 12T</a></li>
+                        <li><a href="#">Quy trình phục vụ</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Góp ý & Khiếu nại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="text-white fw-bold mb-3 text-uppercase">Liên hệ trực tiếp</h6>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary">
+                        <li><i class="bi bi-geo-alt text-primary me-2"></i> Trụ sở: @companyAddress</li>
+                        <li><i class="bi bi-telephone text-primary me-2"></i> Hotline: <strong class="text-white">@hotline</strong></li>
+                        <li><i class="bi bi-envelope text-primary me-2"></i> Email: @email</li>
+                        <li><i class="bi bi-clock text-primary me-2"></i> Giờ làm: @workingHours</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center text-secondary">
+                <div>&copy; 2026 @companyName. Tất cả quyền được bảo lưu. Thiết kế theo chuẩn ASP.NET Core MVC Area.</div>
+                <div class="mt-2 mt-md-0">
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="small text-secondary text-decoration-none">
+                        <i class="bi bi-lock me-1"></i> Trang Quản Trị Viên (Role Admin)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- DMS AJAX Unified Client -->
+    <script src="~/js/dms-api.js"></script>
+    <!-- Site Logic -->
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

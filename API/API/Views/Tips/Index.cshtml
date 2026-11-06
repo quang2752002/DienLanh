@@ -1,0 +1,40 @@
+@model IEnumerable<TipDto>
+@{
+    ViewData["Title"] = "Cẩm Nang & Mẹo Vặt Điện Lạnh";
+}
+
+<!-- Page Banner -->
+<div class="bg-dark text-white py-5">
+    <div class="container text-center py-4">
+        <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">Kiến Thức DMS</span>
+        <h1 class="fw-bold mb-2">Cẩm Nang & Mẹo Vặt Điện Lạnh</h1>
+        <p class="text-white-50 mb-0">Chia sẻ kinh nghiệm sử dụng thiết bị bền bỉ, tiết kiệm điện và an toàn cho gia đình</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        @foreach (var tip in Model)
+        {
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                    <img src="@tip.ImageUrl" alt="@tip.Title" style="height: 220px; object-fit: cover;" />
+                    <div class="card-body p-4 d-flex flex-column">
+                        <small class="text-muted mb-2">
+                            <i class="bi bi-person me-1"></i> @tip.Author &bull; @tip.Created.ToString("dd/MM/yyyy")
+                        </small>
+                        <h5 class="fw-bold mb-3">
+                            <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-dark text-decoration-none">
+                                @tip.Title
+                            </a>
+                        </h5>
+                        <p class="text-secondary small mb-4 flex-grow-1">@tip.ShortDescription</p>
+                        <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="btn btn-outline-primary rounded-pill px-3 mt-auto align-self-start">
+                            Đọc bài viết <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

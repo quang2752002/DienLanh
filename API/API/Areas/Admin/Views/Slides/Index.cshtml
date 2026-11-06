@@ -1,0 +1,312 @@
+@model IEnumerable<SlideDto>
+@{
+    ViewData["Title"] = "Quản Lý Slide / Banner Carousel";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-images text-primary me-2"></i>Quản Lý Slide / Carousel Trang Chủ</h4>
+        <small class="text-secondary">Tùy chỉnh hình ảnh, thông điệp banner, nhãn dịch vụ và thứ tự hiển thị ngoài trang chủ</small>
+    </div>
+    <button type="button" class="btn btn-primary rounded-3 shadow-sm fw-semibold" onclick="openSlideModal()">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Slide Mới
+    </button>
+</div>
+
+<!-- Slides Table Card -->
+<div class="card border-0 rounded-4 shadow-sm bg-white overflow-hidden mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-secondary small text-uppercase fw-semibold">
+                <tr>
+                    <th style="width: 70px;" class="text-center">Thứ tự</th>
+                    <th style="width: 120px;">Hình ảnh</th>
+                    <th>Nội dung Slide</th>
+                    <th>Nút bấm hành động</th>
+                    <th style="width: 130px;" class="text-center">Trạng thái</th>
+                    <th style="width: 120px;" class="text-center">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var s in Model)
+                    {
+                        <tr id="slide-row-@s.Id">
+                            <td class="text-center">
+                                <span class="badge bg-light text-dark border px-2 py-1 fs-6">@s.SortOrder</span>
+                            </td>
+                            <td>
+                                <div class="rounded-3 overflow-hidden border shadow-sm" style="width: 100px; height: 60px;">
+                                    <img src="@s.ImageUrl" alt="@s.Title" class="w-100 h-100" style="object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop'" />
+                                </div>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(s.BadgeText))
+                                {
+                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small mb-1">
+                                        @s.BadgeText
+                                    </span>
+                                }
+                                <div class="fw-bold text-dark lh-sm mb-1">@s.Title</div>
+                                @if (!string.IsNullOrEmpty(s.SubTitle))
+                                {
+                                    <small class="text-muted text-truncate d-block" style="max-width: 380px;">@s.SubTitle</small>
+                                }
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(s.ButtonText))
+                                {
+                                    <div class="small mb-1">
+                                        <span class="badge bg-primary">Nút 1:</span> @s.ButtonText 
+                                        <code class="text-muted">(@s.ButtonLink)</code>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(s.SecondaryButtonText))
+                                {
+                                    <div class="small">
+                                        <span class="badge bg-secondary">Nút 2:</span> @s.SecondaryButtonText 
+                                        <code class="text-muted">(@s.SecondaryButtonLink)</code>
+                                    </div>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="toggle-@s.Id" @(s.IsActive ? "checked" : "") onchange="toggleSlideActive(@s.Id, this)" />
+                                </div>
+                                <div class="small text-muted" id="status-label-@s.Id">@(s.IsActive ? "Hiển thị" : "Tạm ẩn")</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-primary" title="Chỉnh sửa" onclick="editSlide(@s.Id)">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" title="Xóa" onclick="deleteSlide(@s.Id, '@s.Title')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-images display-6 d-block mb-2"></i>
+                            Chưa có slide nào được thiết lập. Nhấn nút <strong>Thêm Slide Mới</strong> để tạo.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Slide Modal (Create / Edit) -->
+<div class="modal fade" id="slideModal" tabindex="-1" aria-labelledby="slideModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header bg-light border-0 py-3">
+                <h5 class="modal-title fw-bold" id="slideModalLabel">Thêm Slide Mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="slideForm" onsubmit="saveSlide(event)">
+                <input type="hidden" id="slideId" value="0" />
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Tiêu đề chính của Slide (Title) <span class="text-danger">*</span></label>
+                            <input type="text" id="slideTitle" class="form-control rounded-3" placeholder="Ví dụ: Dịch Vụ Sửa Chữa Điện Lạnh Tận Nhà..." required />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Đoạn mô tả ngắn phụ đề (SubTitle)</label>
+                            <textarea id="slideSubTitle" class="form-control rounded-3" rows="2" placeholder="Ví dụ: Kỹ thuật viên có mặt chỉ sau 30 phút. Báo giá trước khi làm..."></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Nhãn dịch vụ / Badge (BadgeText)</label>
+                            <input type="text" id="slideBadgeText" class="form-control rounded-3" placeholder="Ví dụ: Máy Lạnh & Điều Hòa Âm Trần" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Thứ tự hiển thị (SortOrder)</label>
+                            <input type="number" id="slideSortOrder" class="form-control rounded-3" value="1" min="1" required />
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-center pt-3">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="slideIsActive" checked />
+                                <label class="form-check-label small fw-semibold" for="slideIsActive">Kích hoạt hiển thị</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Đường dẫn hình ảnh (ImageUrl) <span class="text-danger">*</span></label>
+                            <input type="url" id="slideImageUrl" class="form-control rounded-3 mb-2" placeholder="https://images.unsplash.com/..." required oninput="previewSlideImage(this.value)" />
+                            
+                            <!-- Image Preview Box -->
+                            <div class="rounded-3 border overflow-hidden position-relative bg-dark" style="height: 180px;">
+                                <img id="slideImgPreview" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" class="w-100 h-100" style="object-fit: cover; opacity: 0.9;" alt="Preview" />
+                                <div class="position-absolute bottom-0 start-0 p-2 bg-dark bg-opacity-75 text-white small">Xem trước hình ảnh nền</div>
+                            </div>
+                        </div>
+
+                        <!-- Button 1 -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <h6 class="fw-bold mb-2 small text-primary"><i class="bi bi-box-arrow-up-right me-1"></i>Nút Bấm Chính (Button 1)</h6>
+                                <div class="mb-2">
+                                    <label class="form-label small">Tên hiển thị nút:</label>
+                                    <input type="text" id="slideButtonText" class="form-control form-control-sm rounded-2" placeholder="Ví dụ: Đặt Lịch Ngay" />
+                                </div>
+                                <div>
+                                    <label class="form-label small">Đường dẫn liên kết (Link):</label>
+                                    <input type="text" id="slideButtonLink" class="form-control form-control-sm rounded-2" placeholder="Ví dụ: #services hoặc /repair/1" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Button 2 -->
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 border">
+                                <h6 class="fw-bold mb-2 small text-secondary"><i class="bi bi-telephone-outbound me-1"></i>Nút Bấm Phụ (Button 2)</h6>
+                                <div class="mb-2">
+                                    <label class="form-label small">Tên hiển thị nút:</label>
+                                    <input type="text" id="slideSecButtonText" class="form-control form-control-sm rounded-2" placeholder="Ví dụ: Gọi 0909 123 456" />
+                                </div>
+                                <div>
+                                    <label class="form-label small">Đường dẫn liên kết (Link):</label>
+                                    <input type="text" id="slideSecButtonLink" class="form-control form-control-sm rounded-2" placeholder="Ví dụ: tel:0909123456" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 py-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary rounded-3 px-4 fw-bold" id="btnSaveSlide">
+                        <i class="bi bi-check2-circle me-1"></i> Lưu Slide
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const slideModal = new bootstrap.Modal(document.getElementById('slideModal'));
+
+        function previewSlideImage(url) {
+            const img = document.getElementById('slideImgPreview');
+            if (url && url.trim().length > 5) {
+                img.src = url.trim();
+            }
+        }
+
+        function openSlideModal() {
+            document.getElementById('slideForm').reset();
+            document.getElementById('slideId').value = "0";
+            document.getElementById('slideModalLabel').textContent = "Thêm Slide Mới";
+            document.getElementById('slideSortOrder').value = "1";
+            document.getElementById('slideIsActive').checked = true;
+            document.getElementById('slideImgPreview').src = "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop";
+            slideModal.show();
+        }
+
+        async function editSlide(id) {
+            try {
+                const s = await DMS.slides.getById(id);
+                document.getElementById('slideId').value = s.id;
+                document.getElementById('slideModalLabel').textContent = "Chỉnh Sửa Slide: #" + s.id;
+                document.getElementById('slideTitle').value = s.title || "";
+                document.getElementById('slideSubTitle').value = s.subTitle || "";
+                document.getElementById('slideBadgeText').value = s.badgeText || "";
+                document.getElementById('slideImageUrl').value = s.imageUrl || "";
+                document.getElementById('slideButtonText').value = s.buttonText || "";
+                document.getElementById('slideButtonLink').value = s.buttonLink || "";
+                document.getElementById('slideSecButtonText').value = s.secondaryButtonText || "";
+                document.getElementById('slideSecButtonLink').value = s.secondaryButtonLink || "";
+                document.getElementById('slideSortOrder').value = s.sortOrder || 1;
+                document.getElementById('slideIsActive').checked = s.isActive;
+                previewSlideImage(s.imageUrl);
+                slideModal.show();
+            } catch (err) {
+                DMS.notify.error('Lỗi', err.message || 'Không thể lấy dữ liệu slide.');
+            }
+        }
+
+        async function saveSlide(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('slideId').value) || 0;
+            const data = {
+                id: id,
+                title: document.getElementById('slideTitle').value.trim(),
+                subTitle: document.getElementById('slideSubTitle').value.trim(),
+                badgeText: document.getElementById('slideBadgeText').value.trim(),
+                imageUrl: document.getElementById('slideImageUrl').value.trim(),
+                buttonText: document.getElementById('slideButtonText').value.trim(),
+                buttonLink: document.getElementById('slideButtonLink').value.trim(),
+                secondaryButtonText: document.getElementById('slideSecButtonText').value.trim(),
+                secondaryButtonLink: document.getElementById('slideSecButtonLink').value.trim(),
+                sortOrder: parseInt(document.getElementById('slideSortOrder').value) || 1,
+                isActive: document.getElementById('slideIsActive').checked
+            };
+
+            const btn = document.getElementById('btnSaveSlide');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang lưu...';
+
+            try {
+                if (id === 0) {
+                    await DMS.slides.create(data);
+                    DMS.notify.toast('success', 'Thêm Slide mới thành công!');
+                } else {
+                    await DMS.slides.update(id, data);
+                    DMS.notify.toast('success', 'Cập nhật Slide thành công!');
+                }
+                slideModal.hide();
+                setTimeout(() => window.location.reload(), 600);
+            } catch (err) {
+                DMS.notify.error('Lỗi', err.message || 'Không thể lưu slide.');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Lưu Slide';
+            }
+        }
+
+        async function toggleSlideActive(id, checkbox) {
+            try {
+                await DMS.slides.toggleActive(id);
+                const label = document.getElementById('status-label-' + id);
+                if (label) {
+                    label.textContent = checkbox.checked ? 'Hiển thị' : 'Tạm ẩn';
+                }
+                DMS.notify.toast('success', 'Đã cập nhật trạng thái hiển thị.');
+            } catch (err) {
+                checkbox.checked = !checkbox.checked;
+                DMS.notify.error('Lỗi', err.message || 'Không thể đổi trạng thái.');
+            }
+        }
+
+        async function deleteSlide(id, title) {
+            const confirm = await DMS.notify.confirm(
+                'Xác nhận xóa Slide',
+                `Bạn có chắc chắn muốn xóa slide "${title}"?`
+            );
+            if (!confirm) return;
+
+            try {
+                await DMS.slides.delete(id);
+                DMS.notify.toast('success', 'Đã xóa slide thành công!');
+                const row = document.getElementById('slide-row-' + id);
+                if (row) {
+                    row.remove();
+                }
+            } catch (err) {
+                DMS.notify.error('Lỗi', err.message || 'Không thể xóa slide.');
+            }
+        }
+    </script>
+}

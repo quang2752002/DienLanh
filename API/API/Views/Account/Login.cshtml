@@ -1,0 +1,129 @@
+@{
+    ViewData["Title"] = "Đăng Nhập Quản Trị - DMS Điện Lạnh";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            padding: 35px 30px;
+            color: #ffffff;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="p-3 w-100 d-flex justify-content-center">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="bi bi-snow2 fs-1 mb-2 d-inline-block"></i>
+                <h4 class="fw-bold mb-1">DMS ĐIỆN LẠNH</h4>
+                <p class="mb-0 text-white-50 small">Cổng Đăng Nhập Quản Trị Hệ Thống</p>
+            </div>
+
+            <div class="p-4 p-md-5">
+                <form id="ajaxLoginForm">
+                    <input type="hidden" id="returnUrl" value="@ViewBag.ReturnUrl" />
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Tên đăng nhập / Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                            <input type="text" class="form-control border-start-0" id="loginUsername" placeholder="admin" required autofocus />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-secondary">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                            <input type="password" class="form-control border-start-0" id="loginPassword" placeholder="••••••••" required />
+                        </div>
+                    </div>
+
+                    <!-- Fast Auto-fill Demo Credentials -->
+                    <div class="p-2 mb-4 bg-light rounded-3 small d-flex justify-content-between align-items-center">
+                        <span class="text-muted"><i class="bi bi-info-circle me-1"></i> Admin mẫu: <code>admin</code></span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary py-0" id="btnFillDemo">Điền sẵn</button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-bold shadow-sm" id="btnLoginSubmit">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Đăng Nhập
+                    </button>
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="small text-secondary text-decoration-none">
+                            <i class="bi bi-arrow-left me-1"></i> Quay về Trang chủ
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/dms-api.js"></script>
+
+    <script>
+        document.getElementById('btnFillDemo').addEventListener('click', function () {
+            document.getElementById('loginUsername').value = 'admin';
+            document.getElementById('loginPassword').value = 'Admin@123';
+        });
+
+        document.getElementById('ajaxLoginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const returnUrl = document.getElementById('returnUrl').value;
+            const submitBtn = document.getElementById('btnLoginSubmit');
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Đang xác thực...';
+
+            try {
+                const res = await DMS.auth.login(username, password);
+                DMS.notify.toast('success', 'Đăng nhập thành công! Đang chuyển hướng...');
+                setTimeout(() => {
+                    const target = (returnUrl && returnUrl.length > 1) ? returnUrl : (res.redirectUrl || '/Admin');
+                    window.location.href = target;
+                }, 500);
+            } catch (err) {
+                DMS.notify.error('Đăng nhập thất bại', err.message || 'Tên đăng nhập hoặc mật khẩu không chính xác.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> Đăng Nhập';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -3,6 +3,7 @@ using Dms.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace API.Controllers
@@ -86,10 +87,21 @@ namespace API.Controllers
 
         /// <summary>
         /// Cập nhật trạng thái lịch hẹn (Pending, Confirmed, Completed, Cancelled)
+        /// Hỗ trợ cả định dạng chuỗi đơn hoặc đối tượng JSON { status: "..." }
         /// </summary>
         [HttpPatch("{id}/status")]
-        public async Task<IActionResult> UpdateStatus(int id, [FromBody] string status)
+        public async Task<IActionResult> UpdateStatus(int id, [FromBody] JsonElement body)
         {
+            string? status = null;
+            if (body.ValueKind == JsonValueKind.String)
+            {
+                status = body.GetString();
+            }
+            else if (body.ValueKind == JsonValueKind.Object && body.TryGetProperty("status", out var prop))
+            {
+                status = prop.GetString();
+            }
+
             if (string.IsNullOrWhiteSpace(status))
             {
                 return BadRequest(new { message = "Trạng thái không được để trống." });

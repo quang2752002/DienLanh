@@ -1,17 +1,67 @@
 using Dms.Application.Common;
 using Dms.Application.DTOs;
+using Dms.Application.Interfaces;
+using Dms.Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace API.Controllers
 {
     public class SystemSettingsController : BaseApiController
     {
-        [HttpGet]
-        [Authorize(Policy = Permissions.SystemSettings.View)]
-        public IActionResult GetSettings()
+        private readonly ISystemSettingService _settingService;
+
+        public SystemSettingsController(ISystemSettingService settingService)
         {
-            return Ok(new { Message = "Access granted to system settings with permission!" });
+            _settingService = settingService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var list = await _settingService.GetAllAsync();
+            var dict = await _settingService.GetAllSettingsDictionaryAsync();
+            return Ok(new { list, dict });
+        }
+
+        [HttpGet("{key}")]
+        public async Task<IActionResult> GetByKey(string key)
+        {
+            var value = await _settingService.GetValueAsync(key);
+            var item = await _settingService.GetByKeyAsync(key);
+            if (item == null)
+            {
+                return NotFound(new { message = $"Không tìm thấy cài đặt với key: {key}" });
+            }
+            return Ok(item);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> SaveSetting([FromBody] SystemSettingDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Key))
+            {
+                return BadRequest(new { message = "Key không được để trống." });
+            }
+
+            var result = await _settingService.SetValueAsync(dto.Key, dto.Value, dto.Description);
+            return Ok(new { success = true, data = result });
+        }
+
+        [HttpPost("batch")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateBatch([FromBody] Dictionary<string, string> settings)
+        {
+            if (settings == null || settings.Count == 0)
+            {
+                return BadRequest(new { message = "Dữ liệu cấu hình không hợp lệ." });
+            }
+
+            await _settingService.UpdateSettingsAsync(settings);
+            return Ok(new { success = true, message = "Cập nhật cấu hình hệ thống thành công." });
         }
     }
 }

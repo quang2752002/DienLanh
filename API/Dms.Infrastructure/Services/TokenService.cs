@@ -35,10 +35,11 @@ namespace Dms.Infrastructure.Services
         public string GenerateAccessToken(ApplicationUser user, IList<string> roles, IEnumerable<string>? permissions = null)
         {
             var jwtSettings = _configuration.GetSection("JwtSettings");
-            var secretKey = jwtSettings["SecretKey"]!;
-            var issuer    = jwtSettings["Issuer"]!;
-            var audience  = jwtSettings["Audience"]!;
-            var expiryMin = int.Parse(jwtSettings["AccessTokenExpiryMinutes"]!);
+            var secretKey = jwtSettings["SecretKey"] ?? "SuperSecretKeyForDienLanhProject_2026_Minimum_32Bytes!";
+            var issuer    = jwtSettings["Issuer"] ?? "DienLanhAPI";
+            var audience  = jwtSettings["Audience"] ?? "DienLanhApp";
+            var expiryMinStr = jwtSettings["AccessTokenExpiryMinutes"] ?? jwtSettings["ExpiryMinutes"] ?? "120";
+            var expiryMin = int.TryParse(expiryMinStr, out var m) ? m : 120;
 
             var key   = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -107,7 +108,8 @@ namespace Dms.Infrastructure.Services
                 .ToListAsync();
             oldTokens.ForEach(t => t.Revoked = DateTime.UtcNow);
 
-            var expiryDays = int.Parse(_configuration["JwtSettings:RefreshTokenExpiryDays"]!);
+            var expiryDaysStr = _configuration["JwtSettings:RefreshTokenExpiryDays"] ?? "7";
+            var expiryDays = int.TryParse(expiryDaysStr, out var d) ? d : 7;
 
             // Lưu refresh token mới vào DB
             var refreshToken = new RefreshToken
@@ -120,7 +122,8 @@ namespace Dms.Infrastructure.Services
             _context.RefreshTokens.Add(refreshToken);
             await _context.SaveChangesAsync();
 
-            var expiryMin = int.Parse(_configuration["JwtSettings:AccessTokenExpiryMinutes"]!);
+            var expiryMinAuthStr = _configuration["JwtSettings:AccessTokenExpiryMinutes"] ?? _configuration["JwtSettings:ExpiryMinutes"] ?? "120";
+            var expiryMin = int.TryParse(expiryMinAuthStr, out var em) ? em : 120;
 
             return new AuthResponseDto
             {
@@ -175,7 +178,7 @@ namespace Dms.Infrastructure.Services
         private ClaimsPrincipal? GetPrincipalFromExpiredToken(string token)
         {
             var jwtSettings = _configuration.GetSection("JwtSettings");
-            var secretKey   = jwtSettings["SecretKey"]!;
+            var secretKey   = jwtSettings["SecretKey"] ?? "SuperSecretKeyForDienLanhProject_2026_Minimum_32Bytes!";
 
             var tokenValidationParams = new TokenValidationParameters
             {

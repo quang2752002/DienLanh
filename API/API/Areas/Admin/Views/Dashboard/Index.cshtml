@@ -1,0 +1,204 @@
+@{
+    ViewData["Title"] = "Bảng Điều Khiển Tổng Quan (Area Admin)";
+    var recentBookings = ViewBag.RecentBookings as IEnumerable<RepairBookingDto> ?? Enumerable.Empty<RepairBookingDto>();
+}
+
+<!-- Welcome Banner -->
+<div class="card p-4 rounded-4 border-0 shadow-sm mb-4 bg-primary text-white">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h3 class="fw-bold mb-1">Chào mừng bạn trở lại, @(User.Identity?.Name ?? "Admin")!</h3>
+            <p class="mb-0 text-white-50">Khu vực quản trị riêng biệt (Area Admin) &bull; Chỉ tài khoản vai trò <strong>Admin</strong> mới có quyền truy cập.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-area="Admin" asp-controller="Bookings" asp-action="Index" class="btn btn-light text-primary fw-semibold rounded-pill px-3 shadow-sm">
+                <i class="bi bi-calendar2-check me-1"></i> Quản Lý Đặt Lịch
+            </a>
+            <a asp-area="Admin" asp-controller="Repairs" asp-action="Index" class="btn btn-outline-light rounded-pill px-3">
+                <i class="bi bi-tools me-1"></i> Quản Lý Dịch Vụ
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- KPI Metric Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-sm-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Tổng lượt đặt lịch</div>
+                    <div class="stat-value text-primary mt-1">@ViewBag.TotalBookings</div>
+                    <small class="text-success"><i class="bi bi-arrow-up-right me-1"></i>Hoạt động</small>
+                </div>
+                <div class="stat-icon bg-primary-subtle text-primary">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Chờ xác nhận</div>
+                    <div class="stat-value text-warning mt-1">@ViewBag.PendingBookings</div>
+                    <small class="text-warning"><i class="bi bi-clock-history me-1"></i>Cần xử lý gấp</small>
+                </div>
+                <div class="stat-icon bg-warning-subtle text-warning">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Đang sửa / Đã duyệt</div>
+                    <div class="stat-value text-info mt-1">@ViewBag.ConfirmedBookings</div>
+                    <small class="text-info"><i class="bi bi-tools me-1"></i>Kỹ thuật đang làm</small>
+                </div>
+                <div class="stat-icon bg-info-subtle text-info">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-sm-6">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Đã hoàn thành</div>
+                    <div class="stat-value text-success mt-1">@ViewBag.CompletedBookings</div>
+                    <small class="text-success"><i class="bi bi-check-all me-1"></i>Thành công</small>
+                </div>
+                <div class="stat-icon bg-success-subtle text-success">
+                    <i class="bi bi-patch-check-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="card p-4 rounded-4 border-0 shadow-sm h-100 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-graph-up me-2 text-primary"></i>Lượt Đặt Lịch Trong Tuần</h6>
+                <span class="badge bg-light text-muted">7 ngày gần nhất</span>
+            </div>
+            <div style="height: 260px;">
+                <canvas id="bookingWeeklyLineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card p-4 rounded-4 border-0 shadow-sm h-100 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>Tỷ Lệ Trạng Thái</h6>
+            </div>
+            <div style="height: 260px; position: relative;">
+                <canvas id="bookingStatusPieChart"
+                        data-pending="@ViewBag.PendingBookings"
+                        data-confirmed="@ViewBag.ConfirmedBookings"
+                        data-completed="@ViewBag.CompletedBookings"
+                        data-cancelled="@ViewBag.CancelledBookings"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Bookings Table (AJAX Enabled) -->
+<div class="table-card">
+    <div class="table-card-header">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-clock-history text-primary fs-5"></i>
+            <h5>Lịch Đặt Sửa Chữa Mới Nhất (Đổi trạng thái trực tiếp qua AJAX)</h5>
+        </div>
+        <a asp-area="Admin" asp-controller="Bookings" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-pill">
+            Xem Tất Cả (@ViewBag.TotalBookings)
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle" id="recentBookingsTable">
+            <thead>
+                <tr>
+                    <th>Mã Đơn</th>
+                    <th>Khách Hàng</th>
+                    <th>Số Điện Thoại</th>
+                    <th>Dịch Vụ Sửa Chữa</th>
+                    <th>Ngày Hẹn</th>
+                    <th>Trạng Thái (Đổi tức thì)</th>
+                    <th class="text-end">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody id="bookingTableBody">
+                @foreach (var b in recentBookings)
+                {
+                    <tr id="booking-row-@b.Id" data-status="@b.Status">
+                        <td><span class="badge bg-light text-dark border">#@b.Id</span></td>
+                        <td class="col-customer fw-semibold">@b.CustomerName</td>
+                        <td class="col-phone text-muted small"><i class="bi bi-telephone me-1"></i>@b.PhoneNumber</td>
+                        <td>@(string.IsNullOrEmpty(b.RepairName) ? "Sửa chữa chung" : b.RepairName)</td>
+                        <td class="small">@b.BookingDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <select class="form-select form-select-sm fw-semibold booking-status-select @(b.Status switch { "Pending" => "bg-warning-subtle text-warning-emphasis border-warning", "Confirmed" => "bg-info-subtle text-info-emphasis border-info", "Completed" => "bg-success-subtle text-success-emphasis border-success", _ => "bg-secondary-subtle text-secondary-emphasis border-secondary" })" 
+                                    data-id="@b.Id" data-current="@b.Status">
+                                <option value="Pending" selected="@(b.Status == "Pending")">Chờ xử lý</option>
+                                <option value="Confirmed" selected="@(b.Status == "Confirmed")">Đã xác nhận</option>
+                                <option value="Completed" selected="@(b.Status == "Completed")">Hoàn thành</option>
+                                <option value="Cancelled" selected="@(b.Status == "Cancelled")">Đã hủy</option>
+                            </select>
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-action btn-outline-primary btn-view-booking me-1" data-id="@b.Id" title="Xem chi tiết">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button type="button" class="btn btn-action btn-outline-danger btn-delete-booking" data-id="@b.Id" title="Xóa lịch hẹn">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Xem Chi Tiết Lịch Đặt -->
+<div class="modal fade" id="viewBookingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title fw-bold">Chi Tiết Lịch Đặt <span id="viewBookingId" class="text-primary"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted small">Trạng thái:</span>
+                    <div id="viewStatusBadge"></div>
+                </div>
+                <div class="d-flex flex-column gap-2 small">
+                    <div><strong>Khách hàng:</strong> <span id="viewCustomerName"></span></div>
+                    <div><strong>Số điện thoại:</strong> <span id="viewPhoneNumber"></span></div>
+                    <div><strong>Dịch vụ:</strong> <span id="viewRepairName"></span></div>
+                    <div><strong>Ngày hẹn:</strong> <span id="viewBookingDate"></span></div>
+                    <div class="mt-2 p-3 bg-light rounded-3">
+                        <strong>Ghi chú / Yêu cầu:</strong>
+                        <p id="viewNotes" class="mb-0 text-secondary mt-1"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light p-2">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,141 @@
+@model IEnumerable<MenuDto>
+@{
+    ViewData["Title"] = "Quản Lý Menu Điều Hướng (Area Admin)";
+    var parentMenus = ViewBag.ParentMenus as IEnumerable<MenuDto> ?? Enumerable.Empty<MenuDto>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Menu Điều Hướng Website</h4>
+        <p class="text-muted small mb-0">Tùy biến thanh điều hướng chính và các menu phân cấp Cha - Con (Area Admin &bull; Role: Admin)</p>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm" id="btnNewMenu">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Menu Mới
+    </button>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-list-nested text-primary me-2"></i>Danh Sách Menu (@Model.Count() mục)
+        </h5>
+        <span class="badge bg-light text-muted border">AJAX CRUD</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle" id="menusTable">
+            <thead>
+                <tr>
+                    <th style="width: 70px;">Mã</th>
+                    <th>Icon</th>
+                    <th>Tiêu Đề Menu</th>
+                    <th>Đường Dẫn URL</th>
+                    <th>Menu Cha</th>
+                    <th>Thứ Tự</th>
+                    <th>Trạng Thái</th>
+                    <th class="text-end" style="width: 120px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr id="menu-row-@m.Id">
+                        <td><span class="badge bg-light text-dark border">#@m.Id</span></td>
+                        <td>
+                            <i class="bi @(string.IsNullOrEmpty(m.Icon) ? "bi-link-45deg" : m.Icon) fs-5 text-primary"></i>
+                        </td>
+                        <td class="fw-bold text-dark">
+                            @if (m.ParentId.HasValue)
+                            {
+                                <span class="text-muted me-1">&bull;</span>
+                            }
+                            @m.Title
+                        </td>
+                        <td class="small font-monospace text-muted">@m.Url</td>
+                        <td class="small text-secondary">
+                            @(string.IsNullOrEmpty(m.ParentTitle) ? "-" : m.ParentTitle)
+                        </td>
+                        <td><span class="badge bg-light text-dark border">@m.SortOrder</span></td>
+                        <td>
+                            @if (m.IsActive)
+                            {
+                                <span class="badge bg-success-subtle text-success border border-success-subtle">Hiện</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">Ẩn</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-action btn-outline-primary btn-edit-menu me-1" data-id="@m.Id" title="Sửa menu">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button type="button" class="btn btn-action btn-outline-danger btn-delete-menu" data-id="@m.Id" title="Xóa menu">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm / Sửa Menu (AJAX) -->
+<div class="modal fade" id="menuModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-primary text-white p-3">
+                <h5 class="modal-title fw-bold" id="menuModalLabel">Thêm Menu Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="menuModalForm">
+                <input type="hidden" id="menuFormId" />
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tiêu đề menu <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="menuFormTitle" placeholder="Ví dụ: Bảng giá dịch vụ" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Đường dẫn URL <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="menuFormUrl" placeholder="Ví dụ: /#pricing hoặc /repair" required />
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Class Icon (Bootstrap Icons)</label>
+                            <input type="text" class="form-control" id="menuFormIcon" placeholder="bi-tools" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Thứ tự sắp xếp (SortOrder)</label>
+                            <input type="number" class="form-control" id="menuFormSortOrder" value="1" min="1" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Menu Cha (để trống nếu là menu chính)</label>
+                        <select class="form-select" id="menuFormParentId">
+                            <option value="">-- Menu Gốc (Không có cha) --</option>
+                            @foreach (var parent in parentMenus)
+                            {
+                                <option value="@parent.Id">@parent.Title</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-check form-switch mt-3">
+                        <input class="form-check-input" type="checkbox" id="menuFormIsActive" checked />
+                        <label class="form-check-label fw-semibold" for="menuFormIsActive">Kích hoạt hiển thị</label>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold px-4 shadow-sm">
+                        <i class="bi bi-save me-1"></i> Lưu Menu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

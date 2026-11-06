@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DMS Quản Trị Hệ Thống (Area Admin)</title>
+
+    <!-- Bootstrap 5 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
+
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="~/css/admin.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-body">
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar text-white d-flex flex-column flex-shrink-0" style="width: 260px;">
+            <div class="sidebar-brand">
+                <i class="bi bi-snow2 text-primary fs-3"></i>
+                <div>
+                    <div class="lh-1">DMS ADMIN</div>
+                    <small class="text-white-50 fs-6 fw-normal">Area Admin &bull; Role: Admin</small>
+                </div>
+            </div>
+
+            <ul class="nav nav-pills flex-column mb-auto mt-3">
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                        <i class="bi bi-speedometer2 fs-5"></i> Bảng điều khiển
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Bookings" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Bookings" asp-action="Index">
+                        <i class="bi bi-calendar-check fs-5"></i> Quản lý Đặt lịch
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Repairs" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Repairs" asp-action="Index">
+                        <i class="bi bi-tools fs-5"></i> Dịch vụ sửa chữa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Categories" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                        <i class="bi bi-grid fs-5"></i> Quản lý Danh mục
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Menus" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Menus" asp-action="Index">
+                        <i class="bi bi-list-nested fs-5"></i> Quản lý Menu
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Slides" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Slides" asp-action="Index">
+                        <i class="bi bi-images fs-5"></i> Slide & Banner
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Analytics" asp-action="Index">
+                        <i class="bi bi-graph-up-arrow fs-5"></i> Báo cáo thống kê
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Settings" ? "active" : "")" 
+                       asp-area="Admin" asp-controller="Settings" asp-action="Index">
+                        <i class="bi bi-gear-fill fs-5"></i> Cấu hình Hệ thống
+                    </a>
+                </li>
+
+                <hr class="border-secondary mx-3 my-2" />
+
+                <li class="nav-item">
+                    <a class="nav-link text-info" asp-area="" asp-controller="Home" asp-action="Index" target="_blank">
+                        <i class="bi bi-box-arrow-up-right fs-5"></i> Xem Trang Khách Hàng
+                    </a>
+                </li>
+            </ul>
+
+            <div class="p-3 border-top border-secondary">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="bg-primary rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <div class="small">
+                            <div class="fw-bold text-white">@(User.Identity?.Name ?? "Admin")</div>
+                            <div class="badge bg-danger-subtle text-danger" style="font-size: 0.7rem;">Role: Admin</div>
+                        </div>
+                    </div>
+                    <a asp-area="" asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-danger" title="Đăng xuất">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="flex-grow-1 d-flex flex-column" style="min-width: 0;">
+            <!-- Topbar -->
+            <header class="admin-topbar d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <h5 class="mb-0 fw-bold text-dark">@ViewData["Title"]</h5>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill small">
+                        <i class="bi bi-shield-check me-1"></i> Area: Admin [Role: Admin]
+                    </div>
+                    <a asp-area="" asp-controller="Account" asp-action="Logout" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Body -->
+            <div class="p-4 flex-grow-1 overflow-auto">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- DMS Unified AJAX Client -->
+    <script src="~/js/dms-api.js"></script>
+    <!-- Admin Management Scripts -->
+    <script src="~/js/admin.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

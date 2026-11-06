@@ -1,0 +1,136 @@
+@model IEnumerable<RepairDto>
+@{
+    ViewData["Title"] = "Quản Lý Dịch Vụ Sửa Chữa (Area Admin)";
+    var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
+}
+
+<!-- Top Action Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Dịch Vụ Sửa Chữa (Bài Viết)</h4>
+        <p class="text-muted small mb-0">Quản lý bài viết dịch vụ, giá cả và nội dung hướng dẫn sửa chữa (Area Admin)</p>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm" id="btnNewRepair">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Dịch Vụ Mới
+    </button>
+</div>
+
+<!-- Repairs Table Card -->
+<div class="table-card">
+    <div class="table-card-header">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-tools text-primary me-2"></i>Danh Sách Dịch Vụ (@Model.Count() dịch vụ)
+        </h5>
+        <span class="badge bg-light text-muted border">AJAX CRUD</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table align-middle" id="repairsTable">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">Mã</th>
+                    <th style="width: 80px;">Hình Ảnh</th>
+                    <th>Tên Dịch Vụ</th>
+                    <th>Danh Mục</th>
+                    <th>Slug URL</th>
+                    <th>Ngày Tạo</th>
+                    <th class="text-end" style="width: 120px;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr id="repair-row-@r.Id">
+                        <td><span class="badge bg-light text-dark border">#@r.Id</span></td>
+                        <td>
+                            <img src="@(string.IsNullOrEmpty(r.Img) ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" : r.Img)" 
+                                 alt="@r.Name" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;" />
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark">@r.Name</div>
+                            <small class="text-muted text-truncate d-block" style="max-width: 320px;">@r.Description</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
+                                @(string.IsNullOrEmpty(r.CategoryName) ? "Điện lạnh" : r.CategoryName)
+                            </span>
+                        </td>
+                        <td class="small text-muted font-monospace">@r.Slug</td>
+                        <td class="small text-muted">@(r.Created?.ToString("dd/MM/yyyy") ?? "-")</td>
+                        <td class="text-end">
+                            <a asp-area="" asp-controller="Repair" asp-action="Details" asp-route-id="@r.Id" target="_blank" class="btn btn-action btn-outline-info me-1" title="Xem trên web">
+                                <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                            <button type="button" class="btn btn-action btn-outline-primary btn-edit-repair me-1" data-id="@r.Id" title="Sửa dịch vụ">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button type="button" class="btn btn-action btn-outline-danger btn-delete-repair" data-id="@r.Id" title="Xóa dịch vụ">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm / Sửa Dịch Vụ (AJAX Submit) -->
+<div class="modal fade" id="repairModal" tabindex="-1" aria-labelledby="repairModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header bg-primary text-white p-3">
+                <h5 class="modal-title fw-bold" id="repairModalLabel">Thêm Dịch Vụ Sửa Chữa Mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="repairModalForm">
+                <input type="hidden" id="repairFormId" />
+                <div class="modal-body p-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Tên dịch vụ <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="repairFormName" placeholder="Ví dụ: Bảo dưỡng máy lạnh âm trần" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Danh mục thiết bị</label>
+                            <select class="form-select" id="repairFormCategory">
+                                <option value="">-- Chọn danh mục --</option>
+                                @foreach (var cat in categories)
+                                {
+                                    <option value="@cat.Id">@cat.Name</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Đường dẫn Slug (URL thân thiện)</label>
+                            <input type="text" class="form-control" id="repairFormSlug" placeholder="bao-duong-may-lanh-am-tran" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">URL Hình ảnh minh họa</label>
+                            <input type="url" class="form-control" id="repairFormImg" placeholder="https://images.unsplash.com/..." />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mô tả ngắn gọn <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="repairFormDescription" rows="2" placeholder="Tóm tắt quy trình và phạm vi dịch vụ..." required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nội dung chi tiết (HTML)</label>
+                        <textarea class="form-control font-monospace small" id="repairFormContent" rows="6" placeholder="<p>Quy trình kỹ thuật và cam kết dịch vụ...</p>"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light p-3">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary fw-semibold px-4 shadow-sm">
+                        <i class="bi bi-save me-1"></i> Lưu Thay Đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

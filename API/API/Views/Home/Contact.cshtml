@@ -1,0 +1,127 @@
+@inject Dms.Application.Interfaces.ISystemSettingService SettingService
+@{
+    ViewData["Title"] = "Liên Hệ - DMS Điện Lạnh";
+    var address = await SettingService.GetValueAsync(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, P. Tân Hưng, Quận 7, TP. Hồ Chí Minh");
+    var hotline = await SettingService.GetValueAsync(SystemSettingKeys.Hotline, "0909 123 456");
+    var email = await SettingService.GetValueAsync(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
+    var workingHours = await SettingService.GetValueAsync(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
+    var hotlineRaw = hotline.Replace(" ", "");
+}
+
+<!-- Page Header -->
+<div class="bg-dark text-white py-5">
+    <div class="container text-center py-4">
+        <h1 class="fw-bold mb-2">Liên Hệ Với DMS Điện Lạnh</h1>
+        <p class="text-white-50 mb-0">Chúng tôi sẵn sàng lắng nghe và hỗ trợ quý khách hàng 24/7</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Contact Information -->
+        <div class="col-lg-5">
+            <h4 class="fw-bold mb-4">Thông Tin Trung Tâm</h4>
+            <div class="d-flex flex-column gap-4">
+                <div class="d-flex gap-3">
+                    <div class="bg-primary-subtle text-primary rounded-3 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-geo-alt fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Trụ sở chính:</h6>
+                        <p class="text-secondary small mb-0">@address</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <div class="bg-success-subtle text-success rounded-3 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-telephone fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Tổng đài & Hotline phục vụ:</h6>
+                        <p class="text-secondary small mb-1">Hotline: <a href="tel:@hotlineRaw" class="text-danger fw-bold text-decoration-none">@hotline</a> (Hỗ trợ khẩn cấp 24/7)</p>
+                        <p class="text-secondary small mb-0">Thời gian làm việc: <strong>@workingHours</strong></p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <div class="bg-info-subtle text-info rounded-3 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-envelope fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Hòm thư điện tử:</h6>
+                        <p class="text-secondary small mb-0"><a href="mailto:@email" class="text-secondary text-decoration-none">@email</a></p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <div class="bg-warning-subtle text-warning-emphasis rounded-3 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-clock fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Thời gian hoạt động:</h6>
+                        <p class="text-secondary small mb-0">@workingHours</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branches List -->
+            <div class="card p-3 rounded-4 bg-light border-0 mt-4">
+                <h6 class="fw-bold mb-2"><i class="bi bi-buildings me-2 text-primary"></i>Hệ thống chi nhánh hỗ trợ siêu tốc:</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                    <li>&bull; <strong>Quận 1, 3:</strong> 45 Hai Bà Trưng, Phường Bến Nghé</li>
+                    <li>&bull; <strong>Quận Bình Thạnh:</strong> 88 Điện Biên Phủ, Phường 15</li>
+                    <li>&bull; <strong>Quận Tân Bình:</strong> 120 Cộng Hòa, Phường 12</li>
+                    <li>&bull; <strong>TP. Thủ Đức:</strong> 230 Võ Văn Ngân, Phường Bình Thọ</li>
+                    <li>&bull; <strong>Hà Nội:</strong> 99 Nguyễn Trãi, Thanh Xuân, Hà Nội</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact Form (Submits via AJAX) -->
+        <div class="col-lg-7">
+            <div class="card p-4 p-md-5 rounded-4 shadow-sm border">
+                <h4 class="fw-bold mb-2">Gửi Tin Nhắn / Yêu Cầu Cho Chúng Tôi</h4>
+                <p class="text-secondary small mb-4">
+                    Nếu bạn có thắc mắc về giá cả, tư vấn kỹ thuật hoặc cần phản ánh chất lượng phục vụ, hãy để lại tin nhắn dưới đây:
+                </p>
+
+                <form id="contactForm">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Họ và tên của bạn <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="contactName" placeholder="Nguyễn Văn A" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="contactPhone" placeholder="0909 xxx xxx" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Địa chỉ Email</label>
+                        <input type="email" class="form-control" id="contactEmail" placeholder="example@email.com" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Chủ đề yêu cầu</label>
+                        <select class="form-select" id="contactSubject">
+                            <option value="Tư vấn dịch vụ">Tư vấn dịch vụ sửa chữa</option>
+                            <option value="Báo giá hợp đồng số lượng lớn">Báo giá hợp đồng số lượng lớn (Công ty/Trường học)</option>
+                            <option value="Bảo hành sau sửa chữa">Bảo hành sau sửa chữa</option>
+                            <option value="Góp ý phản ánh">Góp ý, phản ánh chất lượng phục vụ</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Nội dung chi tiết <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="contactMessage" rows="4" placeholder="Nhập câu hỏi hoặc yêu cầu cần hỗ trợ..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 fw-semibold shadow-sm w-100">
+                        <i class="bi bi-send me-2"></i> Gửi Tin Nhắn
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

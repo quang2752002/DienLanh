@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj": {}
+    "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj": {}
   },
   "projects": {
-    "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj": {
+    "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj",
+        "projectUniqueName": "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj",
         "projectName": "Dms.Application.Shared",
-        "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj",
+        "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj",
         "packagesPath": "C:\\Users\\quang\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\obj\\",
+        "outputPath": "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -69,14 +69,14 @@
         }
       }
     },
-    "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj": {
+    "D:\\vscode\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj",
+        "projectUniqueName": "D:\\vscode\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj",
         "projectName": "Dms.Application",
-        "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj",
+        "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj",
         "packagesPath": "C:\\Users\\quang\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\obj\\",
+        "outputPath": "D:\\vscode\\DienLanh\\API\\Dms.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -97,11 +97,11 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj": {
-                "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj"
+              "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj": {
+                "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Application.Shared\\Dms.Application.Shared.csproj"
               },
-              "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj": {
-                "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj"
+              "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj": {
+                "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj"
               }
             }
           }
@@ -155,14 +155,14 @@
         }
       }
     },
-    "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj": {
+    "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
+        "projectUniqueName": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
         "projectName": "Dms.Domain",
-        "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
+        "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
         "packagesPath": "C:\\Users\\quang\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\obj\\",
+        "outputPath": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -230,14 +230,14 @@
         }
       }
     },
-    "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj": {
+    "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj",
+        "projectUniqueName": "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj",
         "projectName": "Dms.Infrastructure",
-        "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj",
+        "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\Dms.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\quang\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Infrastructure\\obj\\",
+        "outputPath": "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -258,8 +258,8 @@
           "net6.0": {
             "targetAlias": "net6.0",
             "projectReferences": {
-              "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj": {
-                "projectPath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj"
+              "D:\\vscode\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj": {
+                "projectPath": "D:\\vscode\\DienLanh\\API\\Dms.Application\\Dms.Application.csproj"
               }
             }
           }

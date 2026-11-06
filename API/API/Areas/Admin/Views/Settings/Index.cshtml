@@ -1,0 +1,130 @@
+@model Dictionary<string, string>
+@{
+    ViewData["Title"] = "Cấu Hình Hệ Thống";
+    var address = Model.GetValueOrDefault(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, Q.7, TP.HCM");
+    var hotline = Model.GetValueOrDefault(SystemSettingKeys.Hotline, "0909 123 456");
+    var email = Model.GetValueOrDefault(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
+    var workingHours = Model.GetValueOrDefault(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
+    var companyName = Model.GetValueOrDefault(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-gear-fill text-primary me-2"></i>Cấu Hình Hệ Thống (SystemSetting)</h4>
+        <small class="text-secondary">Quản lý các thông tin liên hệ, hotline, trụ sở và giờ làm việc được truy vấn qua các hằng số key <code>SystemSettingKeys</code></small>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm border-0 d-flex align-items-center gap-2 mb-4" role="alert">
+        <i class="bi bi-check-circle-fill fs-5 text-success"></i>
+        <div>@TempData["SuccessMessage"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row g-4">
+    <!-- Form Settings Card -->
+    <div class="col-lg-8">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-4">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom text-dark">
+                <i class="bi bi-sliders me-2 text-primary"></i>Thông Tin Liên Hệ & Doanh Nghiệp
+            </h5>
+
+            <form asp-action="Index" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Tên Công Ty / Thương Hiệu
+                        <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.CompanyName</span>
+                    </label>
+                    <input type="text" name="settings[@SystemSettingKeys.CompanyName]" class="form-control rounded-3" value="@companyName" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Trụ Sở Chính / Địa Chỉ
+                        <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.Address</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt text-primary"></i></span>
+                        <input type="text" name="settings[@SystemSettingKeys.Address]" class="form-control rounded-end-3" value="@address" required />
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Hotline Liên Hệ Trực Tiếp
+                            <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.Hotline</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone text-primary"></i></span>
+                            <input type="text" name="settings[@SystemSettingKeys.Hotline]" class="form-control rounded-end-3" value="@hotline" required />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Email Hỗ Trợ Khách Hàng
+                            <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.Email</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-primary"></i></span>
+                            <input type="email" name="settings[@SystemSettingKeys.Email]" class="form-control rounded-end-3" value="@email" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        Giờ Làm Việc
+                        <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.WorkingHours</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-clock text-primary"></i></span>
+                        <input type="text" name="settings[@SystemSettingKeys.WorkingHours]" class="form-control rounded-end-3" value="@workingHours" required />
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                    <button type="submit" class="btn btn-primary px-4 py-2 rounded-3 fw-bold shadow-sm">
+                        <i class="bi bi-save me-1"></i> Lưu Cấu Hình
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Live Preview Box Card -->
+    <div class="col-lg-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-dark text-white p-4">
+            <h6 class="text-white fw-bold mb-3 text-uppercase border-bottom border-secondary pb-2">
+                <i class="bi bi-eye text-info me-2"></i>Xem Trước Footer Ngoài Khách Hàng
+            </h6>
+
+            <div class="p-3 rounded-3" style="background-color: #0d1527; border: 1px solid #1e293b;">
+                <h6 class="text-white fw-bold mb-3 text-uppercase">Liên Hệ Trực Tiếp</h6>
+                <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary mb-0">
+                    <li><i class="bi bi-geo-alt text-primary me-2"></i> Trụ sở: <span class="text-white-50">@address</span></li>
+                    <li><i class="bi bi-telephone text-primary me-2"></i> Hotline: <strong class="text-white">@hotline</strong></li>
+                    <li><i class="bi bi-envelope text-primary me-2"></i> Email: <span class="text-white-50">@email</span></li>
+                    <li><i class="bi bi-clock text-primary me-2"></i> Giờ làm: <span class="text-white-50">@workingHours</span></li>
+                </ul>
+            </div>
+
+            <div class="mt-4 pt-3 border-top border-secondary small text-white-50">
+                <div class="fw-semibold text-info mb-1"><i class="bi bi-info-circle me-1"></i> Hướng Dẫn Kỹ Thuật:</div>
+                Toàn bộ dữ liệu được lưu tại bảng <code>SystemSettings</code> trong cơ sở dữ liệu và truy vấn trong code C# bằng các constant:
+                <ul class="font-monospace text-warning small mt-2 ps-3 mb-0">
+                    <li>SystemSettingKeys.CompanyName</li>
+                    <li>SystemSettingKeys.Address</li>
+                    <li>SystemSettingKeys.Hotline</li>
+                    <li>SystemSettingKeys.Email</li>
+                    <li>SystemSettingKeys.WorkingHours</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

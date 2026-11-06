@@ -1,0 +1,119 @@
+@model IEnumerable<RepairBookingDto>
+@{
+    ViewData["Title"] = "Báo Cáo Phân Tích Dịch Vụ (Area Admin)";
+    var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
+
+    int total = Model.Count();
+    int pending = Model.Count(b => b.Status == "Pending");
+    int confirmed = Model.Count(b => b.Status == "Confirmed");
+    int completed = Model.Count(b => b.Status == "Completed");
+    int cancelled = Model.Count(b => b.Status == "Cancelled");
+
+    double completionRate = total > 0 ? Math.Round((double)completed / total * 100, 1) : 0;
+    long estimatedRevenue = completed * 350000;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1">Báo Cáo Phân Tích Hiệu Suất</h4>
+        <p class="text-muted small mb-0">Theo dõi doanh thu ước tính và tỷ lệ hoàn thành (Area Admin &bull; Role: Admin)</p>
+    </div>
+    <div class="badge bg-primary px-3 py-2 rounded-pill">
+        <i class="bi bi-shield-check me-1"></i> Quyền Quản Trị Viên (Admin)
+    </div>
+</div>
+
+<!-- Quick Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <div class="stat-label">Tỷ Lệ Hoàn Thành</div>
+            <div class="stat-value text-success mt-1">@completionRate%</div>
+            <div class="progress mt-2" style="height: 6px;">
+                <div class="progress-bar bg-success" role="progressbar" style="width: @completionRate%" aria-valuenow="@completionRate" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <div class="stat-label">Doanh Thu Ước Tính</div>
+            <div class="stat-value text-primary mt-1">@estimatedRevenue.ToString("N0")<small class="fs-6 text-muted">đ</small></div>
+            <small class="text-muted">Dựa trên đơn hoàn thành</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <div class="stat-label">Đơn Cần Xử Lý Gấp</div>
+            <div class="stat-value text-warning mt-1">@pending</div>
+            <small class="text-warning">Chờ gọi xác nhận</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card">
+            <div class="stat-label">Tổng Dịch Vụ Đang Chạy</div>
+            <div class="stat-value text-info mt-1">@repairs.Count()</div>
+            <small class="text-muted">Danh mục bài viết</small>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card p-4 rounded-4 border-0 shadow-sm bg-white h-100">
+            <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Số Lượng Đặt Lịch Theo Trạng Thái</h6>
+            <div style="height: 300px;">
+                <canvas id="analyticsBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card p-4 rounded-4 border-0 shadow-sm bg-white h-100">
+            <h6 class="fw-bold mb-3 text-dark"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Cơ Cấu Trạng Thái Đơn Hàng</h6>
+            <div style="height: 250px; position: relative;">
+                <canvas id="bookingStatusPieChart"
+                        data-pending="@pending"
+                        data-confirmed="@confirmed"
+                        data-completed="@completed"
+                        data-cancelled="@cancelled"></canvas>
+            </div>
+            <div class="d-flex justify-content-around text-center mt-3 pt-3 border-top small">
+                <div><span class="badge bg-warning text-dark">Chờ: @pending</span></div>
+                <div><span class="badge bg-info text-dark">Duyệt: @confirmed</span></div>
+                <div><span class="badge bg-success">Xong: @completed</span></div>
+                <div><span class="badge bg-secondary">Hủy: @cancelled</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const barCtx = document.getElementById('analyticsBarChart');
+            if (barCtx && typeof Chart !== 'undefined') {
+                new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Chờ xử lý', 'Đã xác nhận', 'Hoàn thành', 'Đã hủy'],
+                        datasets: [{
+                            label: 'Số lượng lịch đặt',
+                            data: [@pending, @confirmed, @completed, @cancelled],
+                            backgroundColor: ['#f59e0b', '#3b82f6', '#10b981', '#6b7280'],
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        });
+    </script>
+}

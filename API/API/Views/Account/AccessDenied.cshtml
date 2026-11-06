@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Không Có Quyền Truy Cập";
+}
+
+<div class="container py-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-5 border-0 shadow rounded-4 bg-white">
+                <i class="bi bi-shield-x text-danger display-1 mb-3"></i>
+                <h3 class="fw-bold text-danger mb-2">Truy Cập Bị Từ Chối</h3>
+                <p class="text-secondary mb-4">
+                    Khu vực Quản Trị (<strong>Area Admin</strong>) yêu cầu tài khoản phải có quyền <strong>Role Admin</strong>.
+                    Tài khoản hiện tại của bạn không đủ quyền hạn để truy cập trang này.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+                        <i class="bi bi-house-door me-1"></i> Trang Chủ
+                    </a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Đăng Nhập Tài Khoản Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

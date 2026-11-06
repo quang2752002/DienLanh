@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "aj2GEmytP+w=",
+  "dgSpecHash": "yHlyxkxSor8=",
   "success": true,
-  "projectFilePath": "D:\\Project\\DienLanh\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
+  "projectFilePath": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Dms.Domain.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\quang\\.nuget\\packages\\google.apis.core\\1.74.0\\google.apis.core.1.74.0.nupkg.sha512",
     "C:\\Users\\quang\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\6.0.0\\microsoft.aspnetcore.cryptography.internal.6.0.0.nupkg.sha512",

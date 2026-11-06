@@ -19,6 +19,7 @@ namespace Dms.Infrastructure.Persistence
         public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
         public DbSet<Repair> Repairs => Set<Repair>();
         public DbSet<RepairBooking> RepairBookings => Set<RepairBooking>();
+        public DbSet<Slide> Slides => Set<Slide>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -79,6 +80,20 @@ namespace Dms.Infrastructure.Persistence
                 entity.Property(e => e.Key).IsRequired().HasMaxLength(100);
                 entity.Property(e => e.Value).IsRequired().HasMaxLength(2000);
                 entity.Property(e => e.Description).HasMaxLength(500);
+            });
+
+            modelBuilder.Entity<Slide>(entity =>
+            {
+                entity.ToTable("Slides");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Title).IsRequired().HasMaxLength(250);
+                entity.Property(e => e.SubTitle).HasMaxLength(500);
+                entity.Property(e => e.BadgeText).HasMaxLength(150);
+                entity.Property(e => e.ImageUrl).IsRequired().HasMaxLength(500);
+                entity.Property(e => e.ButtonText).HasMaxLength(100);
+                entity.Property(e => e.ButtonLink).HasMaxLength(250);
+                entity.Property(e => e.SecondaryButtonText).HasMaxLength(100);
+                entity.Property(e => e.SecondaryButtonLink).HasMaxLength(250);
             });
 
             // Đổi tên các bảng Identity thành tên thân thiện hơn

@@ -1,0 +1,89 @@
+@model TipDto
+@{
+    ViewData["Title"] = Model.Title + " - DMS Cẩm Nang";
+    var allTips = ViewBag.AllTips as IEnumerable<TipDto> ?? Enumerable.Empty<TipDto>();
+    var relatedTips = allTips.Where(t => t.Id != Model.Id).Take(3).ToList();
+}
+
+<!-- Breadcrumb -->
+<div class="bg-light py-3 border-bottom">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Tips" asp-action="Index">Cẩm nang & Mẹo vặt</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-8">
+            <span class="badge bg-info text-dark fw-bold px-3 py-2 rounded-pill mb-2">Cẩm Nang Điện Lạnh</span>
+            <h1 class="fw-bold mb-3 text-dark">@Model.Title</h1>
+            
+            <div class="d-flex align-items-center gap-3 text-secondary small mb-4 pb-3 border-bottom">
+                <div><i class="bi bi-person me-1"></i> Tác giả: <strong>@Model.Author</strong></div>
+                <div><i class="bi bi-calendar3 me-1"></i> @Model.Created.ToString("dd/MM/yyyy")</div>
+                <div><i class="bi bi-clock me-1"></i> 5 phút đọc</div>
+            </div>
+
+            <p class="lead text-secondary fw-semibold mb-4">@Model.ShortDescription</p>
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <div class="rounded-4 overflow-hidden mb-4 shadow-sm">
+                    <img src="@Model.ImageUrl" alt="@Model.Title" class="w-100" style="max-height: 420px; object-fit: cover;" />
+                </div>
+            }
+
+            <div class="article-content lh-lg text-secondary">
+                @Html.Raw(Model.Content)
+            </div>
+
+            <!-- Share & Booking Action -->
+            <div class="card p-4 rounded-4 bg-light border-0 mt-5 text-center">
+                <h5 class="fw-bold mb-2">Thiết bị điện lạnh nhà bạn đang gặp sự cố?</h5>
+                <p class="text-secondary small mb-3">Đừng tự ý tháo mở nếu không có chuyên môn an toàn điện. Hãy gọi kỹ thuật viên DMS để được kiểm tra tận nơi miễn phí.</p>
+                <div>
+                    <a href="/Booking" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                        <i class="bi bi-calendar2-check me-2"></i> Đặt Lịch Kiểm Tra Ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 100px;">
+                <div class="card p-4 rounded-4 shadow-sm border bg-white mb-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-journal-text text-primary me-2"></i>Bài Viết Liên Quan</h6>
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var tip in relatedTips)
+                        {
+                            <div class="d-flex gap-3 align-items-center">
+                                <img src="@tip.ImageUrl" alt="@tip.Title" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;" />
+                                <div>
+                                    <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1">
+                                        @tip.Title
+                                    </a>
+                                    <small class="text-muted">@tip.Created.ToString("dd/MM/yyyy")</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card p-4 rounded-4 bg-primary text-white border-0 shadow">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-telephone-fill me-2"></i>Tư Vấn Miễn Phí</h5>
+                    <p class="small text-white-50 mb-3">Tổng đài viên trực 24/7 sẵn sàng giải đáp thắc mắc về kỹ thuật điện lạnh.</p>
+                    <a href="tel:0909123456" class="btn btn-light rounded-pill fw-bold text-primary w-100">
+                        Gọi 0909 123 456
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

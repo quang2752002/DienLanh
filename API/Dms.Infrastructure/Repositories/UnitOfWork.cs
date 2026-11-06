@@ -12,6 +12,7 @@ namespace Dms.Infrastructure.Repositories
         private IGenericRepository<SystemSetting>? _systemSettings;
         private IGenericRepository<Repair>? _repairs;
         private IGenericRepository<RepairBooking>? _repairBookings;
+        private IGenericRepository<Slide>? _slides;
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -32,6 +33,9 @@ namespace Dms.Infrastructure.Repositories
 
         public IGenericRepository<RepairBooking> RepairBookings => 
             _repairBookings ??= new GenericRepository<RepairBooking>(_context);
+
+        public IGenericRepository<Slide> Slides => 
+            _slides ??= new GenericRepository<Slide>(_context);
 
         public async Task<int> CompleteAsync()
         {

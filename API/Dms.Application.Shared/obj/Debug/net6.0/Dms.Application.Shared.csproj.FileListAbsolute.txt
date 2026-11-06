@@ -10,3 +10,15 @@ D:\Project\DienLanh\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.App
 D:\Project\DienLanh\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\refint\Dms.Application.Shared.dll
 D:\Project\DienLanh\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.pdb
 D:\Project\DienLanh\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\ref\Dms.Application.Shared.dll
+D:\vscode\DienLanh\API\Dms.Application.Shared\bin\Debug\net6.0\Dms.Application.Shared.deps.json
+D:\vscode\DienLanh\API\Dms.Application.Shared\bin\Debug\net6.0\Dms.Application.Shared.dll
+D:\vscode\DienLanh\API\Dms.Application.Shared\bin\Debug\net6.0\Dms.Application.Shared.pdb
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.AssemblyInfoInputs.cache
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.AssemblyInfo.cs
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.csproj.CoreCompileInputs.cache
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.sourcelink.json
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.dll
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\refint\Dms.Application.Shared.dll
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\Dms.Application.Shared.pdb
+D:\vscode\DienLanh\API\Dms.Application.Shared\obj\Debug\net6.0\ref\Dms.Application.Shared.dll
