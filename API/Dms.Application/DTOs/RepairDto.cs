@@ -12,6 +12,17 @@ namespace Dms.Application.DTOs
         public string? Slug { get; set; }
         public int? CategoryId { get; set; }
         public string? CategoryName { get; set; }
+
+        /// <summary>
+        /// Giá niêm yết / Giá gốc (VNĐ)
+        /// </summary>
+        public decimal? Price { get; set; }
+
+        /// <summary>
+        /// Giá khuyến mãi / Giá sau giảm (VNĐ)
+        /// </summary>
+        public decimal? DiscountPrice { get; set; }
+
         public DateTime? Created { get; set; }
         public string? CreatedBy { get; set; }
         public DateTime? LastModified { get; set; }

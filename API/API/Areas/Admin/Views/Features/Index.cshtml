@@ -1,0 +1,368 @@
+@model IEnumerable<FeatureDto>
+@{
+    ViewData["Title"] = "Quản Lý Điểm Nổi Bật & Cam Kết";
+    var total = Model?.Count() ?? 0;
+    var active = Model?.Count(f => f.IsActive) ?? 0;
+    var inactive = total - active;
+}
+
+<!-- Top Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-patch-check-fill text-primary me-2"></i>Quản Lý Điểm Nổi Bật & Cam Kết Dịch Vụ</h4>
+        <small class="text-secondary">Quản lý 4 cam kết giá trị cốt lõi / lợi thế cạnh tranh hiển thị trên website</small>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm fw-semibold" onclick="openFeatureModal()">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Điểm Mới
+    </button>
+</div>
+
+<!-- Stats Counter Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-4">
+                    <i class="bi bi-card-checklist"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Tổng Cam Kết / Lợi Thế</div>
+                    <h4 class="fw-bold mb-0">@total</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-success-subtle text-success rounded-3 p-3 fs-4">
+                    <i class="bi bi-eye-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Đang Hiển Thị Trang Chủ</div>
+                    <h4 class="fw-bold mb-0">@active</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-4">
+                    <i class="bi bi-eye-slash-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Đang Tạm Ẩn</div>
+                    <h4 class="fw-bold mb-0">@inactive</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Table Card -->
+<div class="card border-0 rounded-4 shadow-sm bg-white overflow-hidden mb-4">
+    <div class="p-3 border-bottom d-flex align-items-center justify-content-between">
+        <h5 class="fw-bold mb-0 text-dark">Danh Sách Điểm Nổi Bật & Cam Kết</h5>
+        <span class="badge bg-light text-dark border">@total mục</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 70px;" class="text-center">Thứ Tự</th>
+                    <th style="width: 80px;" class="text-center">Biểu Tượng</th>
+                    <th>Tiêu Đề & Màu Sắc</th>
+                    <th>Nội Dung Mô Tả</th>
+                    <th style="width: 130px;" class="text-center">Trạng Thái</th>
+                    <th style="width: 140px;" class="text-end pe-4">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        var color = string.IsNullOrWhiteSpace(item.Color) ? "primary" : item.Color;
+                        var icon = string.IsNullOrWhiteSpace(item.Icon) ? "bi-check-circle" : item.Icon;
+                        <tr id="row-feature-@item.Id">
+                            <td class="text-center fw-bold text-secondary">
+                                #@item.SortOrder
+                            </td>
+                            <td class="text-center">
+                                <div class="rounded-circle d-inline-flex align-items-center justify-content-center bg-@color-subtle text-@color fs-4" style="width: 48px; height: 48px;">
+                                    <i class="bi @icon"></i>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold fs-6 text-dark">@item.Title</div>
+                                <span class="badge bg-@color-subtle text-@color border border-@color-subtle rounded-pill small">
+                                    Màu: @color
+                                </span>
+                            </td>
+                            <td>
+                                <div class="text-secondary text-truncate" style="max-width: 380px;" title="@item.Description">
+                                    @(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" role="switch" 
+                                           id="switch-@item.Id" 
+                                           @(item.IsActive ? "checked" : "") 
+                                           onchange="toggleActive(@item.Id)">
+                                </div>
+                                <div>
+                                    <small id="status-label-@item.Id" class="text-@(item.IsActive ? "success" : "muted") fw-semibold">
+                                        @(item.IsActive ? "Hiển thị" : "Tạm ẩn")
+                                    </small>
+                                </div>
+                            </td>
+                            <td class="text-end pe-4">
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill me-1" 
+                                        onclick="editFeature(@item.Id)">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" 
+                                        onclick="deleteFeature(@item.Id, '@item.Title')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                            Chưa có dữ liệu cam kết / điểm nổi bật. Hãy nhấn <strong>Thêm Điểm Mới</strong> để tạo!
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Create / Edit -->
+<div class="modal fade" id="featureModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-bottom pb-3">
+                <h5 class="modal-title fw-bold" id="featureModalTitle">
+                    <i class="bi bi-patch-check-fill text-primary me-2"></i>Thêm Cam Kết / Lợi Thế
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="featureForm" onsubmit="saveFeature(event)">
+                <div class="modal-body py-4">
+                    <input type="hidden" id="featureId" value="0" />
+
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tiêu Đề <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="featureTitle" required 
+                               placeholder="Ví dụ: Phục Vụ Siêu Tốc, Báo Giá Minh Bạch..." oninput="updateLivePreview()" />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mô Tả Ngắn <span class="text-danger">*</span></label>
+                        <textarea class="form-control rounded-3" id="featureDescription" rows="3" required
+                                  placeholder="Mô tả cụ thể cam kết để khách hàng yên tâm..." oninput="updateLivePreview()"></textarea>
+                    </div>
+
+                    <!-- Icon & Color Row -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">Biểu Tượng (Bootstrap Icon)</label>
+                            <input type="text" class="form-control rounded-3" id="featureIcon" value="bi-check-circle"
+                                   placeholder="bi-clock, bi-shield-check..." oninput="updateLivePreview()" />
+                            <small class="text-muted d-block mt-1">Gợi ý: <code>bi-clock</code>, <code>bi-shield-check</code>, <code>bi-people</code>, <code>bi-award</code>, <code>bi-tools</code></small>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">Màu Sắc Đại Diện</label>
+                            <select class="form-select rounded-3" id="featureColor" onchange="updateLivePreview()">
+                                <option value="primary">Primary (Xanh dương)</option>
+                                <option value="success">Success (Xanh lá)</option>
+                                <option value="info">Info (Xanh ngọc / Cyan)</option>
+                                <option value="warning">Warning (Vàng cam)</option>
+                                <option value="danger">Danger (Đỏ)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- SortOrder & IsActive -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">Thứ Tự Sắp Xếp</label>
+                            <input type="number" class="form-control rounded-3" id="featureSortOrder" value="1" min="1" />
+                        </div>
+                        <div class="col-sm-6 d-flex align-items-center pt-sm-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="featureIsActive" checked />
+                                <label class="form-check-label fw-bold" for="featureIsActive">Hiển Thị Trên Trang Chủ</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview Box -->
+                    <div class="mt-4 p-3 rounded-4 bg-light border">
+                        <small class="text-muted fw-bold text-uppercase d-block mb-2">
+                            <i class="bi bi-eye me-1"></i>Xem trước hiển thị ngoài trang chủ:
+                        </small>
+                        <div class="card border-0 shadow-sm rounded-4 p-3 text-center bg-white">
+                            <div id="previewIconWrap" class="rounded-3 d-inline-flex align-items-center justify-content-center p-3 fs-3 mx-auto mb-2 bg-primary-subtle text-primary">
+                                <i id="previewIcon" class="bi bi-check-circle"></i>
+                            </div>
+                            <h6 id="previewTitle" class="fw-bold mb-1">Tiêu Đề Cam Kết</h6>
+                            <p id="previewDesc" class="text-secondary small mb-0">Nội dung mô tả cam kết của bạn...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top pt-3">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btnSaveFeature">
+                        <i class="bi bi-check-lg me-1"></i> Lưu Dữ Liệu
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const modalEl = document.getElementById('featureModal');
+        const modal = new bootstrap.Modal(modalEl);
+
+        function updateLivePreview() {
+            const title = document.getElementById('featureTitle').value || 'Tiêu Đề Cam Kết';
+            const desc = document.getElementById('featureDescription').value || 'Nội dung mô tả cam kết của bạn...';
+            let icon = document.getElementById('featureIcon').value.trim() || 'bi-check-circle';
+            if (!icon.startsWith('bi-') && !icon.startsWith('bi ')) {
+                icon = 'bi-' + icon;
+            }
+            const color = document.getElementById('featureColor').value || 'primary';
+
+            document.getElementById('previewTitle').innerText = title;
+            document.getElementById('previewDesc').innerText = desc;
+            document.getElementById('previewIcon').className = 'bi ' + icon;
+            document.getElementById('previewIconWrap').className = `rounded-3 d-inline-flex align-items-center justify-content-center p-3 fs-3 mx-auto mb-2 bg-${color}-subtle text-${color}`;
+        }
+
+        function openFeatureModal() {
+            document.getElementById('featureForm').reset();
+            document.getElementById('featureId').value = '0';
+            document.getElementById('featureColor').value = 'primary';
+            document.getElementById('featureIcon').value = 'bi-check-circle';
+            document.getElementById('featureSortOrder').value = '1';
+            document.getElementById('featureIsActive').checked = true;
+            document.getElementById('featureModalTitle').innerHTML = '<i class="bi bi-patch-check-fill text-primary me-2"></i>Thêm Điểm Mới';
+            updateLivePreview();
+            modal.show();
+        }
+
+        async function editFeature(id) {
+            try {
+                const res = await fetch(`/api/features/${id}`);
+                if (!res.ok) throw new Error('Không thể tải dữ liệu');
+                const data = await res.json();
+
+                document.getElementById('featureId').value = data.id;
+                document.getElementById('featureTitle').value = data.title || '';
+                document.getElementById('featureDescription').value = data.description || '';
+                document.getElementById('featureIcon').value = data.icon || 'bi-check-circle';
+                document.getElementById('featureColor').value = data.color || 'primary';
+                document.getElementById('featureSortOrder').value = data.sortOrder;
+                document.getElementById('featureIsActive').checked = data.isActive;
+
+                document.getElementById('featureModalTitle').innerHTML = '<i class="bi bi-pencil-square text-primary me-2"></i>Chỉnh Sửa Cam Kết';
+                updateLivePreview();
+                modal.show();
+            } catch (err) {
+                alert('Lỗi: ' + err.message);
+            }
+        }
+
+        async function saveFeature(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('featureId').value) || 0;
+            let iconVal = document.getElementById('featureIcon').value.trim() || 'bi-check-circle';
+            if (!iconVal.startsWith('bi-') && !iconVal.startsWith('bi ')) {
+                iconVal = 'bi-' + iconVal;
+            }
+
+            const dto = {
+                id: id,
+                title: document.getElementById('featureTitle').value.trim(),
+                description: document.getElementById('featureDescription').value.trim(),
+                icon: iconVal,
+                color: document.getElementById('featureColor').value,
+                sortOrder: parseInt(document.getElementById('featureSortOrder').value) || 1,
+                isActive: document.getElementById('featureIsActive').checked
+            };
+
+            const isEdit = id > 0;
+            const url = isEdit ? `/api/features/${id}` : '/api/features';
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const btn = document.getElementById('btnSaveFeature');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang lưu...';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dto)
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || 'Lỗi lưu dữ liệu');
+                }
+
+                modal.hide();
+                window.location.reload();
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> Lưu Dữ Liệu';
+            }
+        }
+
+        async function toggleActive(id) {
+            try {
+                const res = await fetch(`/api/features/${id}/toggle-active`, { method: 'POST' });
+                if (!res.ok) throw new Error('Không thể cập nhật trạng thái');
+                const chk = document.getElementById(`switch-${id}`);
+                const lbl = document.getElementById(`status-label-${id}`);
+                if (chk && lbl) {
+                    lbl.className = chk.checked ? 'text-success fw-semibold' : 'text-muted fw-semibold';
+                    lbl.innerText = chk.checked ? 'Hiển thị' : 'Tạm ẩn';
+                }
+            } catch (err) {
+                alert(err.message);
+                const chk = document.getElementById(`switch-${id}`);
+                if (chk) chk.checked = !chk.checked;
+            }
+        }
+
+        async function deleteFeature(id, title) {
+            if (!confirm(`Bạn có chắc muốn xóa cam kết "${title}"?`)) return;
+
+            try {
+                const res = await fetch(`/api/features/${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Không thể xóa dữ liệu');
+                const row = document.getElementById(`row-feature-${id}`);
+                if (row) row.remove();
+                window.location.reload();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+    </script>
+}

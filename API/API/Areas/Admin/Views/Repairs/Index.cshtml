@@ -1,6 +1,6 @@
-@model IEnumerable<RepairDto>
+﻿@model IEnumerable<RepairDto>
 @{
-    ViewData["Title"] = "Quản Lý Dịch Vụ Sửa Chữa (Area Admin)";
+    ViewData["Title"] = "Quản Lý Dịch Vụ Sửa Chữa";
     var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
 }
 
@@ -8,7 +8,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <h4 class="fw-bold mb-1">Dịch Vụ Sửa Chữa (Bài Viết)</h4>
-        <p class="text-muted small mb-0">Quản lý bài viết dịch vụ, giá cả và nội dung hướng dẫn sửa chữa (Area Admin)</p>
+        <p class="text-muted small mb-0">Quản lý bài viết dịch vụ, giá cả và nội dung hướng dẫn sửa chữa</p>
     </div>
     <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm" id="btnNewRepair">
         <i class="bi bi-plus-circle me-1"></i> Thêm Dịch Vụ Mới
@@ -32,6 +32,7 @@
                     <th style="width: 80px;">Hình Ảnh</th>
                     <th>Tên Dịch Vụ</th>
                     <th>Danh Mục</th>
+                    <th style="min-width: 140px;">Giá & Khuyến Mãi</th>
                     <th>Slug URL</th>
                     <th>Ngày Tạo</th>
                     <th class="text-end" style="width: 120px;">Thao Tác</th>
@@ -48,12 +49,28 @@
                         </td>
                         <td>
                             <div class="fw-bold text-dark">@r.Name</div>
-                            <small class="text-muted text-truncate d-block" style="max-width: 320px;">@r.Description</small>
+                            <small class="text-muted text-truncate d-block" style="max-width: 300px;">@r.Description</small>
                         </td>
                         <td>
                             <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
                                 @(string.IsNullOrEmpty(r.CategoryName) ? "Điện lạnh" : r.CategoryName)
                             </span>
+                        </td>
+                        <td>
+                            @if (r.DiscountPrice.HasValue && r.DiscountPrice.Value > 0 && r.Price.HasValue && r.DiscountPrice.Value < r.Price.Value)
+                            {
+                                <div class="fw-bold text-danger">@r.DiscountPrice.Value.ToString("N0") đ</div>
+                                <div class="text-muted text-decoration-line-through small">@r.Price.Value.ToString("N0") đ</div>
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-1 py-0" style="font-size: 0.72rem;">-@Math.Round((1 - (r.DiscountPrice.Value / r.Price.Value)) * 100)%</span>
+                            }
+                            else if (r.Price.HasValue && r.Price.Value > 0)
+                            {
+                                <div class="fw-bold text-primary">@r.Price.Value.ToString("N0") đ</div>
+                            }
+                            else
+                            {
+                                <span class="badge bg-light text-muted border">Chưa đặt giá</span>
+                            }
                         </td>
                         <td class="small text-muted font-monospace">@r.Slug</td>
                         <td class="small text-muted">@(r.Created?.ToString("dd/MM/yyyy") ?? "-")</td>
@@ -100,6 +117,25 @@
                                     <option value="@cat.Id">@cat.Name</option>
                                 }
                             </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Giá niêm yết (VNĐ)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="repairFormPrice" placeholder="Ví dụ: 250000" min="0" step="1000" />
+                                <span class="input-group-text">đ</span>
+                            </div>
+                            <small class="text-muted">Giá gốc / tiêu chuẩn của dịch vụ.</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Giá khuyến mãi / Ưu đãi (VNĐ)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="repairFormDiscountPrice" placeholder="Ví dụ: 150000" min="0" step="1000" />
+                                <span class="input-group-text text-danger fw-bold">đ</span>
+                            </div>
+                            <small class="text-muted">Để trống nếu không áp dụng giảm giá.</small>
                         </div>
                     </div>
 

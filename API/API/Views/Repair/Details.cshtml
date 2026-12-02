@@ -1,6 +1,9 @@
 @model RepairDto
+@inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
-    var title = $"{Model.Name} - Báo Giá & Dịch Vụ Uy Tín | DMS Điện Lạnh";
+    var companyName = await SettingService.GetValueAsync(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+    var hotline = await SettingService.GetValueAsync(SystemSettingKeys.Hotline, "0398 413 481");
+    var title = $"{Model.Name} - Báo Giá & Dịch Vụ Uy Tín | {companyName}";
     ViewData["Title"] = title;
     var metaDescription = !string.IsNullOrEmpty(Model.Description) 
         ? Model.Description 
@@ -9,7 +12,7 @@
     ViewData["MetaKeywords"] = $"{Model.Name}, dịch vụ {Model.Name}, sửa {Model.Name}, bảo dưỡng {Model.Name}, thợ điện lạnh uy tín";
     
     var slugUrl = !string.IsNullOrEmpty(Model.Slug) ? Model.Slug : Model.Id.ToString();
-    var canonicalUrl = ViewBag.CanonicalUrl as string ?? $"{Context.Request.Scheme}://{Context.Request.Host}/repair/{slugUrl}";
+    var canonicalUrl = ViewBag.CanonicalUrl as string ?? $"{Context.Request.Scheme}://{Context.Request.Host}/dich-vu/{slugUrl}";
     ViewData["CanonicalUrl"] = canonicalUrl;
 
     var allRepairs = ViewBag.AllRepairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
@@ -22,7 +25,7 @@
 @section MetaTags {
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="DMS Điện Lạnh" />
+    <meta property="og:site_name" content="@companyName" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:title" content="@title" />
     <meta property="og:description" content="@metaDescription" />
@@ -107,7 +110,7 @@
           "@@type": "ListItem",
           "position": 2,
           "name": "Dịch vụ sửa chữa",
-          "item": "@Context.Request.Scheme://@Context.Request.Host/repair"
+          "item": "@Context.Request.Scheme://@Context.Request.Host/dich-vu"
         },
         {
           "@@type": "ListItem",
@@ -160,7 +163,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0 small">
                 <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Trang chủ</a></li>
-                <li class="breadcrumb-item"><a asp-controller="Repair" asp-action="Index" class="text-decoration-none">Dịch vụ sửa chữa</a></li>
+                <li class="breadcrumb-item"><a href="/dich-vu" class="text-decoration-none">Dịch vụ sửa chữa</a></li>
                 @if (!string.IsNullOrEmpty(Model.CategoryName))
                 {
                     <li class="breadcrumb-item"><span class="text-secondary">@Model.CategoryName</span></li>
@@ -189,6 +192,35 @@
                         <div><i class="bi bi-clock text-info me-1"></i> Có mặt: <strong>30 Phút</strong></div>
                         <div><i class="bi bi-star-fill text-warning me-1"></i> Đánh giá: <strong>4.9/5 (128 lượt)</strong></div>
                         <div><i class="bi bi-check2-all text-primary me-1"></i> Báo giá trước khi làm</div>
+                    </div>
+
+                    <!-- Prominent Price Showcase -->
+                    <div class="p-3 my-4 rounded-4 bg-light border d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm">
+                        <div>
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold px-2 py-1 mb-1">
+                                <i class="bi bi-tag-fill me-1"></i>Bảng Giá Dịch Vụ
+                            </span>
+                            <div class="d-flex align-items-baseline gap-2 flex-wrap">
+                                @if (Model.DiscountPrice.HasValue && Model.DiscountPrice.Value > 0 && Model.Price.HasValue && Model.DiscountPrice.Value < Model.Price.Value)
+                                {
+                                    <span class="display-6 fw-bold text-danger">@Model.DiscountPrice.Value.ToString("N0")<span class="fs-5">đ</span></span>
+                                    <span class="text-muted text-decoration-line-through fs-5">@Model.Price.Value.ToString("N0")đ</span>
+                                    <span class="badge bg-danger text-white px-2 py-1 rounded-pill ms-2 fw-bold">Giảm @Math.Round((1 - (Model.DiscountPrice.Value / Model.Price.Value)) * 100)%</span>
+                                }
+                                else if (Model.Price.HasValue && Model.Price.Value > 0)
+                                {
+                                    <span class="display-6 fw-bold text-primary">@Model.Price.Value.ToString("N0")<span class="fs-5">đ</span></span>
+                                }
+                                else
+                                {
+                                    <span class="fs-3 fw-bold text-primary"><i class="bi bi-telephone-inbound me-2"></i>Liên hệ báo giá tận nơi</span>
+                                }
+                            </div>
+                            <small class="text-muted">Miễn phí công kiểm tra khảo sát tại nhà khi quý khách đồng ý dịch vụ.</small>
+                        </div>
+                        <a href="/dat-lich/@slugUrl" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                            <i class="bi bi-calendar2-check me-1"></i> Đặt Lịch Ngay
+                        </a>
                     </div>
                 </header>
 
@@ -328,9 +360,28 @@
                         <h4 class="fw-bold h5 mb-0">Đặt Lịch Dịch Vụ Này</h4>
                     </div>
                     <p class="text-secondary small mb-3">Thợ có mặt sau 30 phút. Báo giá trước khi sửa chữa.</p>
+                    
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="text-muted small text-uppercase fw-semibold mb-1">Chi phí dịch vụ:</div>
+                        @if (Model.DiscountPrice.HasValue && Model.DiscountPrice.Value > 0 && Model.Price.HasValue && Model.DiscountPrice.Value < Model.Price.Value)
+                        {
+                            <div class="d-flex align-items-baseline gap-2">
+                                <span class="fs-4 fw-bold text-danger">@Model.DiscountPrice.Value.ToString("N0") đ</span>
+                                <span class="text-muted text-decoration-line-through small">@Model.Price.Value.ToString("N0") đ</span>
+                            </div>
+                        }
+                        else if (Model.Price.HasValue && Model.Price.Value > 0)
+                        {
+                            <div class="fs-4 fw-bold text-primary">@Model.Price.Value.ToString("N0") đ</div>
+                        }
+                        else
+                        {
+                            <div class="fw-bold text-primary">Khảo sát & Báo giá tận nơi</div>
+                        }
+                    </div>
 
-                    <form action="/Booking" method="get">
-                        <input type="hidden" name="repairId" value="@Model.Id" />
+                    <form action="/dat-lich/@slugUrl" method="get">
+
                         <div class="mb-3">
                             <label class="form-label small fw-semibold">Họ và tên của bạn:</label>
                             <input type="text" name="customerName" class="form-control rounded-3" placeholder="Ví dụ: Chị Lan" />
@@ -352,8 +403,8 @@
                 <!-- Hotline Box -->
                 <div class="card p-4 rounded-4 bg-dark text-white mb-4 border-0 text-center shadow-sm">
                     <div class="small text-white-50 mb-1">Cần tư vấn hoặc báo giá khẩn cấp?</div>
-                    <a href="tel:0909123456" class="text-decoration-none">
-                        <h3 class="fw-bold text-danger mb-2">0909 123 456</h3>
+                    <a href="tel:@hotline" class="text-decoration-none">
+                        <h3 class="fw-bold text-danger mb-2">@hotline</h3>
                     </a>
                     <small class="text-secondary">Phục vụ 24/7 cả ngày Lễ & Chủ Nhật</small>
                 </div>
@@ -368,11 +419,11 @@
                             {
                                 var rSlug = !string.IsNullOrEmpty(r.Slug) ? r.Slug : r.Id.ToString();
                                 <div class="d-flex gap-3 align-items-center">
-                                    <a href="/repair/@rSlug" class="flex-shrink-0">
+                                    <a href="/dich-vu/@rSlug" class="flex-shrink-0">
                                         <img src="@(string.IsNullOrEmpty(r.Img) ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" : r.Img)" alt="@r.Name" title="@r.Name" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;" loading="lazy" />
                                     </a>
                                     <div>
-                                        <a href="/repair/@rSlug" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1 hover-primary">
+                                        <a href="/dich-vu/@rSlug" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1 hover-primary">
                                             @r.Name
                                         </a>
                                         <small class="text-muted">@(string.IsNullOrEmpty(r.CategoryName) ? "Điện lạnh" : r.CategoryName)</small>

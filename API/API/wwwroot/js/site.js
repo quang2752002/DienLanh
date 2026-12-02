@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             const repairId = this.getAttribute('data-repair-id');
             if (repairId) {
-                window.location.href = `/Booking?repairId=${encodeURIComponent(repairId)}`;
+                window.location.href = `/dat-lich/${encodeURIComponent(repairId)}`;
             } else {
-                window.location.href = '/Booking';
+                window.location.href = '/dat-lich';
             }
         });
     });

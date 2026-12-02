@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "D:\\vscode\\DienLanh\\API\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|d:\\vscode\\dienlanh\\api\\dms.domain\\entities\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|solutionrelative:dms.domain\\entities\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|d:\\vscode\\dienlanh\\api\\dms.domain\\entities\\repair.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|solutionrelative:dms.domain\\entities\\repair.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -81,10 +85,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|d:\\vscode\\dienlanh\\api\\dms.domain\\entities\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|solutionrelative:dms.domain\\entities\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|d:\\vscode\\dienlanh\\api\\dms.domain\\entities\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|solutionrelative:dms.domain\\entities\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{67024587-E05E-47AA-8C2E-B47E9E1975E0}|Dms.Domain\\Dms.Domain.csproj|d:\\vscode\\dienlanh\\api\\dms.domain\\entities\\menu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -181,7 +181,7 @@
         },
         {
           "DockedHeight": 233,
-          "SelectedChildIndex": 38,
+          "SelectedChildIndex": 42,
           "Children": [
             {
               "$type": "Bookmark",
@@ -293,7 +293,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\HomeController.cs",
@@ -305,7 +305,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "CategoriesController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\CategoriesController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\CategoriesController.cs",
@@ -317,7 +317,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\AccountController.cs",
@@ -329,7 +329,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "AdminBaseController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Areas\\Admin\\Controllers\\AdminBaseController.cs",
               "RelativeDocumentMoniker": "API\\Areas\\Admin\\Controllers\\AdminBaseController.cs",
@@ -341,7 +341,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
               "RelativeDocumentMoniker": "API\\Areas\\Admin\\Views\\Categories\\Index.cshtml",
@@ -353,7 +353,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\appsettings.json",
               "RelativeDocumentMoniker": "API\\appsettings.json",
@@ -365,7 +365,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "DbInitializer.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\Persistence\\DbInitializer.cs",
               "RelativeDocumentMoniker": "Dms.Infrastructure\\Persistence\\DbInitializer.cs",
@@ -377,7 +377,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "AppConstants.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Common\\AppConstants.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Common\\AppConstants.cs",
@@ -389,7 +389,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "SystemSettingsController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\SystemSettingsController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\SystemSettingsController.cs",
@@ -401,7 +401,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "RepairService.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Application\\Services\\RepairService.cs",
               "RelativeDocumentMoniker": "Dms.Application\\Services\\RepairService.cs",
@@ -413,7 +413,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "BaseEntity.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Common\\BaseEntity.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Common\\BaseEntity.cs",
@@ -425,7 +425,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Repair.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Entities\\Repair.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Entities\\Repair.cs",
@@ -438,7 +438,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\AuthController.cs",
@@ -474,7 +474,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 0,
               "Title": "SystemSetting.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Entities\\SystemSetting.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Entities\\SystemSetting.cs",
@@ -482,11 +482,12 @@
               "RelativeToolTip": "Dms.Domain\\Entities\\SystemSetting.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T07:17:28.751Z"
+              "WhenOpened": "2026-07-31T07:17:28.751Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "ApplicationUser.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Entities\\ApplicationUser.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Entities\\ApplicationUser.cs",
@@ -498,7 +499,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "RefreshToken.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Entities\\RefreshToken.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Entities\\RefreshToken.cs",
@@ -510,7 +511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "Category.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Domain\\Entities\\Category.cs",
               "RelativeDocumentMoniker": "Dms.Domain\\Entities\\Category.cs",
@@ -570,7 +571,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "ExceptionMiddleware.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Middlewares\\ExceptionMiddleware.cs",
               "RelativeDocumentMoniker": "API\\Middlewares\\ExceptionMiddleware.cs",
@@ -582,7 +583,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "ApiException.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Middlewares\\ApiException.cs",
               "RelativeDocumentMoniker": "API\\Middlewares\\ApiException.cs",
@@ -594,7 +595,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "BaseApiController.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\API\\Controllers\\BaseApiController.cs",
               "RelativeDocumentMoniker": "API\\Controllers\\BaseApiController.cs",
@@ -606,7 +607,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "DependencyInjection.cs",
               "DocumentMoniker": "D:\\vscode\\DienLanh\\API\\Dms.Infrastructure\\DependencyInjection.cs",
               "RelativeDocumentMoniker": "Dms.Infrastructure\\DependencyInjection.cs",

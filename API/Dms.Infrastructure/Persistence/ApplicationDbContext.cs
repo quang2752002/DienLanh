@@ -1,4 +1,4 @@
-using Dms.Domain.Common;
+﻿using Dms.Domain.Common;
 using Dms.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -20,6 +20,11 @@ namespace Dms.Infrastructure.Persistence
         public DbSet<Repair> Repairs => Set<Repair>();
         public DbSet<RepairBooking> RepairBookings => Set<RepairBooking>();
         public DbSet<Slide> Slides => Set<Slide>();
+        public DbSet<Review> Reviews => Set<Review>();
+        public DbSet<PricePlan> PricePlans => Set<PricePlan>();
+        public DbSet<Feature> Features => Set<Feature>();
+        public DbSet<Branch> Branches => Set<Branch>();
+        public DbSet<BrandPartner> BrandPartners => Set<BrandPartner>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -42,6 +47,13 @@ namespace Dms.Infrastructure.Persistence
                       .WithMany()
                       .HasForeignKey(e => e.UserId)
                       .OnDelete(DeleteBehavior.SetNull);
+            });
+
+            modelBuilder.Entity<Repair>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.DiscountPrice).HasColumnType("decimal(18,2)");
             });
 
             modelBuilder.Entity<Category>(entity =>
@@ -94,6 +106,61 @@ namespace Dms.Infrastructure.Persistence
                 entity.Property(e => e.ButtonLink).HasMaxLength(250);
                 entity.Property(e => e.SecondaryButtonText).HasMaxLength(100);
                 entity.Property(e => e.SecondaryButtonLink).HasMaxLength(250);
+            });
+
+            modelBuilder.Entity<Review>(entity =>
+            {
+                entity.ToTable("Reviews");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.CustomerName).IsRequired().HasMaxLength(150);
+                entity.Property(e => e.CustomerTitle).HasMaxLength(150);
+                entity.Property(e => e.Location).HasMaxLength(250);
+                entity.Property(e => e.ServiceName).HasMaxLength(150);
+                entity.Property(e => e.Comment).IsRequired().HasMaxLength(1000);
+                entity.Property(e => e.AvatarUrl).HasMaxLength(500);
+            });
+
+            modelBuilder.Entity<PricePlan>(entity =>
+            {
+                entity.ToTable("PricePlans");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.SubTitle).HasMaxLength(250);
+                entity.Property(e => e.Price).HasColumnType("decimal(18,2)");
+                entity.Property(e => e.PriceUnit).HasMaxLength(50);
+                entity.Property(e => e.BadgeText).HasMaxLength(100);
+                entity.Property(e => e.Features).HasMaxLength(2000);
+                entity.Property(e => e.ButtonText).HasMaxLength(100);
+                entity.Property(e => e.ButtonLink).HasMaxLength(250);
+            });
+
+            modelBuilder.Entity<Feature>(entity =>
+            {
+                entity.ToTable("Features");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.Description).HasMaxLength(1000);
+                entity.Property(e => e.Icon).HasMaxLength(100);
+                entity.Property(e => e.Color).HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<BrandPartner>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Name).IsRequired().HasMaxLength(150);
+                entity.Property(e => e.LogoUrl).IsRequired().HasMaxLength(500);
+                entity.Property(e => e.WebsiteUrl).HasMaxLength(500);
+                entity.Property(e => e.Description).HasMaxLength(500);
+            });
+
+            modelBuilder.Entity<Branch>(entity =>
+            {
+                entity.ToTable("Branches");
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Name).IsRequired().HasMaxLength(150);
+                entity.Property(e => e.Address).IsRequired().HasMaxLength(500);
+                entity.Property(e => e.PhoneNumber).HasMaxLength(50);
+                entity.Property(e => e.MapUrl).HasMaxLength(500);
             });
 
             // Đổi tên các bảng Identity thành tên thân thiện hơn

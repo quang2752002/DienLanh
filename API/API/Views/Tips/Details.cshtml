@@ -1,8 +1,27 @@
 @model TipDto
 @{
-    ViewData["Title"] = Model.Title + " - DMS Cẩm Nang";
+    var title = Model.Title + " - DMS Cẩm Nang";
+    ViewData["Title"] = title;
+    ViewData["MetaDescription"] = Model.ShortDescription;
+    var canonicalUrl = ViewBag.CanonicalUrl as string ?? $"{Context.Request.Scheme}://{Context.Request.Host}/cam-nang/{(string.IsNullOrEmpty(Model.Slug) ? Model.Id : Model.Slug)}";
+    ViewData["CanonicalUrl"] = canonicalUrl;
+
     var allTips = ViewBag.AllTips as IEnumerable<TipDto> ?? Enumerable.Empty<TipDto>();
     var relatedTips = allTips.Where(t => t.Id != Model.Id).Take(3).ToList();
+}
+
+@section MetaTags {
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="DMS Điện Lạnh" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@Model.ShortDescription" />
+    <meta property="og:url" content="@canonicalUrl" />
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <meta property="og:image" content="@Model.ImageUrl" />
+    }
+    <link rel="canonical" href="@canonicalUrl" />
 }
 
 <!-- Breadcrumb -->
@@ -10,8 +29,8 @@
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0 small">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Trang chủ</a></li>
-                <li class="breadcrumb-item"><a asp-controller="Tips" asp-action="Index">Cẩm nang & Mẹo vặt</a></li>
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="/cam-nang" class="text-decoration-none">Cẩm nang & Mẹo vặt</a></li>
                 <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
             </ol>
         </nav>
@@ -48,7 +67,7 @@
                 <h5 class="fw-bold mb-2">Thiết bị điện lạnh nhà bạn đang gặp sự cố?</h5>
                 <p class="text-secondary small mb-3">Đừng tự ý tháo mở nếu không có chuyên môn an toàn điện. Hãy gọi kỹ thuật viên DMS để được kiểm tra tận nơi miễn phí.</p>
                 <div>
-                    <a href="/Booking" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <a href="/dat-lich" class="btn btn-primary rounded-pill px-4 fw-semibold">
                         <i class="bi bi-calendar2-check me-2"></i> Đặt Lịch Kiểm Tra Ngay
                     </a>
                 </div>
@@ -63,10 +82,11 @@
                     <div class="d-flex flex-column gap-3">
                         @foreach (var tip in relatedTips)
                         {
+                            var tipSlug = !string.IsNullOrEmpty(tip.Slug) ? tip.Slug : tip.Id;
                             <div class="d-flex gap-3 align-items-center">
                                 <img src="@tip.ImageUrl" alt="@tip.Title" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;" />
                                 <div>
-                                    <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1">
+                                    <a href="/cam-nang/@tipSlug" class="text-dark fw-semibold small text-decoration-none d-block lh-sm mb-1">
                                         @tip.Title
                                     </a>
                                     <small class="text-muted">@tip.Created.ToString("dd/MM/yyyy")</small>

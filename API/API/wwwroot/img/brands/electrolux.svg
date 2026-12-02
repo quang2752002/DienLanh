@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50">
+  <circle cx="24" cy="25" r="16" fill="none" stroke="#011E41" stroke-width="4"/>
+  <path d="M 18 19 Q 28 15 28 25 Q 28 35 18 31" fill="none" stroke="#011E41" stroke-width="3"/>
+  <text x="48" y="33" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="24" fill="#011E41" letter-spacing="-0.5">Electrolux</text>
+</svg>

@@ -3,6 +3,7 @@
     ViewData["Title"] = "Cấu Hình Hệ Thống";
     var address = Model.GetValueOrDefault(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, Q.7, TP.HCM");
     var hotline = Model.GetValueOrDefault(SystemSettingKeys.Hotline, "0909 123 456");
+    var zalo = Model.GetValueOrDefault(SystemSettingKeys.Zalo, "0909 123 456");
     var email = Model.GetValueOrDefault(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
     var workingHours = Model.GetValueOrDefault(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
     var companyName = Model.GetValueOrDefault(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
@@ -11,7 +12,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h4 class="fw-bold mb-1"><i class="bi bi-gear-fill text-primary me-2"></i>Cấu Hình Hệ Thống (SystemSetting)</h4>
-        <small class="text-secondary">Quản lý các thông tin liên hệ, hotline, trụ sở và giờ làm việc được truy vấn qua các hằng số key <code>SystemSettingKeys</code></small>
+        <small class="text-secondary">Quản lý các thông tin liên hệ, hotline, Zalo, trụ sở và giờ làm việc được truy vấn qua các hằng số key <code>SystemSettingKeys</code></small>
     </div>
 </div>
 
@@ -29,7 +30,7 @@
     <div class="col-lg-8">
         <div class="card border-0 rounded-4 shadow-sm bg-white p-4">
             <h5 class="fw-bold mb-3 pb-2 border-bottom text-dark">
-                <i class="bi bi-sliders me-2 text-primary"></i>Thông Tin Liên Hệ & Doanh Nghiệp
+                <i class="bi bi-sliders me-2 text-primary"></i>Thông Tin Liên Hệ & Nút Nổi Cố Định
             </h5>
 
             <form asp-action="Index" method="post">
@@ -54,17 +55,34 @@
                     </div>
                 </div>
 
+                <!-- Hotline & Zalo (Phục vụ nút nổi cố định & liên hệ) -->
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">
-                            Hotline Liên Hệ Trực Tiếp
+                            Hotline / Số Điện Thoại Nổi
                             <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.Hotline</span>
                         </label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone text-primary"></i></span>
-                            <input type="text" name="settings[@SystemSettingKeys.Hotline]" class="form-control rounded-end-3" value="@hotline" required />
+                            <span class="input-group-text bg-danger-subtle text-danger border-end-0"><i class="bi bi-telephone-fill"></i></span>
+                            <input type="text" name="settings[@SystemSettingKeys.Hotline]" class="form-control rounded-end-3" value="@hotline" placeholder="0909 123 456" required />
                         </div>
+                        <small class="text-muted">Dùng cho nút icon Điện thoại cố định & liên hệ trực tiếp.</small>
                     </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Số Điện Thoại / Link Zalo Nổi
+                            <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.Zalo</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary-subtle text-primary border-end-0 fw-bold"><i class="bi bi-chat-dots-fill"></i></span>
+                            <input type="text" name="settings[@SystemSettingKeys.Zalo]" class="form-control rounded-end-3" value="@zalo" placeholder="0909 123 456 hoặc https://zalo.me/..." required />
+                        </div>
+                        <small class="text-muted">Dùng cho nút icon Zalo cố định (tự tạo link zalo.me/...).</small>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">
                             Email Hỗ Trợ Khách Hàng
@@ -75,20 +93,19 @@
                             <input type="email" name="settings[@SystemSettingKeys.Email]" class="form-control rounded-end-3" value="@email" required />
                         </div>
                     </div>
-                </div>
-
-                <div class="mb-4">
-                    <label class="form-label fw-semibold">
-                        Giờ Làm Việc
-                        <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.WorkingHours</span>
-                    </label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-clock text-primary"></i></span>
-                        <input type="text" name="settings[@SystemSettingKeys.WorkingHours]" class="form-control rounded-end-3" value="@workingHours" required />
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Giờ Làm Việc
+                            <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.WorkingHours</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-clock text-primary"></i></span>
+                            <input type="text" name="settings[@SystemSettingKeys.WorkingHours]" class="form-control rounded-end-3" value="@workingHours" required />
+                        </div>
                     </div>
                 </div>
 
-                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top mt-4">
                     <button type="submit" class="btn btn-primary px-4 py-2 rounded-3 fw-bold shadow-sm">
                         <i class="bi bi-save me-1"></i> Lưu Cấu Hình
                     </button>
@@ -101,17 +118,42 @@
     <div class="col-lg-4">
         <div class="card border-0 rounded-4 shadow-sm bg-dark text-white p-4">
             <h6 class="text-white fw-bold mb-3 text-uppercase border-bottom border-secondary pb-2">
-                <i class="bi bi-eye text-info me-2"></i>Xem Trước Footer Ngoài Khách Hàng
+                <i class="bi bi-eye text-info me-2"></i>Xem Trước Ngoài Khách Hàng
             </h6>
 
-            <div class="p-3 rounded-3" style="background-color: #0d1527; border: 1px solid #1e293b;">
+            <!-- Footer Contact Box -->
+            <div class="p-3 rounded-3 mb-3" style="background-color: #0d1527; border: 1px solid #1e293b;">
                 <h6 class="text-white fw-bold mb-3 text-uppercase">Liên Hệ Trực Tiếp</h6>
                 <ul class="list-unstyled small d-flex flex-column gap-2 text-secondary mb-0">
                     <li><i class="bi bi-geo-alt text-primary me-2"></i> Trụ sở: <span class="text-white-50">@address</span></li>
                     <li><i class="bi bi-telephone text-primary me-2"></i> Hotline: <strong class="text-white">@hotline</strong></li>
+                    <li><i class="bi bi-chat-dots text-primary me-2"></i> Zalo: <strong class="text-white">@zalo</strong></li>
                     <li><i class="bi bi-envelope text-primary me-2"></i> Email: <span class="text-white-50">@email</span></li>
                     <li><i class="bi bi-clock text-primary me-2"></i> Giờ làm: <span class="text-white-50">@workingHours</span></li>
                 </ul>
+            </div>
+
+            <!-- Floating Buttons Preview Box -->
+            <div class="p-3 rounded-3" style="background-color: #0d1527; border: 1px solid #1e293b;">
+                <h6 class="text-white fw-bold mb-3 text-uppercase small text-info">
+                    <i class="bi bi-pin-angle-fill me-1"></i>Xem Trước Nút Nổi Cố Định
+                </h6>
+                <div class="d-flex flex-column gap-2">
+                    <div class="d-inline-flex align-items-center gap-2 p-2 rounded-pill" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); width: fit-content;">
+                        <span class="rounded-circle bg-white text-danger d-inline-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                            <i class="bi bi-telephone-fill small"></i>
+                        </span>
+                        <span class="text-white small fw-bold pe-2">Hotline: @hotline</span>
+                    </div>
+
+                    <div class="d-inline-flex align-items-center gap-2 p-2 rounded-pill" style="background: linear-gradient(135deg, #0284c7 0%, #0068ff 100%); width: fit-content;">
+                        <span class="rounded-circle bg-white text-primary d-inline-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-weight: bold; font-size: 11px;">
+                            Zalo
+                        </span>
+                        <span class="text-white small fw-bold pe-2">Zalo: @zalo</span>
+                    </div>
+                </div>
+                <div class="small text-white-50 mt-2"><i class="bi bi-info-circle me-1"></i> Các nút được ghim cố định ở góc dưới bên phải màn hình.</div>
             </div>
 
             <div class="mt-4 pt-3 border-top border-secondary small text-white-50">
@@ -121,6 +163,7 @@
                     <li>SystemSettingKeys.CompanyName</li>
                     <li>SystemSettingKeys.Address</li>
                     <li>SystemSettingKeys.Hotline</li>
+                    <li>SystemSettingKeys.Zalo</li>
                     <li>SystemSettingKeys.Email</li>
                     <li>SystemSettingKeys.WorkingHours</li>
                 </ul>

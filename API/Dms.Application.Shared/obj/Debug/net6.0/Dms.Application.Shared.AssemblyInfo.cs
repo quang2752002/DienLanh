@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dms.Application.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c05120dd7f04a235d5166f2d8a7af0e7ec9653e5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f6ac0e8b4e27f8565576f46d9931340b7cf587a")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dms.Application.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dms.Application.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -9,117 +9,139 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = API
 build_property.RootNamespace = API
-build_property.ProjectDir = D:\vscode\DienLanh\API\API\
+build_property.ProjectDir = D:\Project\DienLanh\DienLanh\API\API\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 6.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = D:\vscode\DienLanh\API\API
+build_property.MSBuildProjectDirectory = D:\Project\DienLanh\DienLanh\API\API
 build_property._RazorSourceGeneratorDebug = 
-build_property.EffectiveAnalysisLevelStyle = 6.0
-build_property.EnableCodeStyleSeverity = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Analytics/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Analytics/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQW5hbHl0aWNzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Bookings/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Bookings/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQm9va2luZ3NcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Categories/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Branches/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQnJhbmNoZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/BrandPartners/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQnJhbmRQYXJ0bmVyc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Categories/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2F0ZWdvcmllc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Dashboard/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Dashboard/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Menus/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Features/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRmVhdHVyZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Menus/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWVudXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Repairs/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/PricePlans/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJpY2VQbGFuc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Repairs/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUmVwYWlyc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Settings/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Reviews/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUmV2aWV3c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Settings/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2V0dGluZ3NcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Shared/_AdminLayout.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Shared/_AdminLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/Slides/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/Slides/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2xpZGVzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/_ViewImports.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Areas/Admin/Views/_ViewStart.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Areas/Admin/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Account/AccessDenied.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Account/AccessDenied.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Account/Login.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Booking/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Booking/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Booking/Success.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Booking/Success.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xTdWNjZXNzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Home/Contact.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Home/Contact.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDb250YWN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Home/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Repair/Details.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Repair/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Repair/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Repair/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwYWlyXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Shared/Error.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Shared/_AdminLayout.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Shared/_AdminLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Shared/_Layout.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Shared/_HeroCarousel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9IZXJvQ2Fyb3VzZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/DienLanh/DienLanh/API/API/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Tips/Details.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Tips/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwc1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/Tips/Index.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/Tips/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlwc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/_ViewImports.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/vscode/DienLanh/API/API/Views/_ViewStart.cshtml]
+[D:/Project/DienLanh/DienLanh/API/API/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

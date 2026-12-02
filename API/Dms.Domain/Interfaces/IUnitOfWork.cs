@@ -1,4 +1,4 @@
-using Dms.Domain.Entities;
+﻿using Dms.Domain.Entities;
 
 namespace Dms.Domain.Interfaces
 {
@@ -10,6 +10,11 @@ namespace Dms.Domain.Interfaces
         IGenericRepository<Repair> Repairs { get; }
         IGenericRepository<RepairBooking> RepairBookings { get; }
         IGenericRepository<Slide> Slides { get; }
+        IGenericRepository<Review> Reviews { get; }
+        IGenericRepository<PricePlan> PricePlans { get; }
+        IGenericRepository<Feature> Features { get; }
+        IGenericRepository<Branch> Branches { get; }
+        IGenericRepository<BrandPartner> BrandPartners { get; }
         Task<int> CompleteAsync();
     }
 }

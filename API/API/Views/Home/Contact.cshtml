@@ -1,4 +1,4 @@
-@inject Dms.Application.Interfaces.ISystemSettingService SettingService
+﻿@inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
     ViewData["Title"] = "Liên Hệ - DMS Điện Lạnh";
     var address = await SettingService.GetValueAsync(SystemSettingKeys.Address, "123 Nguyễn Thị Thập, P. Tân Hưng, Quận 7, TP. Hồ Chí Minh");
@@ -8,11 +8,14 @@
     var hotlineRaw = hotline.Replace(" ", "");
 }
 
-<!-- Page Header -->
-<div class="bg-dark text-white py-5">
-    <div class="container text-center py-4">
-        <h1 class="fw-bold mb-2">Liên Hệ Với DMS Điện Lạnh</h1>
-        <p class="text-white-50 mb-0">Chúng tôi sẵn sàng lắng nghe và hỗ trợ quý khách hàng 24/7</p>
+<!-- Hero Banner Carousel -->
+<partial name="_HeroCarousel" />
+
+<div class="container pt-5">
+    <div class="text-center max-w-xl mx-auto mb-4">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Hỗ Trợ 24/7</span>
+        <h1 class="fw-bold mt-2 mb-3">Liên Hệ Với DMS Điện Lạnh</h1>
+        <p class="text-secondary">Chúng tôi sẵn sàng lắng nghe và hỗ trợ quý khách hàng mọi lúc mọi nơi</p>
     </div>
 </div>
 

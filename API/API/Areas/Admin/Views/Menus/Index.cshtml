@@ -1,13 +1,13 @@
-@model IEnumerable<MenuDto>
+﻿@model IEnumerable<MenuDto>
 @{
-    ViewData["Title"] = "Quản Lý Menu Điều Hướng (Area Admin)";
+    ViewData["Title"] = "Quản Lý Menu Điều Hướng";
     var parentMenus = ViewBag.ParentMenus as IEnumerable<MenuDto> ?? Enumerable.Empty<MenuDto>();
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <h4 class="fw-bold mb-1">Menu Điều Hướng Website</h4>
-        <p class="text-muted small mb-0">Tùy biến thanh điều hướng chính và các menu phân cấp Cha - Con (Area Admin &bull; Role: Admin)</p>
+        <p class="text-muted small mb-0">Tùy biến thanh điều hướng chính và các menu phân cấp Cha - Con</p>
     </div>
     <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm" id="btnNewMenu">
         <i class="bi bi-plus-circle me-1"></i> Thêm Menu Mới

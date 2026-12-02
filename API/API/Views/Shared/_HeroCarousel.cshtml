@@ -1,0 +1,62 @@
+@inject ISlideService SlideService
+@{
+    var slides = await SlideService.GetActiveSlidesAsync();
+    var slideList = slides?.ToList() ?? new List<SlideDto>();
+    if (!slideList.Any())
+    {
+        slideList = new List<SlideDto>
+        {
+            new SlideDto { ImageUrl = "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1920&auto=format&fit=crop", Title = "Dịch Vụ Sửa Chữa & Bảo Dưỡng Điện Lạnh" }
+        };
+    }
+}
+
+<!-- Hero Banner Carousel Section (Pure Image Slider) -->
+<section class="hero-carousel-section p-0 position-relative">
+    <div id="heroHomeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="hover">
+        @if (slideList.Count > 1)
+        {
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators mb-3">
+                @for (int i = 0; i < slideList.Count; i++)
+                {
+                    <button type="button" data-bs-target="#heroHomeCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false")" aria-label="Slide @(i + 1)"></button>
+                }
+            </div>
+        }
+
+        <!-- Carousel Slides -->
+        <div class="carousel-inner">
+            @for (int i = 0; i < slideList.Count; i++)
+            {
+                var s = slideList[i];
+                var hasLink = !string.IsNullOrEmpty(s.ButtonLink) && s.ButtonLink != "#services";
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    @if (hasLink)
+                    {
+                        <a href="@s.ButtonLink" class="d-block w-100 text-decoration-none" title="@s.Title">
+                            <img src="@s.ImageUrl" class="d-block w-100 hero-carousel-img" alt="@s.Title" loading="@(i == 0 ? "eager" : "lazy")" />
+                        </a>
+                    }
+                    else
+                    {
+                        <img src="@s.ImageUrl" class="d-block w-100 hero-carousel-img" alt="@s.Title" loading="@(i == 0 ? "eager" : "lazy")" />
+                    }
+                </div>
+            }
+        </div>
+
+        @if (slideList.Count > 1)
+        {
+            <!-- Carousel Navigation Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroHomeCarousel" data-bs-slide="prev" aria-label="Trước">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroHomeCarousel" data-bs-slide="next" aria-label="Tiếp">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Tiếp</span>
+            </button>
+        }
+    </div>
+</section>

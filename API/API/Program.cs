@@ -31,7 +31,7 @@ builder.Services.AddAuthentication(options =>
 })
 .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
 {
-    options.LoginPath = "/Account/Login";
+    options.LoginPath = "/dang-nhap";
     options.AccessDeniedPath = "/Account/AccessDenied";
     options.ExpireTimeSpan = TimeSpan.FromHours(8);
 })
@@ -75,6 +75,12 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Chuẩn hóa routing SEO (URL chữ thường)
+builder.Services.Configure<RouteOptions>(options =>
+{
+    options.LowercaseUrls = true;
+});
+
 // Kích hoạt MVC Controllers với Views
 builder.Services.AddControllersWithViews();
 
@@ -82,6 +88,14 @@ var app = builder.Build();
 
 // Đăng ký Middleware xử lý ngoại lệ toàn cục ở đầu pipeline
 app.UseMiddleware<ExceptionMiddleware>();
+
+var defaultCulture = new System.Globalization.CultureInfo("vi-VN");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new Microsoft.AspNetCore.Localization.RequestCulture(defaultCulture),
+    SupportedCultures = new List<System.Globalization.CultureInfo> { defaultCulture },
+    SupportedUICultures = new List<System.Globalization.CultureInfo> { defaultCulture }
+});
 
 app.UseHttpsRedirection();
 

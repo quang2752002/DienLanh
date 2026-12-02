@@ -1,9 +1,16 @@
+﻿@inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
-    ViewData["Title"] = "Trang Chủ - Dịch Vụ Sửa Chữa Điện Lạnh DMS";
+    var companyName = await SettingService.GetValueAsync(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+    ViewData["Title"] = $"Trang Chủ - {companyName}";
     var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
     var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
     var tips = ViewBag.Tips as IEnumerable<TipDto> ?? Enumerable.Empty<TipDto>();
     var slides = ViewBag.Slides as IEnumerable<SlideDto> ?? Enumerable.Empty<SlideDto>();
+    var reviews = ViewBag.Reviews as IEnumerable<ReviewDto> ?? Enumerable.Empty<ReviewDto>();
+    var pricePlans = ViewBag.PricePlans as IEnumerable<PricePlanDto> ?? Enumerable.Empty<PricePlanDto>();
+    var features = ViewBag.Features as IEnumerable<FeatureDto> ?? Enumerable.Empty<FeatureDto>();
+    var branches = ViewBag.Branches as IEnumerable<BranchDto> ?? Enumerable.Empty<BranchDto>();
+    var brands = ViewBag.Brands as IEnumerable<BrandPartnerDto> ?? Enumerable.Empty<BrandPartnerDto>();
     var slideList = slides.ToList();
     if (!slideList.Any())
     {
@@ -15,104 +22,13 @@
 }
 
 <!-- Hero Banner Carousel Section (Pure Image Slider) -->
-<section class="hero-carousel-section p-0 position-relative">
-    <div id="heroHomeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500" data-bs-pause="hover">
-        @if (slideList.Count > 1)
-        {
-            <!-- Carousel Indicators -->
-            <div class="carousel-indicators mb-3">
-                @for (int i = 0; i < slideList.Count; i++)
-                {
-                    <button type="button" data-bs-target="#heroHomeCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")" aria-current="@(i == 0 ? "true" : "false")" aria-label="Slide @(i + 1)"></button>
-                }
-            </div>
-        }
-
-        <!-- Carousel Slides -->
-        <div class="carousel-inner">
-            @for (int i = 0; i < slideList.Count; i++)
-            {
-                var s = slideList[i];
-                var hasLink = !string.IsNullOrEmpty(s.ButtonLink) && s.ButtonLink != "#services";
-                <div class="carousel-item @(i == 0 ? "active" : "")">
-                    @if (hasLink)
-                    {
-                        <a href="@s.ButtonLink" class="d-block w-100 text-decoration-none" title="@s.Title">
-                            <img src="@s.ImageUrl" class="d-block w-100 hero-carousel-img" alt="@s.Title" loading="@(i == 0 ? "eager" : "lazy")" />
-                        </a>
-                    }
-                    else
-                    {
-                        <img src="@s.ImageUrl" class="d-block w-100 hero-carousel-img" alt="@s.Title" loading="@(i == 0 ? "eager" : "lazy")" />
-                    }
-                </div>
-            }
-        </div>
-
-        @if (slideList.Count > 1)
-        {
-            <!-- Carousel Navigation Controls -->
-            <button class="carousel-control-prev" type="button" data-bs-target="#heroHomeCarousel" data-bs-slide="prev" aria-label="Trước">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Trước</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#heroHomeCarousel" data-bs-slide="next" aria-label="Tiếp">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Tiếp</span>
-            </button>
-        }
-    </div>
-</section>
-
-<!-- Highlights Section -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper bg-primary-subtle text-primary">
-                        <i class="bi bi-clock"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2">Phục Vụ Siêu Tốc</h5>
-                    <p class="text-secondary small mb-0">Hệ thống kỹ thuật viên phân bố tại tất cả quận huyện, có mặt nhanh sau 30 phút nhận yêu cầu.</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper bg-success-subtle text-success">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2">Báo Giá Minh Bạch</h5>
-                    <p class="text-secondary small mb-0">Kiểm tra lỗi chi tiết, báo giá đúng theo quy định công ty trước khi làm. Tuyệt đối không phát sinh phụ phí.</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper bg-info-subtle text-info">
-                        <i class="bi bi-people"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2">Thợ Giỏi Lành Nghề</h5>
-                    <p class="text-secondary small mb-0">Đội ngũ kỹ thuật viên kinh nghiệm trên 5 năm, được đào tạo bài bản về các dòng máy đời mới Inverter.</p>
-                </div>
-            </div>
-            <div class="col-lg-3 col-md-6">
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper bg-warning-subtle text-warning">
-                        <i class="bi bi-award"></i>
-                    </div>
-                    <h5 class="fw-bold mb-2">Bảo Hành Dài Hạn</h5>
-                    <p class="text-secondary small mb-0">Dán tem bảo hành và xuất phiếu rõ ràng từ 6 - 12 tháng sau khi sửa chữa. Hỗ trợ sự cố trong 24h.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<partial name="_HeroCarousel" />
 
 <!-- Services Section (Repairs Grouped by Category) -->
 <section class="py-5" id="services">
     <div class="container">
         <div class="text-center max-w-xl mx-auto mb-5">
-            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Dịch Vụ DMS</span>
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Dịch Vụ @companyName</span>
             <h2 class="fw-bold mt-2 mb-3">Dịch Vụ Sửa Chữa & Bảo Dưỡng Điện Lạnh</h2>
             <p class="text-secondary">Chuyên xử lý dứt điểm tất cả các pan bệnh từ đơn giản đến phức tạp của mọi thương hiệu thiết bị gia đình.</p>
         </div>
@@ -124,63 +40,131 @@
             {
                 <div class="category-section mb-5">
                     <!-- Category Header -->
-                    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                    <div class="category-header-box d-flex flex-wrap align-items-center justify-content-between gap-3">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 46px; height: 46px;">
+                            <div class="cat-icon-badge">
                                 @if (cat.Name.Contains("Máy Lạnh"))
                                 {
-                                    <i class="bi bi-snow fs-4"></i>
+                                    <i class="bi bi-snow"></i>
                                 }
                                 else if (cat.Name.Contains("Tủ Lạnh"))
                                 {
-                                    <i class="bi bi-box-seam fs-4"></i>
+                                    <i class="bi bi-box-seam"></i>
                                 }
                                 else if (cat.Name.Contains("Máy Giặt"))
                                 {
-                                    <i class="bi bi-water fs-4"></i>
+                                    <i class="bi bi-water"></i>
                                 }
                                 else
                                 {
-                                    <i class="bi bi-tools fs-4"></i>
+                                    <i class="bi bi-tools"></i>
                                 }
                             </div>
                             <div>
-                                <h3 class="fw-bold mb-0 text-dark h4">@cat.Name</h3>
+                                <h3 class="fw-bold mb-1 text-dark h4">@cat.Name</h3>
                                 @if (!string.IsNullOrEmpty(cat.Description))
                                 {
-                                    <small class="text-secondary">@cat.Description</small>
+                                    <p class="text-secondary small mb-0">@cat.Description</p>
                                 }
                             </div>
                         </div>
-                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
-                            @catRepairs.Count dịch vụ
-                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-semibold">
+                                <i class="bi bi-grid-fill me-1 small"></i>@catRepairs.Count dịch vụ
+                            </span>
+                        </div>
                     </div>
 
-                    <!-- Services Grid for this Category -->
+                    <!-- Services Grid (3 cards per row) -->
                     <div class="row g-4">
                         @foreach (var repair in catRepairs)
                         {
-                            <div class="col-lg-4 col-md-6 service-col">
+                            var repairSlug = !string.IsNullOrEmpty(repair.Slug) ? repair.Slug : repair.Id.ToString();
+                            var repairImg = string.IsNullOrEmpty(repair.Img) 
+                                ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" 
+                                : repair.Img;
+
+                            <div class="col-lg-4 col-md-6">
                                 <div class="service-item-card">
                                     <div class="service-img-container">
-                                        <img src="@(string.IsNullOrEmpty(repair.Img) ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" : repair.Img)" alt="@repair.Name" loading="lazy" />
-                                        <span class="service-cat-badge">@cat.Name</span>
-                                    </div>
-                                    <div class="service-body">
-                                        @{
-                                            var repairSlug = !string.IsNullOrEmpty(repair.Slug) ? repair.Slug : repair.Id.ToString();
+                                        <a href="/dich-vu/@repairSlug" class="service-img-link" title="@repair.Name">
+                                            <img src="@repairImg" alt="@repair.Name" loading="lazy" />
+                                            <div class="service-img-overlay"></div>
+                                        </a>
+                                        <span class="service-cat-badge">
+                                            <i class="bi bi-tag-fill me-1 text-info small"></i>@cat.Name
+                                        </span>
+                                        <span class="service-warranty-badge">
+                                            <i class="bi bi-shield-check text-warning me-1"></i>Bảo hành 6-12T
+                                        </span>
+                                        @if (repair.DiscountPrice.HasValue && repair.DiscountPrice.Value > 0 && repair.Price.HasValue && repair.DiscountPrice.Value < repair.Price.Value)
+                                        {
+                                            <span class="service-discount-badge">
+                                                <i class="bi bi-fire me-1"></i>Giảm @Math.Round((1 - (repair.DiscountPrice.Value / repair.Price.Value)) * 100)%
+                                            </span>
                                         }
+                                    </div>
+
+                                    <div class="service-body">
                                         <h5 class="service-title">
-                                            <a href="/repair/@repairSlug">@repair.Name</a>
+                                            <a href="/dich-vu/@repairSlug" title="@repair.Name">@repair.Name</a>
                                         </h5>
-                                        <p class="service-desc">@repair.Description</p>
-                                        <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto">
-                                            <a href="/repair/@repairSlug" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+
+                                        <p class="service-desc" title="@repair.Description">@repair.Description</p>
+
+                                        <!-- Highlights / Feature Tags -->
+                                        <div class="service-chips-row">
+                                            <span class="service-chip" title="Kỹ thuật viên có mặt nhanh chóng">
+                                                <i class="bi bi-lightning-charge-fill text-warning"></i> Có mặt 30p
+                                            </span>
+                                            <span class="service-chip" title="Báo giá minh bạch, kiểm tra miễn phí">
+                                                <i class="bi bi-check2-circle text-success"></i> Kiểm tra tại nhà
+                                            </span>
+                                            <span class="service-chip" title="Linh kiện thay thế chính hãng">
+                                                <i class="bi bi-patch-check-fill text-primary"></i> Chính hãng 100%
+                                            </span>
+                                        </div>
+
+                                        <!-- Service Price Box -->
+                                        <div class="service-price-box">
+                                            @if (repair.DiscountPrice.HasValue && repair.DiscountPrice.Value > 0 && repair.Price.HasValue && repair.DiscountPrice.Value < repair.Price.Value)
+                                            {
+                                                <div class="price-header">
+                                                    <span class="price-label">Giá ưu đãi từ:</span>
+                                                    <span class="price-badge-percent">-@Math.Round((1 - (repair.DiscountPrice.Value / repair.Price.Value)) * 100)%</span>
+                                                </div>
+                                                <div class="price-main">
+                                                    <span class="price-current">@repair.DiscountPrice.Value.ToString("N0")<span class="price-currency">đ</span></span>
+                                                    <span class="price-original">@repair.Price.Value.ToString("N0")đ</span>
+                                                </div>
+                                            }
+                                            else if (repair.Price.HasValue && repair.Price.Value > 0)
+                                            {
+                                                <div class="price-header">
+                                                    <span class="price-label">Giá dịch vụ:</span>
+                                                </div>
+                                                <div class="price-main">
+                                                    <span class="price-current price-standard">@repair.Price.Value.ToString("N0")<span class="price-currency">đ</span></span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="price-header">
+                                                    <span class="price-label">Chi phí dịch vụ:</span>
+                                                </div>
+                                                <div class="price-main">
+                                                    <span class="price-contact"><i class="bi bi-telephone-inbound me-1"></i>Liên hệ báo giá</span>
+                                                </div>
+                                            }
+                                        </div>
+
+                                        <!-- Card Action Buttons -->
+                                        <div class="service-actions">
+                                            <a href="/dich-vu/@repairSlug" class="btn-service-detail">
                                                 Chi tiết <i class="bi bi-chevron-right ms-1"></i>
                                             </a>
-                                            <a href="/Booking?repairId=@repair.Id" class="btn btn-sm btn-primary rounded-pill px-3">
-                                                <i class="bi bi-calendar2-check me-1"></i> Đặt lịch ngay
+                                            <a href="/dat-lich/@repairSlug" class="btn-service-book">
+                                                <i class="bi bi-calendar2-check"></i> Đặt lịch ngay
                                             </a>
                                         </div>
                                     </div>
@@ -197,44 +181,77 @@
             if (otherRepairs.Any())
             {
                 <div class="category-section mb-5">
-                    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+                    <div class="category-header-box d-flex flex-wrap align-items-center justify-content-between gap-3">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="bg-secondary text-white rounded-3 p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 46px; height: 46px;">
-                                <i class="bi bi-tools fs-4"></i>
+                            <div class="cat-icon-badge cat-other">
+                                <i class="bi bi-tools"></i>
                             </div>
                             <div>
-                                <h3 class="fw-bold mb-0 text-dark h4">Dịch Vụ Khác</h3>
-                                <small class="text-secondary">Các dịch vụ bảo dưỡng, sửa chữa thiết bị điện gia dụng khác</small>
+                                <h3 class="fw-bold mb-1 text-dark h4">Dịch Vụ Khác</h3>
+                                <p class="text-secondary small mb-0">Các dịch vụ bảo dưỡng, sửa chữa thiết bị điện gia dụng khác</p>
                             </div>
                         </div>
-                        <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
-                            @otherRepairs.Count dịch vụ
-                        </span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-semibold">
+                                <i class="bi bi-grid-fill me-1 small"></i>@otherRepairs.Count dịch vụ
+                            </span>
+                        </div>
                     </div>
 
                     <div class="row g-4">
                         @foreach (var repair in otherRepairs)
                         {
-                            <div class="col-lg-4 col-md-6 service-col">
+                            var repairSlug = !string.IsNullOrEmpty(repair.Slug) ? repair.Slug : repair.Id.ToString();
+                            var repairImg = string.IsNullOrEmpty(repair.Img) 
+                                ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" 
+                                : repair.Img;
+
+                            <div class="col-lg-4 col-md-6">
                                 <div class="service-item-card">
                                     <div class="service-img-container">
-                                        <img src="@(string.IsNullOrEmpty(repair.Img) ? "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop" : repair.Img)" alt="@repair.Name" loading="lazy" />
-                                        <span class="service-cat-badge">Điện Lạnh</span>
-                                    </div>
-                                    <div class="service-body">
-                                        @{
-                                            var repairSlug = !string.IsNullOrEmpty(repair.Slug) ? repair.Slug : repair.Id.ToString();
+                                        <a href="/dich-vu/@repairSlug" class="service-img-link" title="@repair.Name">
+                                            <img src="@repairImg" alt="@repair.Name" loading="lazy" />
+                                            <div class="service-img-overlay"></div>
+                                        </a>
+                                        <span class="service-cat-badge">
+                                            <i class="bi bi-tag-fill me-1 text-info small"></i>Điện Lạnh
+                                        </span>
+                                        <span class="service-warranty-badge">
+                                            <i class="bi bi-shield-check text-warning me-1"></i>Bảo hành 6-12T
+                                        </span>
+                                        @if (repair.DiscountPrice.HasValue && repair.DiscountPrice.Value > 0 && repair.Price.HasValue && repair.DiscountPrice.Value < repair.Price.Value)
+                                        {
+                                            <span class="service-discount-badge">
+                                                <i class="bi bi-fire me-1"></i>Giảm @Math.Round((1 - (repair.DiscountPrice.Value / repair.Price.Value)) * 100)%
+                                            </span>
                                         }
+                                    </div>
+
+                                    <div class="service-body">
                                         <h5 class="service-title">
-                                            <a href="/repair/@repairSlug">@repair.Name</a>
+                                            <a href="/dich-vu/@repairSlug" title="@repair.Name">@repair.Name</a>
                                         </h5>
-                                        <p class="service-desc">@repair.Description</p>
-                                        <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-auto">
-                                            <a href="/repair/@repairSlug" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+
+                                        <p class="service-desc" title="@repair.Description">@repair.Description</p>
+
+                                        <div class="service-chips-row">
+                                            <span class="service-chip">
+                                                <i class="bi bi-lightning-charge-fill text-warning"></i> Có mặt 30p
+                                            </span>
+                                            <span class="service-chip">
+                                                <i class="bi bi-check2-circle text-success"></i> Kiểm tra tại nhà
+                                            </span>
+                                            <span class="service-chip">
+                                                <i class="bi bi-patch-check-fill text-primary"></i> Chính hãng 100%
+                                            </span>
+                                        </div>
+
+                                        <div class="service-actions">
+                                            <a href="/dich-vu/@repairSlug" class="btn-service-detail">
                                                 Chi tiết <i class="bi bi-chevron-right ms-1"></i>
                                             </a>
-                                            <a href="/Booking?repairId=@repair.Id" class="btn btn-sm btn-primary rounded-pill px-3">
-                                                <i class="bi bi-calendar2-check me-1"></i> Đặt lịch ngay
+                                            <a href="/dat-lich/@repairSlug" class="btn-service-book">
+                                                <i class="bi bi-calendar2-check"></i> Đặt lịch ngay
                                             </a>
                                         </div>
                                     </div>
@@ -248,7 +265,8 @@
     </div>
 </section>
 
-<!-- Pricing Section -->
+
+<!-- Pricing Section (Dynamic from Database) -->
 <section class="py-5 bg-light" id="pricing">
     <div class="container">
         <div class="text-center mb-5">
@@ -257,61 +275,45 @@
             <p class="text-secondary">Chi phí hợp lý, cam kết báo đúng giá trước khi tiến hành sửa chữa.</p>
         </div>
 
-        <div class="row g-4 justify-content-center">
-            <!-- Pricing 1: Máy Lạnh -->
-            <div class="col-lg-4 col-md-6">
-                <div class="pricing-card">
-                    <h4 class="fw-bold mb-2">Bảo Dưỡng Máy Lạnh</h4>
-                    <p class="text-secondary small mb-3">Vệ sinh sạch sâu dàn nóng, dàn lạnh</p>
-                    <div class="display-6 fw-bold text-primary mb-3">150.000<small class="fs-6 text-muted">đ / máy</small></div>
-                    <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-4">
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Xịt rửa quạt lồng sóc, dàn tản nhiệt</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Đo áp suất gas và dòng điện máy nén</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Thông tắc đường ống thoát nước thải</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Bảo hành chảy nước dàn lạnh 30 ngày</li>
-                    </ul>
-                    <a href="/Booking?repairId=1" class="btn btn-outline-primary w-100 rounded-pill fw-semibold">
-                        Đặt Lịch Ngay
-                    </a>
+        <div class="row g-4 justify-content-center align-items-stretch">
+            @if (pricePlans.Any())
+            {
+                @foreach (var plan in pricePlans)
+                {
+                    var featList = (plan.Features ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="pricing-card w-100 @(plan.IsFeatured ? "featured shadow" : "")">
+                            @if (plan.IsFeatured)
+                            {
+                                <span class="pricing-badge">@(string.IsNullOrEmpty(plan.BadgeText) ? "Phổ Biến Nhất" : plan.BadgeText)</span>
+                            }
+                            <h4 class="fw-bold mb-2">@plan.Title</h4>
+                            @if (!string.IsNullOrEmpty(plan.SubTitle))
+                            {
+                                <p class="text-secondary small mb-3">@plan.SubTitle</p>
+                            }
+                            <div class="display-6 fw-bold text-primary mb-3">
+                                @plan.Price.ToString("N0")<small class="fs-6 text-muted">@(string.IsNullOrEmpty(plan.PriceUnit) ? "đ" : plan.PriceUnit)</small>
+                            </div>
+                            <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-4 flex-grow-1">
+                                @foreach (var feat in featList)
+                                {
+                                    <li><i class="bi bi-check-circle-fill text-success me-2"></i> @feat</li>
+                                }
+                            </ul>
+                            <a href="@(string.IsNullOrEmpty(plan.ButtonLink) ? "/#booking" : plan.ButtonLink)" class="btn @(plan.IsFeatured ? "btn-primary shadow-sm" : "btn-outline-primary") w-100 rounded-pill fw-semibold mt-auto">
+                                @(string.IsNullOrEmpty(plan.ButtonText) ? "Đặt Lịch Ngay" : plan.ButtonText)
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted py-4">
+                    <p class="mb-0">Đang cập nhật bảng giá niêm yết...</p>
                 </div>
-            </div>
-
-            <!-- Pricing 2: Máy Giặt (Featured) -->
-            <div class="col-lg-4 col-md-6">
-                <div class="pricing-card featured">
-                    <span class="pricing-badge">Phổ Biến Nhất</span>
-                    <h4 class="fw-bold mb-2">Vệ Sinh Lồng Máy Giặt</h4>
-                    <p class="text-secondary small mb-3">Tháo rời lồng giặt tẩy sạch cặn bẩn</p>
-                    <div class="display-6 fw-bold text-primary mb-3">350.000<small class="fs-6 text-muted">đ / máy</small></div>
-                    <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-4">
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Tháo rời toàn bộ mâm và lồng giặt Inox</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dùng máy xịt cao áp tẩy sạch vi khuẩn mốc</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Bôi mỡ bò bảo dưỡng trục quay, bạc đạn</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Cân chỉnh giảm xóc chống rung lắc khi vắt</li>
-                    </ul>
-                    <a href="/Booking?repairId=3" class="btn btn-primary w-100 rounded-pill fw-semibold shadow-sm">
-                        Đặt Lịch Ngay
-                    </a>
-                </div>
-            </div>
-
-            <!-- Pricing 3: Sửa Tủ Lạnh -->
-            <div class="col-lg-4 col-md-6">
-                <div class="pricing-card">
-                    <h4 class="fw-bold mb-2">Sửa Chữa Tủ Lạnh</h4>
-                    <p class="text-secondary small mb-3">Xử lý tủ không đông đá, hỏng bo mạch</p>
-                    <div class="display-6 fw-bold text-primary mb-3">250.000<small class="fs-6 text-muted">đ / lần khám</small></div>
-                    <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-4">
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Kiểm tra chuyên sâu bo mạch Inverter</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Xử lý nghẹt gas, xì dàn lạnh, hư sensor</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Thay thế sò lạnh, sò nóng chính hãng</li>
-                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Bảo hành linh kiện từ 6 - 12 tháng</li>
-                    </ul>
-                    <a href="/Booking?repairId=2" class="btn btn-outline-primary w-100 rounded-pill fw-semibold">
-                        Đặt Lịch Ngay
-                    </a>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </section>
@@ -321,7 +323,7 @@
     <div class="container">
         <div class="text-center mb-5">
             <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2 rounded-pill fw-bold text-uppercase">Quy Trình Chuyên Nghiệp</span>
-            <h2 class="fw-bold mt-2">4 Bước Phục Vụ Tiêu Chuẩn Tại DMS</h2>
+            <h2 class="fw-bold mt-2">4 Bước Phục Vụ Tiêu Chuẩn Tại @companyName</h2>
         </div>
 
         <div class="row g-4 text-center">
@@ -365,7 +367,7 @@
                 <span class="badge bg-info-subtle text-info px-3 py-2 rounded-pill fw-bold text-uppercase">Cẩm Nang Hay</span>
                 <h2 class="fw-bold mt-2 mb-0">Mẹo Vặt & Kinh Nghiệm Sử Dụng Điện Lạnh</h2>
             </div>
-            <a asp-controller="Tips" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4">
+            <a href="/cam-nang" class="btn btn-outline-primary rounded-pill px-4">
                 Xem Tất Cả Bài Viết <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
@@ -379,12 +381,12 @@
                         <div class="card-body p-4 d-flex flex-column">
                             <small class="text-muted mb-2"><i class="bi bi-person me-1"></i> @tip.Author &bull; @tip.Created.ToString("dd/MM/yyyy")</small>
                             <h5 class="fw-bold mb-2">
-                                <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-dark text-decoration-none">
+                                <a href="/cam-nang/@(tip.Slug ?? tip.Id)" class="text-dark text-decoration-none">
                                     @tip.Title
                                 </a>
                             </h5>
                             <p class="text-secondary small mb-4 flex-grow-1">@tip.ShortDescription</p>
-                            <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-primary fw-semibold text-decoration-none mt-auto">
+                            <a href="/cam-nang/@(tip.Slug ?? tip.Id)" class="text-primary fw-semibold text-decoration-none mt-auto">
                                 Đọc chi tiết <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -395,60 +397,276 @@
     </div>
 </section>
 
-<!-- Customer Reviews Section -->
-<section class="py-5">
+<!-- Customer Reviews Section (Modern & Dynamic) -->
+<section class="reviews-section" id="reviews">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold text-uppercase">Đánh Giá Thực Tế</span>
-            <h2 class="fw-bold mt-2">Hơn 10.000+ Khách Hàng Tin Tưởng</h2>
+            <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold text-uppercase">
+                <i class="bi bi-patch-check-fill me-1"></i>Đánh Giá Thực Tế
+            </span>
+            <h2 class="fw-bold mt-2 display-6">Hơn 10.000+ Khách Hàng Tin Tưởng</h2>
+            <p class="text-secondary mx-auto mb-0" style="max-width: 650px;">
+                Sự hài lòng và tin cậy của quý khách hàng là tài sản quý giá nhất, khẳng định chất lượng tay nghề và sự tận tâm của đội ngũ @companyName.
+            </p>
         </div>
 
-        <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="text-warning mb-2">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                    </div>
-                    <p class="text-secondary small mb-3">"Máy lạnh nhà mình bị chảy nước dữ dội, gọi thợ DMS chỉ 25 phút sau đã có mặt. Thợ thao tác rất gọn gàng, bọc bạt cẩn thận không để bẩn sàn gỗ. Giá cả rất hợp lý!"</p>
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">H</div>
-                        <div>
-                            <div class="fw-bold small">Chị Hoàng Yến</div>
-                            <small class="text-muted">Chung cư Sunrise City, Q.7</small>
+        @if (reviews.Any())
+        {
+            <div class="reviews-slider-wrapper">
+                <button type="button" class="review-slider-btn review-prev-btn" onclick="scrollReviewSlider(-1)" aria-label="Đánh giá trước">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="review-slider-btn review-next-btn" onclick="scrollReviewSlider(1)" aria-label="Đánh giá tiếp theo">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+                <div class="reviews-slider-track" id="reviewsSliderTrack">
+                    @{
+                        var gradients = new string[] {
+                            "linear-gradient(135deg, #0284c7 0%, #2563eb 100%)",
+                            "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                            "linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)",
+                            "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                            "linear-gradient(135deg, #ec4899 0%, #db2777 100%)"
+                        };
+                        int idx = 0;
+                    }
+                    @foreach (var rev in reviews)
+                    {
+                        var gradient = gradients[idx % gradients.Length];
+                        idx++;
+                        var firstChar = !string.IsNullOrEmpty(rev.CustomerName) ? rev.CustomerName.Substring(0, 1).ToUpper() : "K";
+
+                        <div class="review-slider-item">
+                            <div class="review-card">
+                                <div class="review-card-top">
+                                    <div class="review-stars">
+                                        @for (int s = 1; s <= 5; s++)
+                                        {
+                                            if (s <= rev.Rating)
+                                            {
+                                                <i class="bi bi-star-fill"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="bi bi-star"></i>
+                                            }
+                                        }
+                                    </div>
+                                    <span class="review-verified-badge">
+                                        <i class="bi bi-shield-fill-check me-1"></i>Đã sử dụng dịch vụ
+                                    </span>
+                                </div>
+
+                                @if (!string.IsNullOrEmpty(rev.ServiceName))
+                                {
+                                    <div class="review-service-pill">
+                                        <i class="bi bi-tools text-primary me-1"></i>@rev.ServiceName
+                                    </div>
+                                }
+
+                                <div class="review-text-wrap">
+                                    <i class="bi bi-quote review-quote-icon"></i>
+                                    <p class="review-comment">"@rev.Comment"</p>
+                                </div>
+
+                                <div class="review-author-row">
+                                    <div class="review-avatar-wrap">
+                                        @if (!string.IsNullOrEmpty(rev.AvatarUrl))
+                                        {
+                                            <img src="@rev.AvatarUrl" alt="@rev.CustomerName" class="review-avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=@rev.CustomerName&background=0284c7&color=fff'" />
+                                        }
+                                        else
+                                        {
+                                            <div class="review-avatar-initial" style="background: @gradient;">
+                                                @firstChar
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="flex-grow-1 overflow-hidden">
+                                        <div class="review-author-name text-truncate">@rev.CustomerName</div>
+                                        <div class="review-author-loc text-truncate">
+                                            <i class="bi bi-geo-alt-fill text-danger me-1 small"></i>@(string.IsNullOrEmpty(rev.Location) ? "Hà Nội / TP.HCM" : rev.Location)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    }
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="text-warning mb-2">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                    </div>
-                    <p class="text-secondary small mb-3">"Tủ lạnh Inverter Hitachi nhà tôi không đông đá tưởng phải thay tủ mới. Anh kỹ thuật viên kiểm tra phát hiện lỗi cảm biến, thay linh kiện chính hãng và bảo hành 6 tháng. Quá tuyệt vời!"</p>
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">T</div>
-                        <div>
-                            <div class="fw-bold small">Anh Tuấn Minh</div>
-                            <small class="text-muted">Khu biệt thự Nam Long, Q.9</small>
+        }
+        else
+        {
+            <div class="text-center text-muted py-4">
+                <p class="mb-0">Đang cập nhật đánh giá từ khách hàng...</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- 5-Star Gold Commitments Section (Dynamic from Database & Editable in Admin) -->
+<section class="commitments-5star-section" id="commitments">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-2 rounded-pill fw-bold text-uppercase">
+                <i class="bi bi-star-fill text-warning me-1"></i>5 Cam Kết Vàng Tiêu Chuẩn 5 Sao
+            </span>
+            <h2 class="fw-bold mt-2 display-6">Vì Sao Hàng Nghìn Khách Hàng Chọn @companyName?</h2>
+            <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">
+                Chúng tôi luôn đặt quyền lợi, sự minh bạch và sự an tâm tuyệt đối của khách hàng lên hàng đầu trong từng dịch vụ sửa chữa và bảo dưỡng.
+            </p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-3">
+            @{
+                int cIndex = 1;
+            }
+            @if (features.Any())
+            {
+                @foreach (var feat in features)
+                {
+                    var color = string.IsNullOrWhiteSpace(feat.Color) ? "primary" : feat.Color;
+                    var icon = string.IsNullOrWhiteSpace(feat.Icon) ? "bi-check-circle" : feat.Icon;
+                    <div class="col d-flex">
+                        <div class="commitment-card-5star w-100">
+                            <span class="commitment-star-badge">⭐ Cam kết @cIndex</span>
+                            <div class="commitment-icon-wrap bg-@color-subtle text-@color">
+                                <i class="bi @icon"></i>
+                            </div>
+                            <h5 class="commitment-title">@feat.Title</h5>
+                            <p class="commitment-desc">@feat.Description</p>
+                            <div class="commitment-guarantee">
+                                <i class="bi bi-patch-check-fill"></i> Đảm bảo chuẩn 5 sao
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
-                    <div class="text-warning mb-2">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                    </div>
-                    <p class="text-secondary small mb-3">"Máy giặt lồng ngang rung bần bật khi vắt, thợ đến thay đôi thụt nhún xịn chạy êm ru như lúc mới mua. Rất ấn tượng với quy trình phục vụ chuyên nghiệp của DMS."</p>
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">D</div>
-                        <div>
-                            <div class="fw-bold small">Bác Đức Thịnh</div>
-                            <small class="text-muted">Phường Cầu Giấy, Hà Nội</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    cIndex++;
+                }
+            }
         </div>
     </div>
 </section>
+
+<!-- Brand Partners Section (Dynamic from Database & Editable in Admin) -->
+<section class="brand-partners-section" id="brands">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold text-uppercase">
+                <i class="bi bi-patch-check-fill me-1"></i>Đối Tác Thương Hiệu Chính Hãng
+            </span>
+            <h2 class="fw-bold mt-2 display-6">Chuyên Sửa Chữa Mọi Hãng Điện Lạnh Lớn</h2>
+            <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">
+                Đội ngũ kỹ thuật viên am hiểu chuyên sâu bo mạch, cơ cấu và linh kiện chính hãng của các thương hiệu hàng đầu thế giới.
+            </p>
+        </div>
+
+        @if (brands.Any())
+        {
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+                @foreach (var brand in brands)
+                {
+                    <div class="col d-flex">
+                        <div class="brand-partner-card w-100">
+                            <div class="brand-partner-logo-box">
+                                <img src="@brand.LogoUrl" alt="@brand.Name" class="brand-partner-logo" loading="lazy"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=@brand.Name&background=0284c7&color=fff'" />
+                            </div>
+                            <div class="brand-partner-name">@brand.Name</div>
+                            @if (!string.IsNullOrEmpty(brand.Description))
+                            {
+                                <div class="brand-partner-desc" title="@brand.Description">@brand.Description</div>
+                            }
+                            <span class="brand-partner-tag"><i class="bi bi-shield-check me-1"></i>Chính Hãng 100%</span>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Brand Banner CTA -->
+            <div class="mt-4 p-4 rounded-4 bg-primary-subtle border border-primary-subtle d-flex flex-wrap align-items-center justify-content-between gap-3 text-center text-md-start">
+                <div class="d-flex align-items-center gap-3 mx-auto mx-md-0">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fs-3" style="width: 52px; height: 52px; min-width: 52px;">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-dark mb-1">Thiết bị của gia đình bạn thuộc hãng nào?</h5>
+                        <p class="text-secondary small mb-0">Chúng tôi sẵn sàng cử kỹ thuật viên chuyên dòng máy đó đến kiểm tra miễn phí tận nhà sau 30 phút!</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 mx-auto mx-md-0">
+                    <a href="/dat-lich" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                        <i class="bi bi-calendar2-check me-1"></i> Đặt Thợ Khám Ngay
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Branches & Service Network Section (Dynamic from Database) -->
+<section class="py-5 bg-white border-top" id="branches">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">
+                <i class="bi bi-buildings-fill me-1"></i>Mạng Lưới Phục Vụ Toàn Diện
+            </span>
+            <h2 class="fw-bold mt-2 display-6">Hệ Thống Chi Nhánh & Trạm Kỹ Thuật Phủ Sóng</h2>
+            <p class="text-secondary mx-auto mb-0" style="max-width: 650px;">
+                Đội ngũ thợ kỹ thuật túc trực tại tất cả các quận huyện lớn, đảm bảo có mặt siêu tốc chỉ sau 30 phút nhận yêu cầu.
+            </p>
+        </div>
+
+        <div class="row g-3">
+            @if (branches.Any())
+            {
+                @foreach (var b in branches)
+                {
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-light">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 44px; height: 44px;">
+                                    <i class="bi bi-geo-alt-fill fs-5"></i>
+                                </div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <h6 class="fw-bold mb-1 text-dark">@b.Name</h6>
+                                    <div class="text-secondary small">
+                                        <i class="bi bi-pin-map text-danger me-1"></i>@b.Address
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted py-4">
+                    <p class="mb-0">Đang cập nhật danh sách địa chỉ chi nhánh...</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    <script>
+        function scrollCatSlider(id, direction) {
+            const el = document.getElementById(id);
+            if (el) {
+                const scrollAmount = 370 * direction;
+                el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        function scrollReviewSlider(direction) {
+            const el = document.getElementById('reviewsSliderTrack');
+            if (el) {
+                const card = el.querySelector('.review-slider-item');
+                const scrollAmount = card ? (card.offsetWidth + 24) * direction : 380 * direction;
+                el.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+    </script>
+}

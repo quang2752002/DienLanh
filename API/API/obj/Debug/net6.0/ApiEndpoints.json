@@ -2,7 +2,7 @@
   {
     "ContainingType": "API.Controllers.AuthController",
     "Method": "GoogleLogin",
-    "RelativePath": "api/Auth/google-login",
+    "RelativePath": "api/auth/google-login",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -18,7 +18,7 @@
   {
     "ContainingType": "API.Controllers.AuthController",
     "Method": "Login",
-    "RelativePath": "api/Auth/login",
+    "RelativePath": "api/auth/login",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -34,7 +34,7 @@
   {
     "ContainingType": "API.Controllers.AuthController",
     "Method": "RefreshToken",
-    "RelativePath": "api/Auth/refresh",
+    "RelativePath": "api/auth/refresh",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -48,9 +48,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "API.Controllers.CategoriesController",
+    "ContainingType": "API.Controllers.BranchesController",
     "Method": "GetAll",
-    "RelativePath": "api/Categories",
+    "RelativePath": "api/branches",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -58,25 +58,25 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "API.Controllers.CategoriesController",
+    "ContainingType": "API.Controllers.BranchesController",
     "Method": "Create",
-    "RelativePath": "api/Categories",
+    "RelativePath": "api/branches",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "Dms.Application.DTOs.CategoryDto",
+        "Type": "Dms.Application.DTOs.BranchDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "API.Controllers.CategoriesController",
+    "ContainingType": "API.Controllers.BranchesController",
     "Method": "GetById",
-    "RelativePath": "api/Categories/{id}",
+    "RelativePath": "api/branches/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -90,9 +90,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "API.Controllers.CategoriesController",
+    "ContainingType": "API.Controllers.BranchesController",
     "Method": "Update",
-    "RelativePath": "api/Categories/{id}",
+    "RelativePath": "api/branches/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -104,16 +104,16 @@
       },
       {
         "Name": "dto",
-        "Type": "Dms.Application.DTOs.CategoryDto",
+        "Type": "Dms.Application.DTOs.BranchDto",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "API.Controllers.CategoriesController",
+    "ContainingType": "API.Controllers.BranchesController",
     "Method": "Delete",
-    "RelativePath": "api/Categories/{id}",
+    "RelativePath": "api/branches/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -127,9 +127,324 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "API.Controllers.BranchesController",
+    "Method": "ToggleActive",
+    "RelativePath": "api/branches/{id}/toggle-active",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BranchesController",
+    "Method": "GetActive",
+    "RelativePath": "api/branches/active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "GetAll",
+    "RelativePath": "api/brandpartners",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "Create",
+    "RelativePath": "api/brandpartners",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.BrandPartnerDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "GetById",
+    "RelativePath": "api/brandpartners/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "Update",
+    "RelativePath": "api/brandpartners/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.BrandPartnerDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "Delete",
+    "RelativePath": "api/brandpartners/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "ToggleActive",
+    "RelativePath": "api/brandpartners/{id}/toggle-active",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.BrandPartnersController",
+    "Method": "GetActive",
+    "RelativePath": "api/brandpartners/active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.CategoriesController",
+    "Method": "GetAll",
+    "RelativePath": "api/categories",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.CategoriesController",
+    "Method": "Create",
+    "RelativePath": "api/categories",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.CategoryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.CategoriesController",
+    "Method": "GetById",
+    "RelativePath": "api/categories/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.CategoriesController",
+    "Method": "Update",
+    "RelativePath": "api/categories/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.CategoryDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.CategoriesController",
+    "Method": "Delete",
+    "RelativePath": "api/categories/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "GetAll",
+    "RelativePath": "api/features",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "Create",
+    "RelativePath": "api/features",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.FeatureDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "GetById",
+    "RelativePath": "api/features/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "Update",
+    "RelativePath": "api/features/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.FeatureDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "Delete",
+    "RelativePath": "api/features/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "ToggleActive",
+    "RelativePath": "api/features/{id}/toggle-active",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.FeaturesController",
+    "Method": "GetActive",
+    "RelativePath": "api/features/active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "GetAll",
-    "RelativePath": "api/Menus",
+    "RelativePath": "api/menus",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -139,7 +454,7 @@
   {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "Create",
-    "RelativePath": "api/Menus",
+    "RelativePath": "api/menus",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -155,7 +470,7 @@
   {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "GetById",
-    "RelativePath": "api/Menus/{id}",
+    "RelativePath": "api/menus/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -171,7 +486,7 @@
   {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "Update",
-    "RelativePath": "api/Menus/{id}",
+    "RelativePath": "api/menus/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -192,7 +507,7 @@
   {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "Delete",
-    "RelativePath": "api/Menus/{id}",
+    "RelativePath": "api/menus/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -208,7 +523,128 @@
   {
     "ContainingType": "API.Controllers.MenusController",
     "Method": "GetTree",
-    "RelativePath": "api/Menus/tree",
+    "RelativePath": "api/menus/tree",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "GetAll",
+    "RelativePath": "api/priceplans",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "Create",
+    "RelativePath": "api/priceplans",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.PricePlanDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "GetById",
+    "RelativePath": "api/priceplans/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "Update",
+    "RelativePath": "api/priceplans/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.PricePlanDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "Delete",
+    "RelativePath": "api/priceplans/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "ToggleActive",
+    "RelativePath": "api/priceplans/{id}/toggle-active",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "ToggleFeatured",
+    "RelativePath": "api/priceplans/{id}/toggle-featured",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.PricePlansController",
+    "Method": "GetActive",
+    "RelativePath": "api/priceplans/active",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -218,7 +654,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "GetAll",
-    "RelativePath": "api/RepairBookings",
+    "RelativePath": "api/repairbookings",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -228,7 +664,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "Create",
-    "RelativePath": "api/RepairBookings",
+    "RelativePath": "api/repairbookings",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -244,7 +680,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "GetById",
-    "RelativePath": "api/RepairBookings/{id}",
+    "RelativePath": "api/repairbookings/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -260,7 +696,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "Delete",
-    "RelativePath": "api/RepairBookings/{id}",
+    "RelativePath": "api/repairbookings/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -276,7 +712,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "UpdateStatus",
-    "RelativePath": "api/RepairBookings/{id}/status",
+    "RelativePath": "api/repairbookings/{id}/status",
     "HttpMethod": "PATCH",
     "IsController": true,
     "Order": 0,
@@ -297,7 +733,7 @@
   {
     "ContainingType": "API.Controllers.RepairBookingsController",
     "Method": "GetMyBookings",
-    "RelativePath": "api/RepairBookings/my-bookings",
+    "RelativePath": "api/repairbookings/my-bookings",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -307,7 +743,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "GetAll",
-    "RelativePath": "api/Repairs",
+    "RelativePath": "api/repairs",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -317,7 +753,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "Create",
-    "RelativePath": "api/Repairs",
+    "RelativePath": "api/repairs",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -333,7 +769,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "GetById",
-    "RelativePath": "api/Repairs/{id}",
+    "RelativePath": "api/repairs/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -349,7 +785,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "Update",
-    "RelativePath": "api/Repairs/{id}",
+    "RelativePath": "api/repairs/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -370,7 +806,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "Delete",
-    "RelativePath": "api/Repairs/{id}",
+    "RelativePath": "api/repairs/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -386,7 +822,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "GetPaged",
-    "RelativePath": "api/Repairs/paged",
+    "RelativePath": "api/repairs/paged",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -432,6 +868,16 @@
         "IsRequired": false
       },
       {
+        "Name": "Price",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "DiscountPrice",
+        "Type": "System.Nullable\u00601[[System.Decimal, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
         "Name": "Created",
         "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
@@ -472,7 +918,7 @@
   {
     "ContainingType": "API.Controllers.RepairsController",
     "Method": "GetBySlug",
-    "RelativePath": "api/Repairs/slug/{slug}",
+    "RelativePath": "api/repairs/slug/{slug}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -486,9 +932,114 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "GetAll",
+    "RelativePath": "api/reviews",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "Create",
+    "RelativePath": "api/reviews",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.ReviewDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "GetById",
+    "RelativePath": "api/reviews/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "Update",
+    "RelativePath": "api/reviews/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.ReviewDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "Delete",
+    "RelativePath": "api/reviews/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "ToggleActive",
+    "RelativePath": "api/reviews/{id}/toggle-active",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.ReviewsController",
+    "Method": "GetActive",
+    "RelativePath": "api/reviews/active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "GetAll",
-    "RelativePath": "api/Slides",
+    "RelativePath": "api/slides",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -498,7 +1049,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "Create",
-    "RelativePath": "api/Slides",
+    "RelativePath": "api/slides",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -514,7 +1065,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "GetById",
-    "RelativePath": "api/Slides/{id}",
+    "RelativePath": "api/slides/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -530,7 +1081,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "Update",
-    "RelativePath": "api/Slides/{id}",
+    "RelativePath": "api/slides/{id}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -551,7 +1102,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "Delete",
-    "RelativePath": "api/Slides/{id}",
+    "RelativePath": "api/slides/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -567,7 +1118,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "ToggleActive",
-    "RelativePath": "api/Slides/{id}/toggle",
+    "RelativePath": "api/slides/{id}/toggle",
     "HttpMethod": "PATCH",
     "IsController": true,
     "Order": 0,
@@ -583,7 +1134,7 @@
   {
     "ContainingType": "API.Controllers.SlidesController",
     "Method": "GetActive",
-    "RelativePath": "api/Slides/active",
+    "RelativePath": "api/slides/active",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -592,12 +1143,60 @@
   },
   {
     "ContainingType": "API.Controllers.SystemSettingsController",
-    "Method": "GetSettings",
-    "RelativePath": "api/SystemSettings",
+    "Method": "GetAll",
+    "RelativePath": "api/systemsettings",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.SystemSettingsController",
+    "Method": "SaveSetting",
+    "RelativePath": "api/systemsettings",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Dms.Application.DTOs.SystemSettingDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.SystemSettingsController",
+    "Method": "GetByKey",
+    "RelativePath": "api/systemsettings/{key}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "key",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "API.Controllers.SystemSettingsController",
+    "Method": "UpdateBatch",
+    "RelativePath": "api/systemsettings/batch",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "settings",
+        "Type": "System.Collections.Generic.Dictionary\u00602[[System.String, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": []
   }
 ]

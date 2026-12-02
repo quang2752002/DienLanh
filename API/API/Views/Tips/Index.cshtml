@@ -3,16 +3,16 @@
     ViewData["Title"] = "Cẩm Nang & Mẹo Vặt Điện Lạnh";
 }
 
-<!-- Page Banner -->
-<div class="bg-dark text-white py-5">
-    <div class="container text-center py-4">
-        <span class="badge bg-info text-dark px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">Kiến Thức DMS</span>
-        <h1 class="fw-bold mb-2">Cẩm Nang & Mẹo Vặt Điện Lạnh</h1>
-        <p class="text-white-50 mb-0">Chia sẻ kinh nghiệm sử dụng thiết bị bền bỉ, tiết kiệm điện và an toàn cho gia đình</p>
-    </div>
-</div>
+<!-- Hero Banner Carousel -->
+<partial name="_HeroCarousel" />
 
 <div class="container py-5">
+    <div class="text-center max-w-xl mx-auto mb-5">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">Kiến Thức DMS</span>
+        <h1 class="fw-bold mt-2 mb-3">Cẩm Nang & Mẹo Vặt Điện Lạnh</h1>
+        <p class="text-secondary">Chia sẻ kinh nghiệm sử dụng thiết bị bền bỉ, tiết kiệm điện và an toàn cho gia đình</p>
+    </div>
+
     <div class="row g-4">
         @foreach (var tip in Model)
         {
@@ -24,12 +24,12 @@
                             <i class="bi bi-person me-1"></i> @tip.Author &bull; @tip.Created.ToString("dd/MM/yyyy")
                         </small>
                         <h5 class="fw-bold mb-3">
-                            <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="text-dark text-decoration-none">
+                            <a href="/cam-nang/@(tip.Slug ?? tip.Id)" class="text-dark text-decoration-none">
                                 @tip.Title
                             </a>
                         </h5>
                         <p class="text-secondary small mb-4 flex-grow-1">@tip.ShortDescription</p>
-                        <a asp-controller="Tips" asp-action="Details" asp-route-id="@tip.Id" class="btn btn-outline-primary rounded-pill px-3 mt-auto align-self-start">
+                        <a href="/cam-nang/@(tip.Slug ?? tip.Id)" class="btn btn-outline-primary rounded-pill px-3 mt-auto align-self-start">
                             Đọc bài viết <i class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>

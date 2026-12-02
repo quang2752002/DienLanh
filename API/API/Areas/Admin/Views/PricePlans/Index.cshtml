@@ -1,0 +1,385 @@
+@model IEnumerable<PricePlanDto>
+@{
+    ViewData["Title"] = "Quản Lý Bảng Giá Niêm Yết";
+    var totalPlans = Model?.Count() ?? 0;
+    var activePlans = Model?.Count(p => p.IsActive) ?? 0;
+    var featuredPlans = Model?.Count(p => p.IsFeatured) ?? 0;
+}
+
+<!-- Top Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-tag-fill text-success me-2"></i>Quản Lý Bảng Giá Niêm Yết Công Khai</h4>
+        <small class="text-secondary">Thiết lập các gói dịch vụ niêm yết, mức giá, tính năng cam kết và nút đặt lịch ngoài trang chủ</small>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm fw-semibold" onclick="openPricePlanModal()">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Gói Giá Mới
+    </button>
+</div>
+
+<!-- Stats Counter Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-4">
+                    <i class="bi bi-tags-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Tổng Gói Bảng Giá</div>
+                    <h4 class="fw-bold mb-0">@totalPlans</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-success-subtle text-success rounded-3 p-3 fs-4">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Đang Hiển Thị</div>
+                    <h4 class="fw-bold mb-0">@activePlans</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-4">
+                    <i class="bi bi-star-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Gói Nổi Bật (Featured)</div>
+                    <h4 class="fw-bold mb-0">@featuredPlans</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PricePlans Table Card -->
+<div class="card border-0 rounded-4 shadow-sm bg-white overflow-hidden mb-4">
+    <div class="p-3 border-bottom d-flex align-items-center justify-content-between">
+        <h5 class="fw-bold mb-0 text-dark">
+            <i class="bi bi-list-columns text-primary me-2"></i>Danh Sách Gói Bảng Giá Niêm Yết
+        </h5>
+        <span class="badge bg-light text-muted border">AJAX CRUD</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="pricePlansTable">
+            <thead class="table-light text-secondary small text-uppercase fw-semibold">
+                <tr>
+                    <th style="width: 70px;" class="text-center">Thứ tự</th>
+                    <th style="min-width: 180px;">Tên gói & Mô tả</th>
+                    <th style="min-width: 130px;">Mức giá niêm yết</th>
+                    <th style="min-width: 240px;">Tính năng / Quyền lợi cam kết</th>
+                    <th style="width: 110px;" class="text-center">Nổi bật</th>
+                    <th style="width: 110px;" class="text-center">Trạng thái</th>
+                    <th style="width: 110px;" class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var p in Model)
+                    {
+                        var featureLines = (p.Features ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                        <tr id="plan-row-@p.Id">
+                            <td class="text-center">
+                                <span class="badge bg-light text-dark border px-2 py-1 fs-6">@p.SortOrder</span>
+                            </td>
+                            <td>
+                                @if (p.IsFeatured)
+                                {
+                                    <span class="badge bg-primary text-white mb-1" style="font-size: 0.72rem;">
+                                        @(string.IsNullOrEmpty(p.BadgeText) ? "PHỔ BIẾN NHẤT" : p.BadgeText)
+                                    </span>
+                                }
+                                <div class="fw-bold text-dark fs-6">@p.Title</div>
+                                @if (!string.IsNullOrEmpty(p.SubTitle))
+                                {
+                                    <small class="text-muted d-block">@p.SubTitle</small>
+                                }
+                                <div class="small text-secondary mt-1">
+                                    <i class="bi bi-link-45deg me-1"></i><code class="text-muted">@p.ButtonLink</code>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary fs-5">
+                                    @p.Price.ToString("N0") <small class="fs-6 text-muted">@(string.IsNullOrEmpty(p.PriceUnit) ? "đ" : p.PriceUnit)</small>
+                                </div>
+                            </td>
+                            <td>
+                                <ul class="list-unstyled mb-0 small text-secondary">
+                                    @foreach (var feat in featureLines.Take(3))
+                                    {
+                                        <li class="text-truncate" style="max-width: 320px;" title="@feat">
+                                            <i class="bi bi-check-circle-fill text-success me-1"></i>@feat
+                                        </li>
+                                    }
+                                    @if (featureLines.Length > 3)
+                                    {
+                                        <li class="text-muted fst-italic">+@(featureLines.Length - 3) tính năng khác...</li>
+                                    }
+                                </ul>
+                            </td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="toggle-feat-@p.Id" @(p.IsFeatured ? "checked" : "") onchange="togglePlanFeatured(@p.Id, this)" />
+                                </div>
+                                <div class="small text-muted" id="feat-label-@p.Id">@(p.IsFeatured ? "Nổi bật" : "Bình thường")</div>
+                            </td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="toggle-act-@p.Id" @(p.IsActive ? "checked" : "") onchange="togglePlanActive(@p.Id, this)" />
+                                </div>
+                                <div class="small text-muted" id="act-label-@p.Id">@(p.IsActive ? "Hiển thị" : "Tạm ẩn")</div>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-outline-primary" title="Chỉnh sửa" onclick="editPricePlan(@p.Id)">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-danger" title="Xóa" onclick="deletePricePlan(@p.Id, '@p.Title')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-tags display-6 d-block mb-2 text-secondary"></i>
+                            Chưa có gói bảng giá nào. Nhấn nút <strong>Thêm Gói Giá Mới</strong> để tạo.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Thêm / Chỉnh Sửa Gói Bảng Giá -->
+<div class="modal fade" id="pricePlanModal" tabindex="-1" aria-labelledby="pricePlanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white py-3">
+                <h5 class="modal-title fw-bold" id="pricePlanModalLabel">Thêm Gói Bảng Giá Niêm Yết</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="pricePlanForm" onsubmit="savePricePlan(event)">
+                <input type="hidden" id="planId" value="0" />
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <label class="form-label small fw-semibold">Tên gói dịch vụ <span class="text-danger">*</span></label>
+                            <input type="text" id="planTitle" class="form-control rounded-3" placeholder="Ví dụ: Bảo Dưỡng Máy Lạnh" required />
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Đoạn mô tả ngắn phụ đề</label>
+                            <input type="text" id="planSubTitle" class="form-control rounded-3" placeholder="Ví dụ: Vệ sinh sạch sâu dàn nóng, dàn lạnh" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Mức giá niêm yết (VNĐ) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="number" id="planPrice" class="form-control rounded-start-3" placeholder="150000" min="0" step="1000" required />
+                                <span class="input-group-text">VNĐ</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Đơn vị tính</label>
+                            <input type="text" id="planPriceUnit" class="form-control rounded-3" placeholder="Ví dụ: đ / máy, đ / lần khám" value="đ / máy" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Nhãn nổi bật (Badge)</label>
+                            <input type="text" id="planBadgeText" class="form-control rounded-3" placeholder="Ví dụ: PHỔ BIẾN NHẤT, KHUYÊN DÙNG" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Thứ tự hiển thị</label>
+                            <input type="number" id="planSortOrder" class="form-control rounded-3" value="1" min="1" required />
+                        </div>
+                        <div class="col-md-3 d-flex align-items-center pt-3">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="planIsFeatured" />
+                                <label class="form-check-label small fw-semibold" for="planIsFeatured">Gói Nổi Bật</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label small fw-semibold">Các tính năng / quyền lợi cam kết (Mỗi dòng là 1 tính năng) <span class="text-danger">*</span></label>
+                            <textarea id="planFeatures" class="form-control rounded-3 font-monospace small" rows="5" placeholder="Xịt rửa quạt lồng sóc, dàn tản nhiệt&#10;Đo áp suất gas và dòng điện máy nén&#10;Thông tắc đường ống thoát nước thải&#10;Bảo hành chảy nước dàn lạnh 30 ngày" required></textarea>
+                            <small class="text-muted">Nhấn phím Enter xuống dòng để tạo từng gạch đầu dòng tính năng.</small>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Tên nút bấm</label>
+                            <input type="text" id="planButtonText" class="form-control rounded-3" placeholder="Đặt Lịch Ngay" value="Đặt Lịch Ngay" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Đường dẫn liên kết nút bấm</label>
+                            <input type="text" id="planButtonLink" class="form-control rounded-3" placeholder="Ví dụ: /dat-lich/bao-duong-ve-sinh-may-lanh" value="/#booking" />
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="planIsActive" checked />
+                                <label class="form-check-label small fw-semibold" for="planIsActive">Hiển thị ra ngoài trang chủ</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 py-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" id="btnSavePlan">
+                        <i class="bi bi-save me-1"></i> Lưu Bảng Giá
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const planModal = new bootstrap.Modal(document.getElementById('pricePlanModal'));
+
+        function openPricePlanModal() {
+            document.getElementById('pricePlanForm').reset();
+            document.getElementById('planId').value = '0';
+            document.getElementById('planSortOrder').value = '1';
+            document.getElementById('planPriceUnit').value = 'đ / máy';
+            document.getElementById('planButtonText').value = 'Đặt Lịch Ngay';
+            document.getElementById('planButtonLink').value = '/#booking';
+            document.getElementById('planIsActive').checked = true;
+            document.getElementById('planIsFeatured').checked = false;
+            document.getElementById('pricePlanModalLabel').textContent = 'Thêm Gói Bảng Giá Niêm Yết';
+            planModal.show();
+        }
+
+        async function editPricePlan(id) {
+            try {
+                const res = await fetch(`/api/priceplans/${id}`);
+                if (!res.ok) throw new Error('Không thể tải thông tin gói bảng giá.');
+                const plan = await res.json();
+
+                document.getElementById('planId').value = plan.id;
+                document.getElementById('planTitle').value = plan.title || '';
+                document.getElementById('planSubTitle').value = plan.subTitle || '';
+                document.getElementById('planPrice').value = plan.price || 0;
+                document.getElementById('planPriceUnit').value = plan.priceUnit || 'đ / máy';
+                document.getElementById('planBadgeText').value = plan.badgeText || '';
+                document.getElementById('planSortOrder').value = plan.sortOrder || 1;
+                document.getElementById('planIsFeatured').checked = plan.isFeatured;
+                document.getElementById('planFeatures').value = plan.features || '';
+                document.getElementById('planButtonText').value = plan.buttonText || 'Đặt Lịch Ngay';
+                document.getElementById('planButtonLink').value = plan.buttonLink || '/#booking';
+                document.getElementById('planIsActive').checked = plan.isActive;
+
+                document.getElementById('pricePlanModalLabel').textContent = 'Chỉnh Sửa Gói Bảng Giá Niêm Yết';
+                planModal.show();
+            } catch (err) {
+                alert('Lỗi: ' + (err.message || 'Không thể tải chi tiết gói bảng giá.'));
+            }
+        }
+
+        async function savePricePlan(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSavePlan');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang lưu...';
+
+            const id = parseInt(document.getElementById('planId').value || '0', 10);
+            const payload = {
+                id: id,
+                title: document.getElementById('planTitle').value.trim(),
+                subTitle: document.getElementById('planSubTitle').value.trim(),
+                price: parseFloat(document.getElementById('planPrice').value || '0'),
+                priceUnit: document.getElementById('planPriceUnit').value.trim() || 'đ / máy',
+                badgeText: document.getElementById('planBadgeText').value.trim(),
+                sortOrder: parseInt(document.getElementById('planSortOrder').value || '1', 10),
+                isFeatured: document.getElementById('planIsFeatured').checked,
+                features: document.getElementById('planFeatures').value.trim(),
+                buttonText: document.getElementById('planButtonText').value.trim() || 'Đặt Lịch Ngay',
+                buttonLink: document.getElementById('planButtonLink').value.trim() || '/#booking',
+                isActive: document.getElementById('planIsActive').checked
+            };
+
+            try {
+                const url = id > 0 ? `/api/priceplans/${id}` : '/api/priceplans';
+                const method = id > 0 ? 'PUT' : 'POST';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const errData = await res.json().catch(() => ({}));
+                    throw new Error(errData.message || 'Không thể lưu gói bảng giá.');
+                }
+
+                planModal.hide();
+                window.location.reload();
+            } catch (err) {
+                alert('Lỗi lưu gói giá: ' + (err.message || 'Có lỗi xảy ra.'));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        async function deletePricePlan(id, title) {
+            if (!confirm(`Bạn có chắc chắn muốn xóa gói bảng giá "${title}"?`)) return;
+
+            try {
+                const res = await fetch(`/api/priceplans/${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Không thể xóa gói bảng giá này.');
+                
+                const row = document.getElementById(`plan-row-${id}`);
+                if (row) row.remove();
+                window.location.reload();
+            } catch (err) {
+                alert('Lỗi: ' + (err.message || 'Không thể xóa gói bảng giá.'));
+            }
+        }
+
+        async function togglePlanActive(id, checkbox) {
+            const label = document.getElementById(`act-label-${id}`);
+            try {
+                const res = await fetch(`/api/priceplans/${id}/toggle-active`, { method: 'POST' });
+                if (!res.ok) throw new Error('Không thể cập nhật trạng thái.');
+                if (label) {
+                    label.textContent = checkbox.checked ? 'Hiển thị' : 'Tạm ẩn';
+                }
+            } catch (err) {
+                checkbox.checked = !checkbox.checked;
+                alert('Lỗi: ' + (err.message || 'Không thể thay đổi trạng thái hiển thị.'));
+            }
+        }
+
+        async function togglePlanFeatured(id, checkbox) {
+            const label = document.getElementById(`feat-label-${id}`);
+            try {
+                const res = await fetch(`/api/priceplans/${id}/toggle-featured`, { method: 'POST' });
+                if (!res.ok) throw new Error('Không thể cập nhật trạng thái nổi bật.');
+                if (label) {
+                    label.textContent = checkbox.checked ? 'Nổi bật' : 'Bình thường';
+                }
+            } catch (err) {
+                checkbox.checked = !checkbox.checked;
+                alert('Lỗi: ' + (err.message || 'Không thể thay đổi trạng thái nổi bật.'));
+            }
+        }
+    </script>
+}

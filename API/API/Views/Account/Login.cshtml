@@ -1,4 +1,4 @@
-@{
+﻿@{
     ViewData["Title"] = "Đăng Nhập Quản Trị - DMS Điện Lạnh";
     Layout = null;
 }
@@ -57,7 +57,7 @@
                         <label class="form-label fw-semibold small text-secondary">Tên đăng nhập / Email</label>
                         <div class="input-group">
                             <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
-                            <input type="text" class="form-control border-start-0" id="loginUsername" placeholder="admin" required autofocus />
+                            <input type="text" class="form-control border-start-0" id="loginUsername" placeholder="Nhập tên đăng nhập" required autofocus />
                         </div>
                     </div>
 
@@ -67,12 +67,6 @@
                             <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
                             <input type="password" class="form-control border-start-0" id="loginPassword" placeholder="••••••••" required />
                         </div>
-                    </div>
-
-                    <!-- Fast Auto-fill Demo Credentials -->
-                    <div class="p-2 mb-4 bg-light rounded-3 small d-flex justify-content-between align-items-center">
-                        <span class="text-muted"><i class="bi bi-info-circle me-1"></i> Admin mẫu: <code>admin</code></span>
-                        <button type="button" class="btn btn-sm btn-outline-secondary py-0" id="btnFillDemo">Điền sẵn</button>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-bold shadow-sm" id="btnLoginSubmit">
@@ -95,11 +89,6 @@
     <script src="~/js/dms-api.js"></script>
 
     <script>
-        document.getElementById('btnFillDemo').addEventListener('click', function () {
-            document.getElementById('loginUsername').value = 'admin';
-            document.getElementById('loginPassword').value = 'Admin@123';
-        });
-
         document.getElementById('ajaxLoginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 

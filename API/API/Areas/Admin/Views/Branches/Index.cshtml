@@ -1,0 +1,338 @@
+@model IEnumerable<BranchDto>
+@{
+    ViewData["Title"] = "Quản Lý Hệ Thống Chi Nhánh & Địa Chỉ";
+    var total = Model?.Count() ?? 0;
+    var active = Model?.Count(b => b.IsActive) ?? 0;
+    var inactive = total - active;
+}
+
+<!-- Top Header -->
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-buildings-fill text-primary me-2"></i>Quản Lý Hệ Thống Chi Nhánh & Trạm Kỹ Thuật</h4>
+        <small class="text-secondary">Quản lý các địa chỉ chi nhánh hỗ trợ siêu tốc hiển thị trên trang Liên hệ và Trang chủ</small>
+    </div>
+    <button type="button" class="btn btn-primary rounded-pill px-3 shadow-sm fw-semibold" onclick="openBranchModal()">
+        <i class="bi bi-plus-circle me-1"></i> Thêm Chi Nhánh Mới
+    </button>
+</div>
+
+<!-- Stats Counter Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-3 p-3 fs-4">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Tổng Trạm & Chi Nhánh</div>
+                    <h4 class="fw-bold mb-0">@total</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-success-subtle text-success rounded-3 p-3 fs-4">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Đang Hoạt Động (Hiển Thị)</div>
+                    <h4 class="fw-bold mb-0">@active</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 rounded-4 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-warning-subtle text-warning rounded-3 p-3 fs-4">
+                    <i class="bi bi-eye-slash-fill"></i>
+                </div>
+                <div>
+                    <div class="text-secondary small fw-semibold">Đang Tạm Ẩn</div>
+                    <h4 class="fw-bold mb-0">@inactive</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Branches Table Card -->
+<div class="card border-0 rounded-4 shadow-sm bg-white overflow-hidden mb-4">
+    <div class="p-3 border-bottom d-flex align-items-center justify-content-between">
+        <h5 class="fw-bold mb-0 text-dark">Danh Sách Chi Nhánh Hỗ Trợ Siêu Tốc</h5>
+        <span class="badge bg-light text-dark border">@total chi nhánh</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 70px;" class="text-center">Thứ Tự</th>
+                    <th style="width: 180px;">Khu Vực / Chi Nhánh</th>
+                    <th>Địa Chỉ Chi Tiết</th>
+                    <th style="width: 150px;">Hotline / SĐT</th>
+                    <th style="width: 130px;" class="text-center">Trạng Thái</th>
+                    <th style="width: 140px;" class="text-end pe-4">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr id="row-branch-@item.Id">
+                            <td class="text-center fw-bold text-secondary">
+                                #@item.SortOrder
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; min-width: 34px;">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <div class="fw-bold text-dark">@item.Name</div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="text-secondary">
+                                    @item.Address
+                                    @if (!string.IsNullOrEmpty(item.MapUrl))
+                                    {
+                                        <a href="@item.MapUrl" target="_blank" class="ms-1 text-primary small text-decoration-none">
+                                            <i class="bi bi-box-arrow-up-right"></i> Bản đồ
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.PhoneNumber))
+                                {
+                                    <a href="tel:@item.PhoneNumber" class="text-dark text-decoration-none fw-semibold">
+                                        <i class="bi bi-telephone-fill text-success me-1 small"></i>@item.PhoneNumber
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Theo Hotline chính</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="form-check form-switch d-inline-block">
+                                    <input class="form-check-input" type="checkbox" role="switch" 
+                                           id="switch-@item.Id" 
+                                           @(item.IsActive ? "checked" : "") 
+                                           onchange="toggleActiveBranch(@item.Id)">
+                                </div>
+                                <div>
+                                    <small id="status-label-@item.Id" class="text-@(item.IsActive ? "success" : "muted") fw-semibold">
+                                        @(item.IsActive ? "Hoạt động" : "Tạm ẩn")
+                                    </small>
+                                </div>
+                            </td>
+                            <td class="text-end pe-4">
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill me-1" 
+                                        onclick="editBranch(@item.Id)">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" 
+                                        onclick="deleteBranch(@item.Id, '@item.Name')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-buildings fs-1 d-block mb-2"></i>
+                            Chưa có chi nhánh nào được cấu hình. Nhấn <strong>Thêm Chi Nhánh Mới</strong> để tạo!
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Create / Edit -->
+<div class="modal fade" id="branchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header border-bottom pb-3">
+                <h5 class="modal-title fw-bold" id="branchModalTitle">
+                    <i class="bi bi-buildings-fill text-primary me-2"></i>Thêm Chi Nhánh Mới
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="branchForm" onsubmit="saveBranch(event)">
+                <div class="modal-body py-4">
+                    <input type="hidden" id="branchId" value="0" />
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Khu Vực / Tên Chi Nhánh <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="branchName" required 
+                               placeholder="Ví dụ: Quận 1, 3 hoặc Quận Bình Thạnh, Hà Nội..." />
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Địa Chỉ Chi Tiết <span class="text-danger">*</span></label>
+                        <textarea class="form-control rounded-3" id="branchAddress" rows="2" required
+                                  placeholder="Ví dụ: 45 Hai Bà Trưng, Phường Bến Nghé..."></textarea>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Số Điện Thoại Trạm (Tùy chọn)</label>
+                        <input type="text" class="form-control rounded-3" id="branchPhone" 
+                               placeholder="Để trống nếu dùng số hotline chung của trung tâm" />
+                    </div>
+
+                    <!-- Map URL -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Link Google Maps (Tùy chọn)</label>
+                        <input type="url" class="form-control rounded-3" id="branchMapUrl" 
+                               placeholder="https://maps.google.com/..." />
+                    </div>
+
+                    <!-- SortOrder & IsActive -->
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label fw-bold">Thứ Tự Sắp Xếp</label>
+                            <input type="number" class="form-control rounded-3" id="branchSortOrder" value="1" min="1" />
+                        </div>
+                        <div class="col-sm-6 d-flex align-items-center pt-sm-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="branchIsActive" checked />
+                                <label class="form-check-label fw-bold" for="branchIsActive">Kích Hoạt Hiển Thị</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top pt-3">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btnSaveBranch">
+                        <i class="bi bi-check-lg me-1"></i> Lưu Chi Nhánh
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const modalEl = document.getElementById('branchModal');
+        const modal = new bootstrap.Modal(modalEl);
+
+        function openBranchModal() {
+            document.getElementById('branchForm').reset();
+            document.getElementById('branchId').value = '0';
+            document.getElementById('branchSortOrder').value = '1';
+            document.getElementById('branchIsActive').checked = true;
+            document.getElementById('branchModalTitle').innerHTML = '<i class="bi bi-buildings-fill text-primary me-2"></i>Thêm Chi Nhánh Mới';
+            modal.show();
+        }
+
+        async function editBranch(id) {
+            try {
+                const res = await fetch(`/api/branches/${id}`);
+                if (!res.ok) throw new Error('Không thể tải dữ liệu');
+                const data = await res.json();
+
+                document.getElementById('branchId').value = data.id;
+                document.getElementById('branchName').value = data.name || '';
+                document.getElementById('branchAddress').value = data.address || '';
+                document.getElementById('branchPhone').value = data.phoneNumber || '';
+                document.getElementById('branchMapUrl').value = data.mapUrl || '';
+                document.getElementById('branchSortOrder').value = data.sortOrder;
+                document.getElementById('branchIsActive').checked = data.isActive;
+
+                document.getElementById('branchModalTitle').innerHTML = '<i class="bi bi-pencil-square text-primary me-2"></i>Chỉnh Sửa Chi Nhánh';
+                modal.show();
+            } catch (err) {
+                alert('Lỗi: ' + err.message);
+            }
+        }
+
+        async function saveBranch(e) {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('branchId').value) || 0;
+
+            const dto = {
+                id: id,
+                name: document.getElementById('branchName').value.trim(),
+                address: document.getElementById('branchAddress').value.trim(),
+                phoneNumber: document.getElementById('branchPhone').value.trim() || null,
+                mapUrl: document.getElementById('branchMapUrl').value.trim() || null,
+                sortOrder: parseInt(document.getElementById('branchSortOrder').value) || 1,
+                isActive: document.getElementById('branchIsActive').checked
+            };
+
+            const isEdit = id > 0;
+            const url = isEdit ? `/api/branches/${id}` : '/api/branches';
+            const method = isEdit ? 'PUT' : 'POST';
+
+            const btn = document.getElementById('btnSaveBranch');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang lưu...';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dto)
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || 'Lỗi lưu dữ liệu');
+                }
+
+                modal.hide();
+                window.location.reload();
+            } catch (err) {
+                alert(err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-check-lg me-1"></i> Lưu Chi Nhánh';
+            }
+        }
+
+        async function toggleActiveBranch(id) {
+            try {
+                const res = await fetch(`/api/branches/${id}/toggle-active`, { method: 'POST' });
+                if (!res.ok) throw new Error('Không thể cập nhật trạng thái');
+                const chk = document.getElementById(`switch-${id}`);
+                const lbl = document.getElementById(`status-label-${id}`);
+                if (chk && lbl) {
+                    lbl.className = chk.checked ? 'text-success fw-semibold' : 'text-muted fw-semibold';
+                    lbl.innerText = chk.checked ? 'Hoạt động' : 'Tạm ẩn';
+                }
+            } catch (err) {
+                alert(err.message);
+                const chk = document.getElementById(`switch-${id}`);
+                if (chk) chk.checked = !chk.checked;
+            }
+        }
+
+        async function deleteBranch(id, name) {
+            if (!confirm(`Bạn có chắc muốn xóa chi nhánh "${name}"?`)) return;
+
+            try {
+                const res = await fetch(`/api/branches/${id}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Không thể xóa dữ liệu');
+                const row = document.getElementById(`row-branch-${id}`);
+                if (row) row.remove();
+                window.location.reload();
+            } catch (err) {
+                alert(err.message);
+            }
+        }
+    </script>
+}

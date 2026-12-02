@@ -1,4 +1,4 @@
-@model RepairBookingDto?
+﻿@model RepairBookingDto?
 @inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
     ViewData["Title"] = "Đặt Lịch Sửa Chữa & Bảo Dưỡng Điện Lạnh Tại Nhà - DMS";
@@ -17,6 +17,9 @@
     var email = await SettingService.GetValueAsync(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
     var hotlineRaw = hotline.Replace(" ", "");
 }
+
+<!-- Hero Banner Carousel -->
+<partial name="_HeroCarousel" />
 
 <!-- Page Header Banner -->
 <div class="bg-dark text-white py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">

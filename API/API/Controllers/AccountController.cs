@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
@@ -26,14 +28,26 @@ namespace API.Controllers
             _tokenService = tokenService;
         }
 
-        [HttpGet]
+        [HttpGet("/dang-nhap")]
+        [HttpGet("/Account/Login")]
         public IActionResult Login(string? returnUrl = null)
         {
+            if (Request.Path.Value?.StartsWith("/Account/Login", StringComparison.OrdinalIgnoreCase) == true)
+            {
+                var target = "/dang-nhap";
+                if (!string.IsNullOrEmpty(returnUrl))
+                {
+                    target += $"?returnUrl={Uri.EscapeDataString(returnUrl)}";
+                }
+                return RedirectPermanent(target);
+            }
+
             ViewBag.ReturnUrl = returnUrl;
             return View();
         }
 
-        [HttpPost]
+        [HttpPost("/dang-nhap")]
+        [HttpPost("/Account/Login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDto request, string? returnUrl = null)
         {
             if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
@@ -96,16 +110,18 @@ namespace API.Controllers
             });
         }
 
-        [HttpGet]
-        [HttpPost]
+        [HttpGet("/dang-xuat")]
+        [HttpPost("/dang-xuat")]
+        [HttpGet("/Account/Logout")]
+        [HttpPost("/Account/Logout")]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
             await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            return RedirectToAction("Index", "Home");
+            return RedirectPermanent("/");
         }
 
-        [HttpGet]
+        [HttpGet("/Account/AccessDenied")]
         public IActionResult AccessDenied()
         {
             return View();

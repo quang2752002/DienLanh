@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Dms.Application.DTOs;
 using Dms.Domain.Entities;
 
@@ -56,6 +56,11 @@ namespace Dms.Application.Mappings
             #region SystemSetting Mappings
             CreateMap<SystemSetting, SystemSettingDto>().ReverseMap();
             CreateMap<Slide, SlideDto>().ReverseMap();
+            CreateMap<Review, ReviewDto>().ReverseMap();
+            CreateMap<PricePlan, PricePlanDto>().ReverseMap();
+            CreateMap<Feature, FeatureDto>().ReverseMap();
+            CreateMap<Branch, BranchDto>().ReverseMap();
+            CreateMap<BrandPartner, BrandPartnerDto>().ReverseMap();
             #endregion
 
 

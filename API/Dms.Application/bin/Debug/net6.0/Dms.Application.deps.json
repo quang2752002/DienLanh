@@ -324,7 +324,7 @@
       "Dms.Application.Shared/1.0.0": {
         "runtime": {
           "Dms.Application.Shared.dll": {
-            "assemblyVersion": "1.0.0.0",
+            "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
         }
@@ -336,7 +336,7 @@
         },
         "runtime": {
           "Dms.Domain.dll": {
-            "assemblyVersion": "1.0.0.0",
+            "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
         }

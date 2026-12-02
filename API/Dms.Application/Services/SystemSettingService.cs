@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using Dms.Application.DTOs;
 using Dms.Application.Interfaces;
 using Dms.Domain.Entities;
@@ -25,7 +25,7 @@ namespace Dms.Application.Services
         {
             if (string.IsNullOrWhiteSpace(key)) return defaultValue;
             var settings = await _unitOfWork.SystemSettings.FindAsync(s => s.Key == key && s.IsDeleted != true);
-            var item = settings.FirstOrDefault();
+            var item = settings.OrderByDescending(s => s.LastModified ?? s.Created).FirstOrDefault();
             return !string.IsNullOrEmpty(item?.Value) ? item.Value : defaultValue;
         }
 
@@ -45,9 +45,10 @@ namespace Dms.Application.Services
         {
             var settings = await _unitOfWork.SystemSettings.FindAsync(s => s.IsDeleted != true);
             var dict = new Dictionary<string, string>();
-            foreach (var s in settings)
+            foreach (var group in settings.GroupBy(s => s.Key))
             {
-                dict[s.Key] = s.Value;
+                var latest = group.OrderByDescending(s => s.LastModified ?? s.Created).First();
+                dict[group.Key] = latest.Value;
             }
             return dict;
         }
@@ -61,15 +62,17 @@ namespace Dms.Application.Services
         public async Task<SystemSettingDto?> GetByKeyAsync(string key)
         {
             var settings = await _unitOfWork.SystemSettings.FindAsync(s => s.Key == key && s.IsDeleted != true);
-            var item = settings.FirstOrDefault();
+            var item = settings.OrderByDescending(s => s.LastModified ?? s.Created).FirstOrDefault();
             return item != null ? _mapper.Map<SystemSettingDto>(item) : null;
         }
 
         public async Task<SystemSettingDto> SetValueAsync(string key, string value, string? description = null)
         {
-            var existing = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == key)).FirstOrDefault();
-            if (existing != null)
+            var existingList = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == key)).ToList();
+            SystemSetting existing;
+            if (existingList.Any())
             {
+                existing = existingList.First();
                 existing.Value = value;
                 if (!string.IsNullOrEmpty(description))
                 {
@@ -78,6 +81,11 @@ namespace Dms.Application.Services
                 existing.LastModified = DateTime.UtcNow;
                 existing.IsDeleted = false;
                 _unitOfWork.SystemSettings.Update(existing);
+
+                for (int i = 1; i < existingList.Count; i++)
+                {
+                    _unitOfWork.SystemSettings.Delete(existingList[i]);
+                }
             }
             else
             {
@@ -101,13 +109,20 @@ namespace Dms.Application.Services
         {
             foreach (var kvp in settings)
             {
-                var existing = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == kvp.Key)).FirstOrDefault();
-                if (existing != null)
+                var existingList = (await _unitOfWork.SystemSettings.FindAsync(s => s.Key == kvp.Key)).ToList();
+                if (existingList.Any())
                 {
-                    existing.Value = kvp.Value;
-                    existing.LastModified = DateTime.UtcNow;
-                    existing.IsDeleted = false;
-                    _unitOfWork.SystemSettings.Update(existing);
+                    var primary = existingList.First();
+                    primary.Value = kvp.Value;
+                    primary.LastModified = DateTime.UtcNow;
+                    primary.IsDeleted = false;
+                    _unitOfWork.SystemSettings.Update(primary);
+
+                    // Xóa triệt để các bản ghi trùng lặp (nếu có)
+                    for (int i = 1; i < existingList.Count; i++)
+                    {
+                        _unitOfWork.SystemSettings.Delete(existingList[i]);
+                    }
                 }
                 else
                 {

@@ -1,15 +1,18 @@
-@model IEnumerable<RepairDto>
+﻿@model IEnumerable<RepairDto>
 @{
     ViewData["Title"] = "Tất Cả Dịch Vụ Sửa Chữa Điện Lạnh";
     var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
 }
 
 <!-- Page Banner -->
-<div class="bg-dark text-white py-5">
-    <div class="container text-center py-4">
-        <span class="badge bg-primary px-3 py-2 rounded-pill fw-bold text-uppercase mb-2">DMS Services</span>
-        <h1 class="fw-bold mb-2">Dịch Vụ Sửa Chữa & Bảo Dưỡng</h1>
-        <p class="text-white-50 mb-0">Hiển thị đầy đủ tất cả danh mục thiết bị và quy trình sửa chữa chuyên nghiệp</p>
+<!-- Hero Banner Carousel -->
+<partial name="_HeroCarousel" />
+
+<div class="container pt-5">
+    <div class="text-center max-w-xl mx-auto mb-4">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold text-uppercase">DMS Services</span>
+        <h1 class="fw-bold mt-2 mb-3">Dịch Vụ Sửa Chữa & Bảo Dưỡng</h1>
+        <p class="text-secondary">Hiển thị đầy đủ tất cả danh mục thiết bị và quy trình sửa chữa chuyên nghiệp</p>
     </div>
 </div>
 

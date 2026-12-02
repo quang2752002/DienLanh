@@ -9,6 +9,7 @@ namespace Dms.Domain.Common
         public const string Hotline = "Hotline";
         public const string Email = "Email";
         public const string WorkingHours = "WorkingHours";
+        public const string Zalo = "Zalo";
         
         // Backward compatibility
         public const string PhoneNumber = "ContactPhoneNumber";
@@ -42,6 +43,7 @@ namespace Dms.Domain.Common
             public const string Email = Common.SystemSettingKeys.Email;
             public const string WorkingHours = Common.SystemSettingKeys.WorkingHours;
             public const string PhoneNumber = Common.SystemSettingKeys.PhoneNumber;
+            public const string Zalo = Common.SystemSettingKeys.Zalo;
         }
     }
 }

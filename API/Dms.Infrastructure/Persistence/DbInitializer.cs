@@ -1,4 +1,4 @@
-using Dms.Domain.Entities;
+﻿using Dms.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -88,10 +88,10 @@ namespace Dms.Infrastructure.Persistence
             if (!await context.Menus.AnyAsync())
             {
                 var homeMenu = new Menu { Title = "Trang chủ", Url = "/", Icon = "bi-house-door", SortOrder = 1, IsActive = true };
-                var serviceMenu = new Menu { Title = "Dịch vụ sửa chữa", Url = "#services", Icon = "bi-tools", SortOrder = 2, IsActive = true };
+                var serviceMenu = new Menu { Title = "Dịch vụ sửa chữa", Url = "/dich-vu", Icon = "bi-tools", SortOrder = 2, IsActive = true };
                 var pricingMenu = new Menu { Title = "Bảng giá dịch vụ", Url = "/#pricing", Icon = "bi-tags", SortOrder = 3, IsActive = true };
-                var tipsMenu = new Menu { Title = "Cẩm nang & Mẹo vặt", Url = "/tips", Icon = "bi-journal-text", SortOrder = 4, IsActive = true };
-                var contactMenu = new Menu { Title = "Liên hệ", Url = "/#contact", Icon = "bi-telephone", SortOrder = 5, IsActive = true };
+                var tipsMenu = new Menu { Title = "Cẩm nang & Mẹo vặt", Url = "/cam-nang", Icon = "bi-journal-text", SortOrder = 4, IsActive = true };
+                var contactMenu = new Menu { Title = "Liên hệ", Url = "/lien-he", Icon = "bi-telephone", SortOrder = 5, IsActive = true };
 
                 await context.Menus.AddRangeAsync(homeMenu, serviceMenu, pricingMenu, tipsMenu, contactMenu);
                 await context.SaveChangesAsync();
@@ -99,19 +99,19 @@ namespace Dms.Infrastructure.Persistence
                 // Menu con của "Dịch vụ sửa chữa"
                 var childServices = new List<Menu>
                 {
-                    new Menu { Title = "Bảo Dưỡng & Vệ Sinh Máy Lạnh", Url = "/repair/1", Icon = "bi-snow", SortOrder = 1, IsActive = true, ParentId = serviceMenu.Id },
-                    new Menu { Title = "Sửa Chữa Tủ Lạnh Inverter", Url = "/repair/2", Icon = "bi-patch-check", SortOrder = 2, IsActive = true, ParentId = serviceMenu.Id },
-                    new Menu { Title = "Sửa Chữa & Vệ Sinh Máy Giặt", Url = "/repair/3", Icon = "bi-water", SortOrder = 3, IsActive = true, ParentId = serviceMenu.Id },
-                    new Menu { Title = "Lắp Đặt & Di Dời Máy Lạnh", Url = "/repair/4", Icon = "bi-tools", SortOrder = 4, IsActive = true, ParentId = serviceMenu.Id },
+                    new Menu { Title = "Bảo Dưỡng & Vệ Sinh Máy Lạnh", Url = "/dich-vu/bao-duong-ve-sinh-may-lanh", Icon = "bi-snow", SortOrder = 1, IsActive = true, ParentId = serviceMenu.Id },
+                    new Menu { Title = "Sửa Chữa Tủ Lạnh Inverter", Url = "/dich-vu/sua-chua-tu-lanh-inverter", Icon = "bi-patch-check", SortOrder = 2, IsActive = true, ParentId = serviceMenu.Id },
+                    new Menu { Title = "Sửa Chữa & Vệ Sinh Máy Giặt", Url = "/dich-vu/sua-chua-ve-sinh-may-giat", Icon = "bi-water", SortOrder = 3, IsActive = true, ParentId = serviceMenu.Id },
+                    new Menu { Title = "Lắp Đặt & Di Dời Máy Lạnh", Url = "/dich-vu/lap-dat-di-doi-may-lanh", Icon = "bi-tools", SortOrder = 4, IsActive = true, ParentId = serviceMenu.Id },
                 };
 
                 // Menu con của "Cẩm nang & Mẹo vặt"
                 var childTips = new List<Menu>
                 {
-                    new Menu { Title = "5 Mẹo Dùng Máy Lạnh Tiết Kiệm Điện", Url = "/tips", Icon = "bi-lightning-charge", SortOrder = 1, IsActive = true, ParentId = tipsMenu.Id },
-                    new Menu { Title = "Nhận Biết Máy Lạnh Bị Thiếu Gas", Url = "/tips", Icon = "bi-exclamation-diamond", SortOrder = 2, IsActive = true, ParentId = tipsMenu.Id },
-                    new Menu { Title = "Tự Vệ Sinh Lưới Lọc Tại Nhà", Url = "/tips", Icon = "bi-brush", SortOrder = 3, IsActive = true, ParentId = tipsMenu.Id },
-                    new Menu { Title = "Xem Tất Cả Bài Viết Cẩm Nang", Url = "/tips", Icon = "bi-grid", SortOrder = 4, IsActive = true, ParentId = tipsMenu.Id },
+                    new Menu { Title = "5 Mẹo Dùng Máy Lạnh Tiết Kiệm Điện", Url = "/cam-nang/5-meo-su-dung-may-lanh-tiet-kiem-dien", Icon = "bi-lightning-charge", SortOrder = 1, IsActive = true, ParentId = tipsMenu.Id },
+                    new Menu { Title = "Nhận Biết Máy Lạnh Bị Thiếu Gas", Url = "/cam-nang/dau-hieu-nhan-biet-may-lanh-bi-thieu-gas", Icon = "bi-exclamation-diamond", SortOrder = 2, IsActive = true, ParentId = tipsMenu.Id },
+                    new Menu { Title = "Tự Vệ Sinh Lưới Lọc Tại Nhà", Url = "/cam-nang/huong-dan-tu-ve-sinh-luoi-loc-may-lanh", Icon = "bi-brush", SortOrder = 3, IsActive = true, ParentId = tipsMenu.Id },
+                    new Menu { Title = "Xem Tất Cả Bài Viết Cẩm Nang", Url = "/cam-nang", Icon = "bi-grid", SortOrder = 4, IsActive = true, ParentId = tipsMenu.Id },
                 };
 
                 await context.Menus.AddRangeAsync(childServices);
@@ -144,6 +144,8 @@ namespace Dms.Infrastructure.Persistence
                     {
                         Name = "Bảo Dưỡng & Vệ Sinh Máy Lạnh Treo Tường, Âm Trần",
                         Slug = "bao-duong-ve-sinh-may-lanh",
+                        Price = 250000,
+                        DiscountPrice = 150000,
                         Description = "Quy trình vệ sinh lưới lọc, xịt rửa dàn lạnh, dàn nóng chuyên sâu bằng máy áp lực cao, kiểm tra và nạp gas chuẩn R32/R410A.",
                         Img = "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=800&auto=format&fit=crop",
                         CategoryId = mayLanhCatId,
@@ -178,6 +180,8 @@ namespace Dms.Infrastructure.Persistence
                     {
                         Name = "Sửa Chữa Tủ Lạnh Inverter Không Đông Đá, Kêu To",
                         Slug = "sua-chua-tu-lanh-inverter",
+                        Price = 450000,
+                        DiscountPrice = 350000,
                         Description = "Khắc phục triệt để các sự cố tủ lạnh không lạnh, không đông đá, hỏng sensor cảm biến nhiệt độ, hỏng block, xì dàn gas hoặc lỗi bo mạch Inverter.",
                         Img = "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop",
                         CategoryId = tuLanhCatId,
@@ -207,6 +211,8 @@ namespace Dms.Infrastructure.Persistence
                     {
                         Name = "Sửa Chữa & Vệ Sinh Lồng Giặt Máy Giặt Cửa Ngang / Cửa Trên",
                         Slug = "sua-chua-ve-sinh-may-giat",
+                        Price = 400000,
+                        DiscountPrice = 280000,
                         Description = "Bảo dưỡng tháo lồng giặt vệ sinh cặn bẩn xơ vải, sửa máy giặt không vắt, không xả nước, rung lắc mạnh khi vắt hoặc hỏng board điều khiển.",
                         Img = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=800&auto=format&fit=crop",
                         CategoryId = mayGiatCatId,
@@ -232,6 +238,8 @@ namespace Dms.Infrastructure.Persistence
                     {
                         Name = "Lắp Đặt & Di Dời Máy Lạnh Chuyên Nghiệp",
                         Slug = "lap-dat-di-doi-may-lanh",
+                        Price = 500000,
+                        DiscountPrice = 380000,
                         Description = "Dịch vụ tháo dỡ, di dời vị trí và lắp đặt mới máy lạnh treo tường, máy lạnh âm trần cassette, Multi đảm bảo tính thẩm mỹ và kỹ thuật tối ưu.",
                         Img = "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop",
                         CategoryId = mayLanhCatId,
@@ -387,7 +395,7 @@ namespace Dms.Infrastructure.Persistence
                         BadgeText = "Máy Lạnh & Điều Hòa Âm Trần",
                         ImageUrl = "https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1600&auto=format&fit=crop",
                         ButtonText = "Xem Dịch Vụ Máy Lạnh",
-                        ButtonLink = "/repair/bao-duong-ve-sinh-may-lanh",
+                        ButtonLink = "/dich-vu/bao-duong-ve-sinh-may-lanh",
                         SecondaryButtonText = "Gọi 0909 123 456",
                         SecondaryButtonLink = "tel:0909123456",
                         SortOrder = 2,
@@ -400,7 +408,7 @@ namespace Dms.Infrastructure.Persistence
                         BadgeText = "Tủ Lạnh & Tủ Đông Inverter",
                         ImageUrl = "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?q=80&w=1600&auto=format&fit=crop",
                         ButtonText = "Xem Dịch Vụ Tủ Lạnh",
-                        ButtonLink = "/repair/sua-chua-tu-lanh-inverter",
+                        ButtonLink = "/dich-vu/sua-chua-tu-lanh-inverter",
                         SecondaryButtonText = "Gọi 0909 123 456",
                         SecondaryButtonLink = "tel:0909123456",
                         SortOrder = 3,
@@ -413,7 +421,7 @@ namespace Dms.Infrastructure.Persistence
                         BadgeText = "Máy Giặt & Máy Sấy Quần Áo",
                         ImageUrl = "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=1600&auto=format&fit=crop",
                         ButtonText = "Xem Dịch Vụ Máy Giặt",
-                        ButtonLink = "/repair/sua-chua-ve-sinh-may-giat",
+                        ButtonLink = "/dich-vu/sua-chua-ve-sinh-may-giat",
                         SecondaryButtonText = "Gọi 0909 123 456",
                         SecondaryButtonLink = "tel:0909123456",
                         SortOrder = 4,
@@ -426,18 +434,7 @@ namespace Dms.Infrastructure.Persistence
             }
 
             // Khởi tạo Cấu hình hệ thống mặc định (SystemSettings)
-            var requiredKeys = new[]
-            {
-                Dms.Domain.Common.SystemSettingKeys.CompanyName,
-                Dms.Domain.Common.SystemSettingKeys.Address,
-                Dms.Domain.Common.SystemSettingKeys.Hotline,
-                Dms.Domain.Common.SystemSettingKeys.Email,
-                Dms.Domain.Common.SystemSettingKeys.WorkingHours
-            };
-
-            var existingSettings = await context.SystemSettings
-                .Where(s => requiredKeys.Contains(s.Key))
-                .ToListAsync();
+            var existingSettings = await context.SystemSettings.ToListAsync();
 
             var settingsToAdd = new List<SystemSetting>();
 
@@ -506,9 +503,290 @@ namespace Dms.Infrastructure.Persistence
                 });
             }
 
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.Zalo))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.Zalo,
+                    Value = "0909 123 456",
+                    Description = "Số Zalo tư vấn",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
             if (settingsToAdd.Any())
             {
                 await context.SystemSettings.AddRangeAsync(settingsToAdd);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo Bảng giá dịch vụ niêm yết mặc định (PricePlans)
+            if (!await context.PricePlans.AnyAsync())
+            {
+                var defaultPlans = new List<PricePlan>
+                {
+                    new PricePlan
+                    {
+                        Title = "Bảo Dưỡng Máy Lạnh",
+                        SubTitle = "Vệ sinh sạch sâu dàn nóng, dàn lạnh",
+                        Price = 150000,
+                        PriceUnit = "đ / máy",
+                        IsFeatured = false,
+                        Features = "Xịt rửa quạt lồng sóc, dàn tản nhiệt\nĐo áp suất gas và dòng điện máy nén\nThông tắc đường ống thoát nước thải\nBảo hành chảy nước dàn lạnh 30 ngày",
+                        ButtonText = "Đặt Lịch Ngay",
+                        ButtonLink = "/dat-lich/bao-duong-ve-sinh-may-lanh",
+                        SortOrder = 1,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new PricePlan
+                    {
+                        Title = "Vệ Sinh Lồng Máy Giặt",
+                        SubTitle = "Tháo rời lồng giặt tẩy sạch cặn bẩn",
+                        Price = 350000,
+                        PriceUnit = "đ / máy",
+                        BadgeText = "PHỔ BIẾN NHẤT",
+                        IsFeatured = true,
+                        Features = "Tháo rời toàn bộ mâm và lồng giặt Inox\nDùng máy xịt cao áp tẩy sạch vi khuẩn mốc\nBôi mỡ bò bảo dưỡng trục quay, bạc đạn\nCân chỉnh giảm xóc chống rung lắc khi vắt",
+                        ButtonText = "Đặt Lịch Ngay",
+                        ButtonLink = "/dat-lich/sua-chua-ve-sinh-may-giat",
+                        SortOrder = 2,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new PricePlan
+                    {
+                        Title = "Sửa Chữa Tủ Lạnh",
+                        SubTitle = "Xử lý tủ không đông đá, hỏng bo mạch",
+                        Price = 250000,
+                        PriceUnit = "đ / lần khám",
+                        IsFeatured = false,
+                        Features = "Kiểm tra chuyên sâu bo mạch Inverter\nXử lý nghẹt gas, xì dàn lạnh, hư sensor\nThay thế sò lạnh, sò nóng chính hãng\nBảo hành linh kiện từ 6 - 12 tháng",
+                        ButtonText = "Đặt Lịch Ngay",
+                        ButtonLink = "/dat-lich/sua-chua-tu-lanh-inverter",
+                        SortOrder = 3,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    }
+                };
+
+                await context.PricePlans.AddRangeAsync(defaultPlans);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo đánh giá khách hàng mặc định (Reviews)
+            if (!await context.Reviews.AnyAsync())
+            {
+                var sampleReviews = new List<Review>
+                {
+                    new Review
+                    {
+                        CustomerName = "Chị Hoàng Yến",
+                        CustomerTitle = "Chị Hoàng Yến",
+                        Location = "Chung cư Sunrise City, Q.7",
+                        ServiceName = "Bảo dưỡng máy lạnh âm trần",
+                        Rating = 5,
+                        Comment = "Máy lạnh nhà mình bị chảy nước dữ dội, gọi thợ DMS chỉ 25 phút sau đã có mặt. Thợ thao tác rất gọn gàng, bọc bạt cẩn thận không để bẩn sàn gỗ. Giá cả rất hợp lý!",
+                        SortOrder = 1,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Review
+                    {
+                        CustomerName = "Anh Tuấn Minh",
+                        CustomerTitle = "Anh Tuấn Minh",
+                        Location = "Khu biệt thự Nam Long, Q.9",
+                        ServiceName = "Sửa tủ lạnh Inverter Hitachi",
+                        Rating = 5,
+                        Comment = "Tủ lạnh Inverter Hitachi nhà tôi không đông đá tưởng phải thay tủ mới. Anh kỹ thuật viên kiểm tra phát hiện lỗi cảm biến, thay linh kiện chính hãng và bảo hành 6 tháng. Quá tuyệt vời!",
+                        SortOrder = 2,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Review
+                    {
+                        CustomerName = "Bác Đức Thịnh",
+                        CustomerTitle = "Bác Đức Thịnh",
+                        Location = "Phường Cầu Giấy, Hà Nội",
+                        ServiceName = "Sửa chữa máy giặt lồng ngang",
+                        Rating = 5,
+                        Comment = "Máy giặt lồng ngang rung bần bật khi vắt, thợ đến thay đôi thụt nhún xịn chạy êm ru như lúc mới mua. Rất ấn tượng với quy trình phục vụ chuyên nghiệp của DMS.",
+                        SortOrder = 3,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Review
+                    {
+                        CustomerName = "Cô Mai Hương",
+                        CustomerTitle = "Cô Mai Hương",
+                        Location = "Khu đô thị Times City, Hà Nội",
+                        ServiceName = "Vệ sinh & nạp gas máy lạnh Daikin",
+                        Rating = 5,
+                        Comment = "Điều hòa bật 24 độ mà không mát, thợ đo áp suất gas kiểm tra kỹ lưỡng, báo giá minh bạch trước khi làm. Sau khi bảo dưỡng xong máy mát lạnh buốt sâu, rất hài lòng!",
+                        SortOrder = 4,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    }
+                };
+
+                await context.Reviews.AddRangeAsync(sampleReviews);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo các điểm nổi bật / cam kết dịch vụ mặc định (Features)
+            if (!await context.Features.AnyAsync())
+            {
+                var defaultFeatures = new List<Feature>
+                {
+                    new Feature
+                    {
+                        Title = "Phục Vụ Siêu Tốc",
+                        Description = "Hệ thống kỹ thuật viên phân bố tại tất cả quận huyện, có mặt nhanh sau 30 phút nhận yêu cầu.",
+                        Icon = "bi-clock",
+                        Color = "primary",
+                        SortOrder = 1,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Feature
+                    {
+                        Title = "Báo Giá Minh Bạch",
+                        Description = "Kiểm tra lỗi chi tiết, báo giá đúng theo quy định công ty trước khi làm. Tuyệt đối không phát sinh phụ phí.",
+                        Icon = "bi-shield-check",
+                        Color = "success",
+                        SortOrder = 2,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Feature
+                    {
+                        Title = "Thợ Giỏi Lành Nghề",
+                        Description = "Đội ngũ kỹ thuật viên kinh nghiệm trên 5 năm, được đào tạo bài bản về các dòng máy đời mới Inverter.",
+                        Icon = "bi-people",
+                        Color = "info",
+                        SortOrder = 3,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Feature
+                    {
+                        Title = "Bảo Hành Dài Hạn",
+                        Description = "Dán tem bảo hành và xuất phiếu rõ ràng từ 6 - 12 tháng sau khi sửa chữa. Hỗ trợ sự cố trong 24h.",
+                        Icon = "bi-award",
+                        Color = "warning",
+                        SortOrder = 4,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    }
+                };
+
+                await context.Features.AddRangeAsync(defaultFeatures);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo các chi nhánh / trạm kỹ thuật mặc định (Branches)
+            if (!await context.Branches.AnyAsync())
+            {
+                var defaultBranches = new List<Branch>
+                {
+                    new Branch
+                    {
+                        Name = "Quận 1, 3",
+                        Address = "45 Hai Bà Trưng, Phường Bến Nghé",
+                        SortOrder = 1,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Branch
+                    {
+                        Name = "Quận Bình Thạnh",
+                        Address = "88 Điện Biên Phủ, Phường 15",
+                        SortOrder = 2,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Branch
+                    {
+                        Name = "Quận Tân Bình",
+                        Address = "120 Cộng Hòa, Phường 12",
+                        SortOrder = 3,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Branch
+                    {
+                        Name = "TP. Thủ Đức",
+                        Address = "230 Võ Văn Ngân, Phường Bình Thọ",
+                        SortOrder = 4,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    },
+                    new Branch
+                    {
+                        Name = "Hà Nội",
+                        Address = "99 Nguyễn Trãi, Thanh Xuân, Hà Nội",
+                        SortOrder = 5,
+                        IsActive = true,
+                        Created = DateTime.UtcNow,
+                        CreatedBy = "System",
+                        IsDeleted = false
+                    }
+                };
+
+                await context.Branches.AddRangeAsync(defaultBranches);
+                await context.SaveChangesAsync();
+            }
+
+            // Khởi tạo các hãng đối tác / thương hiệu điện lạnh (BrandPartners)
+            if (!await context.BrandPartners.AnyAsync())
+            {
+                var defaultBrands = new List<BrandPartner>
+                {
+                    new BrandPartner { Name = "Daikin", LogoUrl = "/img/brands/daikin.svg", Description = "Chuyên sửa máy lạnh, nạp gas, thay bo mạch Daikin Inverter chính hãng", SortOrder = 1, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Panasonic", LogoUrl = "/img/brands/panasonic.svg", Description = "Sửa chữa máy lạnh, tủ lạnh Econavi, máy giặt Panasonic", SortOrder = 2, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Toshiba", LogoUrl = "/img/brands/toshiba.svg", Description = "Bảo dưỡng, vệ sinh, sửa chữa tủ lạnh và máy giặt Toshiba", SortOrder = 3, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "LG", LogoUrl = "/img/brands/lg.svg", Description = "Khắc phục triệt để mọi lỗi máy giặt & tủ lạnh LG Smart Inverter", SortOrder = 4, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Samsung", LogoUrl = "/img/brands/samsung.svg", Description = "Sửa tủ lạnh Side-by-Side, máy lạnh Digital Inverter Samsung", SortOrder = 5, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Electrolux", LogoUrl = "/img/brands/electrolux.svg", Description = "Chuyên bo mạch, thay chốt cửa, bơm nước máy giặt Electrolux", SortOrder = 6, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Aqua", LogoUrl = "/img/brands/aqua.svg", Description = "Sửa chữa tủ lạnh, máy giặt Aqua Sanyo đời mới", SortOrder = 7, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Casper", LogoUrl = "/img/brands/casper.svg", Description = "Sửa điều hòa Casper tiết kiệm điện, bảo hành dài hạn", SortOrder = 8, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Mitsubishi", LogoUrl = "/img/brands/mitsubishi.svg", Description = "Linh kiện máy lạnh Mitsubishi Electric chính hãng 100%", SortOrder = 9, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false },
+                    new BrandPartner { Name = "Sharp", LogoUrl = "/img/brands/sharp.svg", Description = "Sửa tủ lạnh Sharp J-Tech Inverter, máy lạnh lọc khí Plasmacluster", SortOrder = 10, IsActive = true, Created = DateTime.UtcNow, CreatedBy = "System", IsDeleted = false }
+                };
+
+                await context.BrandPartners.AddRangeAsync(defaultBrands);
                 await context.SaveChangesAsync();
             }
         }

@@ -203,6 +203,10 @@ function initRepairManagement() {
         const img = document.getElementById('repairFormImg')?.value?.trim();
         const description = document.getElementById('repairFormDescription')?.value?.trim();
         const content = document.getElementById('repairFormContent')?.value?.trim();
+        const priceVal = document.getElementById('repairFormPrice')?.value?.trim();
+        const price = priceVal ? parseFloat(priceVal) : null;
+        const discountPriceVal = document.getElementById('repairFormDiscountPrice')?.value?.trim();
+        const discountPrice = discountPriceVal ? parseFloat(discountPriceVal) : null;
 
         const payload = {
             id: repairId,
@@ -211,7 +215,9 @@ function initRepairManagement() {
             categoryId: categoryId > 0 ? categoryId : null,
             img: img,
             description: description,
-            content: content
+            content: content,
+            price: price,
+            discountPrice: discountPrice
         };
 
         try {
@@ -267,6 +273,8 @@ function initRepairManagement() {
                     document.getElementById('repairFormImg').value = repair.img || '';
                     document.getElementById('repairFormDescription').value = repair.description || '';
                     document.getElementById('repairFormContent').value = repair.content || '';
+                    document.getElementById('repairFormPrice').value = repair.price ?? '';
+                    document.getElementById('repairFormDiscountPrice').value = repair.discountPrice ?? '';
 
                     const modalEl = document.getElementById('repairModal');
                     if (modalEl && typeof bootstrap !== 'undefined') {
@@ -285,6 +293,8 @@ function initRepairManagement() {
         btnNewRepair.addEventListener('click', function () {
             repairForm.reset();
             document.getElementById('repairFormId').value = '';
+            document.getElementById('repairFormPrice').value = '';
+            document.getElementById('repairFormDiscountPrice').value = '';
             document.getElementById('repairModalLabel').textContent = 'Thêm Dịch Vụ Sửa Chữa Mới';
             const modalEl = document.getElementById('repairModal');
             if (modalEl && typeof bootstrap !== 'undefined') {

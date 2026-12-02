@@ -1,6 +1,6 @@
-@model IEnumerable<RepairBookingDto>
+﻿@model IEnumerable<RepairBookingDto>
 @{
-    ViewData["Title"] = "Báo Cáo Phân Tích Dịch Vụ (Area Admin)";
+    ViewData["Title"] = "Báo Cáo Phân Tích Dịch Vụ";
     var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
 
     int total = Model.Count();
@@ -16,7 +16,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <div>
         <h4 class="fw-bold mb-1">Báo Cáo Phân Tích Hiệu Suất</h4>
-        <p class="text-muted small mb-0">Theo dõi doanh thu ước tính và tỷ lệ hoàn thành (Area Admin &bull; Role: Admin)</p>
+        <p class="text-muted small mb-0">Theo dõi doanh thu ước tính và tỷ lệ hoàn thành</p>
     </div>
     <div class="badge bg-primary px-3 py-2 rounded-pill">
         <i class="bi bi-shield-check me-1"></i> Quyền Quản Trị Viên (Admin)

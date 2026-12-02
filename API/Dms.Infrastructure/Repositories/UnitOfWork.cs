@@ -1,4 +1,4 @@
-using Dms.Domain.Entities;
+﻿using Dms.Domain.Entities;
 using Dms.Domain.Interfaces;
 using Dms.Infrastructure.Persistence;
 
@@ -13,6 +13,11 @@ namespace Dms.Infrastructure.Repositories
         private IGenericRepository<Repair>? _repairs;
         private IGenericRepository<RepairBooking>? _repairBookings;
         private IGenericRepository<Slide>? _slides;
+        private IGenericRepository<Review>? _reviews;
+        private IGenericRepository<PricePlan>? _pricePlans;
+        private IGenericRepository<Feature>? _features;
+        private IGenericRepository<Branch>? _branches;
+        private IGenericRepository<BrandPartner>? _brandPartners;
 
         public UnitOfWork(ApplicationDbContext context)
         {
@@ -36,6 +41,21 @@ namespace Dms.Infrastructure.Repositories
 
         public IGenericRepository<Slide> Slides => 
             _slides ??= new GenericRepository<Slide>(_context);
+
+        public IGenericRepository<Review> Reviews => 
+            _reviews ??= new GenericRepository<Review>(_context);
+
+        public IGenericRepository<PricePlan> PricePlans => 
+            _pricePlans ??= new GenericRepository<PricePlan>(_context);
+
+        public IGenericRepository<Feature> Features => 
+            _features ??= new GenericRepository<Feature>(_context);
+
+        public IGenericRepository<Branch> Branches => 
+            _branches ??= new GenericRepository<Branch>(_context);
+
+        public IGenericRepository<BrandPartner> BrandPartners => 
+            _brandPartners ??= new GenericRepository<BrandPartner>(_context);
 
         public async Task<int> CompleteAsync()
         {

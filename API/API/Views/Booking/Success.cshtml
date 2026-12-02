@@ -1,7 +1,8 @@
 @model RepairBookingDto?
 @inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
-    ViewData["Title"] = "Đặt Lịch Thành Công - DMS Điện Lạnh";
+    var companyName = await SettingService.GetValueAsync(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+    ViewData["Title"] = $"Đặt Lịch Thành Công - {companyName}";
     var hotline = await SettingService.GetValueAsync(SystemSettingKeys.Hotline, "0909 123 456");
     var hotlineRaw = hotline.Replace(" ", "");
 }
@@ -18,7 +19,7 @@
 
                 <h2 class="fw-bold text-success mb-2">ĐẶT LỊCH THÀNH CÔNG!</h2>
                 <p class="text-secondary mb-4">
-                    Cảm ơn quý khách đã tin tưởng và lựa chọn dịch vụ của <strong>DMS Điện Lạnh</strong>.
+                    Cảm ơn quý khách đã tin tưởng và lựa chọn dịch vụ của <strong>@companyName</strong>.
                 </p>
 
                 <!-- Booking Summary Card -->
@@ -81,10 +82,10 @@
 
                 <!-- Action Buttons -->
                 <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+                    <a href="/" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
                         <i class="bi bi-house-door me-1"></i> Về Trang Chủ
                     </a>
-                    <a asp-controller="Repair" asp-action="Index" class="btn btn-light rounded-pill px-4 py-2 fw-semibold border">
+                    <a href="/dich-vu" class="btn btn-light rounded-pill px-4 py-2 fw-semibold border">
                         <i class="bi bi-grid me-1"></i> Xem Dịch Vụ Khác
                     </a>
                     <a href="tel:@hotlineRaw" class="btn btn-danger rounded-pill px-4 py-2 fw-semibold">
