@@ -23,6 +23,10 @@ namespace Dms.Infrastructure
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
+            services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
+            services.AddHostedService<QueuedBackgroundService>();
+            services.AddScoped<IBookingEmailSender, BookingEmailSender>();
+
             // Authentication Services
             services.AddScoped<ITokenService,TokenService>();
             services.AddScoped<IGoogleAuthService,GoogleAuthService>();

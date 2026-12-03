@@ -14,11 +14,13 @@ namespace Dms.Application.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IBackgroundTaskQueue _backgroundTaskQueue;
 
-        public RepairBookingService(IUnitOfWork unitOfWork, IMapper mapper)
+        public RepairBookingService(IUnitOfWork unitOfWork, IMapper mapper, IBackgroundTaskQueue backgroundTaskQueue)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _backgroundTaskQueue = backgroundTaskQueue;
         }
 
         public async Task<IEnumerable<RepairBookingDto>> GetAllAsync()
@@ -56,7 +58,11 @@ namespace Dms.Application.Services
             await _unitOfWork.RepairBookings.AddAsync(booking);
             await _unitOfWork.CompleteAsync();
 
-            return _mapper.Map<RepairBookingDto>(booking);
+            var createdBooking = _mapper.Map<RepairBookingDto>(booking);
+            await _backgroundTaskQueue.EnqueueAsync((serviceProvider, cancellationToken) =>
+                ((IBookingEmailSender)serviceProvider.GetService(typeof(IBookingEmailSender))!)
+                    .SendAsync(createdBooking, cancellationToken));
+            return createdBooking;
         }
 
         public async Task<RepairBookingDto?> UpdateStatusAsync(int id, string status)
