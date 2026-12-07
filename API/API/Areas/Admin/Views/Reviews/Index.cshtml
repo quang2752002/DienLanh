@@ -101,23 +101,16 @@
                 {
                     @foreach (var r in Model)
                     {
-                        var firstChar = !string.IsNullOrEmpty(r.CustomerName) ? r.CustomerName.Substring(0, 1).ToUpper() : "K";
+                        var avatarUrl = !string.IsNullOrWhiteSpace(r.AvatarUrl)
+                            ? r.AvatarUrl
+                            : $"https://randomuser.me/api/portraits/{(r.Id % 2 == 0 ? "men" : "women")}/{(r.Id * 7 % 99) + 1}.jpg";
                         <tr id="review-row-@r.Id">
                             <td class="text-center">
                                 <span class="badge bg-light text-dark border px-2 py-1 fs-6">@r.SortOrder</span>
                             </td>
                             <td>
                                 <div class="d-flex align-items-center gap-2">
-                                    @if (!string.IsNullOrEmpty(r.AvatarUrl))
-                                    {
-                                        <img src="@r.AvatarUrl" alt="@r.CustomerName" class="rounded-circle shadow-sm" style="width: 42px; height: 42px; object-fit: cover;" onerror="this.src='https://ui-avatars.com/api/?name=@r.CustomerName&background=0284c7&color=fff'" />
-                                    }
-                                    else
-                                    {
-                                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 42px; height: 42px; font-size: 1.1rem; flex-shrink: 0; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);">
-                                            @firstChar
-                                        </div>
-                                    }
+                                    <img src="@avatarUrl" alt="Ảnh đại diện @r.CustomerName" class="rounded-circle shadow-sm" style="width: 42px; height: 42px; object-fit: cover;" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=@Uri.EscapeDataString(r.CustomerName)&background=0284c7&color=fff'" />
                                     <div>
                                         <div class="fw-bold text-dark">@r.CustomerName</div>
                                         <small class="text-muted d-block"><i class="bi bi-geo-alt me-1 text-danger"></i>@(string.IsNullOrEmpty(r.Location) ? "Toàn quốc" : r.Location)</small>
@@ -231,8 +224,16 @@
                         </div>
 
                         <div class="col-md-8">
-                            <label class="form-label small fw-semibold">URL Ảnh đại diện khách hàng (Tùy chọn)</label>
-                            <input type="url" id="reviewAvatarUrl" class="form-control rounded-3" placeholder="https://images.unsplash.com/... (Để trống nếu dùng avatar ký tự đầu)" />
+                            <label class="form-label small fw-semibold">Tải ảnh đại diện lên</label>
+                            <input type="file" id="reviewAvatarFile" class="form-control rounded-3 mb-2" accept="image/jpeg,image/png,image/webp" onchange="previewReviewAvatarFile(this)" />
+                            <small class="text-muted d-block mb-2">Ảnh JPG, PNG hoặc WEBP, tối đa 5 MB. File lưu trong wwwroot/uploads/reviews; đường dẫn được lưu vào database.</small>
+                            <label class="form-label small fw-semibold">Hoặc dùng URL ảnh</label>
+                            <input type="url" id="reviewAvatarUrl" class="form-control rounded-3" placeholder="https://..." oninput="updateReviewAvatarPreview()" />
+                            <small class="text-muted">Để trống và không chọn file để dùng ảnh đại diện mẫu.</small>
+                            <div class="mt-2 d-flex align-items-center gap-2">
+                                <img id="reviewAvatarPreview" src="" alt="Xem trước ảnh khách hàng" class="rounded-circle border shadow-sm" style="width: 56px; height: 56px; object-fit: cover;" />
+                                <span class="small text-muted">Xem trước ảnh đại diện</span>
+                            </div>
                         </div>
 
                         <div class="col-md-4 d-flex align-items-center pt-3">
@@ -257,13 +258,23 @@
 @section Scripts {
     <script>
         const reviewModal = new bootstrap.Modal(document.getElementById('reviewModal'));
+        let reviewAvatarPreviewObjectUrl = null;
+
+        function releaseReviewAvatarPreview() {
+            if (reviewAvatarPreviewObjectUrl) {
+                URL.revokeObjectURL(reviewAvatarPreviewObjectUrl);
+                reviewAvatarPreviewObjectUrl = null;
+            }
+        }
 
         function openReviewModal() {
+            releaseReviewAvatarPreview();
             document.getElementById('reviewForm').reset();
             document.getElementById('reviewId').value = '0';
             document.getElementById('reviewSortOrder').value = '1';
             document.getElementById('reviewIsActive').checked = true;
             document.getElementById('reviewRating').value = '5';
+            updateReviewAvatarPreview();
             document.getElementById('reviewModalLabel').textContent = 'Thêm Đánh Giá Khách Hàng';
             reviewModal.show();
         }
@@ -281,6 +292,7 @@
                 document.getElementById('reviewRating').value = review.rating || 5;
                 document.getElementById('reviewComment').value = review.comment || '';
                 document.getElementById('reviewAvatarUrl').value = review.avatarUrl || '';
+                updateReviewAvatarPreview(review.id);
                 document.getElementById('reviewSortOrder').value = review.sortOrder || 1;
                 document.getElementById('reviewIsActive').checked = review.isActive;
 
@@ -289,6 +301,37 @@
             } catch (err) {
                 alert('Lỗi: ' + (err.message || 'Không thể tải chi tiết đánh giá.'));
             }
+        }
+
+        function updateReviewAvatarPreview(reviewId = 0) {
+            const avatarUrl = document.getElementById('reviewAvatarUrl').value.trim();
+            if (avatarUrl)
+                document.getElementById('reviewAvatarFile').value = '';
+            const customerName = document.getElementById('reviewCustomerName').value.trim() || 'Khách hàng';
+            const id = Number(reviewId || document.getElementById('reviewId').value || 1);
+            const sampleAvatar = `https://randomuser.me/api/portraits/${id % 2 === 0 ? 'men' : 'women'}/${(id * 7 % 99) + 1}.jpg`;
+            const preview = document.getElementById('reviewAvatarPreview');
+            releaseReviewAvatarPreview();
+            preview.onerror = () => {
+                preview.onerror = null;
+                preview.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(customerName)}&background=0284c7&color=fff`;
+            };
+            preview.src = avatarUrl || sampleAvatar;
+        }
+
+        function previewReviewAvatarFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) {
+                updateReviewAvatarPreview();
+                return;
+            }
+
+            document.getElementById('reviewAvatarUrl').value = '';
+            releaseReviewAvatarPreview();
+            reviewAvatarPreviewObjectUrl = URL.createObjectURL(file);
+            const preview = document.getElementById('reviewAvatarPreview');
+            preview.onerror = null;
+            preview.src = reviewAvatarPreviewObjectUrl;
         }
 
         async function saveReview(e) {
@@ -307,19 +350,23 @@
                 serviceName: document.getElementById('reviewServiceName').value.trim(),
                 rating: parseInt(document.getElementById('reviewRating').value || '5', 10),
                 comment: document.getElementById('reviewComment').value.trim(),
-                avatarUrl: document.getElementById('reviewAvatarUrl').value.trim() || null,
+                avatarUrl: document.getElementById('reviewAvatarUrl').value.trim(),
                 sortOrder: parseInt(document.getElementById('reviewSortOrder').value || '1', 10),
                 isActive: document.getElementById('reviewIsActive').checked
             };
 
             try {
-                const url = id > 0 ? `/api/reviews/${id}` : '/api/reviews';
+                const formData = new FormData();
+                Object.entries(payload).forEach(([key, value]) => formData.append(key, value == null ? '' : String(value)));
+                const avatarFile = document.getElementById('reviewAvatarFile').files[0];
+                if (avatarFile) formData.append('avatarFile', avatarFile);
+
+                const url = id > 0 ? `/api/reviews/${id}/with-avatar` : '/api/reviews/with-avatar';
                 const method = id > 0 ? 'PUT' : 'POST';
 
                 const res = await fetch(url, {
                     method: method,
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: formData
                 });
 
                 if (!res.ok) {
