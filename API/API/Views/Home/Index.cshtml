@@ -1,7 +1,7 @@
 ﻿@inject Dms.Application.Interfaces.ISystemSettingService SettingService
 @{
     var companyName = await SettingService.GetValueAsync(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
-    ViewData["Title"] = $"Trang Chủ - {companyName}";
+    ViewData["Title"] = "Điện Lạnh Hà Nội";
     var repairs = ViewBag.Repairs as IEnumerable<RepairDto> ?? Enumerable.Empty<RepairDto>();
     var categories = ViewBag.Categories as IEnumerable<CategoryDto> ?? Enumerable.Empty<CategoryDto>();
     var tips = ViewBag.Tips as IEnumerable<TipDto> ?? Enumerable.Empty<TipDto>();

@@ -1,4 +1,5 @@
 using Dms.Application.DTOs;
+using API.Services;
 using Dms.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -16,15 +17,17 @@ namespace API.Controllers
         private readonly IRepairBookingService _bookingService;
         private readonly IRepairService _repairService;
         private readonly ICategoryService _categoryService;
+        private readonly CustomerAccountService _customers;
 
         public BookingController(
             IRepairBookingService bookingService,
             IRepairService repairService,
-            ICategoryService categoryService)
+            ICategoryService categoryService, CustomerAccountService customers)
         {
             _bookingService = bookingService;
             _repairService = repairService;
             _categoryService = categoryService;
+            _customers = customers;
         }
 
         /// <summary>
@@ -137,10 +140,12 @@ namespace API.Controllers
             // Điền sẵn thông tin khách hàng nếu đã đăng nhập
             if (User.Identity?.IsAuthenticated == true)
             {
+                var customer = await _customers.GetCurrentAsync(User);
                 if (string.IsNullOrEmpty(ViewBag.CustomerName))
                 {
-                    ViewBag.CustomerName = User.FindFirst("FullName")?.Value ?? User.Identity.Name;
+                    ViewBag.CustomerName = customer?.FullName ?? User.FindFirst("FullName")?.Value ?? User.Identity.Name;
                 }
+                if (string.IsNullOrEmpty(ViewBag.PhoneNumber)) ViewBag.PhoneNumber = customer?.PhoneNumber ?? "";
             }
 
             return View();
@@ -169,6 +174,7 @@ namespace API.Controllers
 
             try
             {
+                dto.UserId = null;
                 if (User.Identity?.IsAuthenticated == true)
                 {
                     var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -186,6 +192,7 @@ namespace API.Controllers
                 dto.Status = "Pending";
 
                 var created = await _bookingService.CreateAsync(dto);
+                await _customers.SaveBookingProfileAsync(User, created);
                 return Redirect($"/dat-lich/thanh-cong/{created.Id}");
             }
             catch (Exception ex)

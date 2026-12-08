@@ -1,5 +1,6 @@
 using API.Middlewares;
 using Dms.Application;
+using Dms.Application.Interfaces;
 using Dms.Domain.Entities;
 using Dms.Infrastructure;
 using Dms.Infrastructure.Persistence;
@@ -27,6 +28,7 @@ var secretKey = jwtSettings["SecretKey"] ?? "SuperSecretKeyForDienLanhProject_20
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = "JWT_OR_COOKIE";
+    options.DefaultAuthenticateScheme = "JWT_OR_COOKIE";
     options.DefaultChallengeScheme = "JWT_OR_COOKIE";
 })
 .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
@@ -83,6 +85,7 @@ builder.Services.Configure<RouteOptions>(options =>
 
 // Kích hoạt MVC Controllers với Views
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<API.Services.CustomerAccountService>();
 
 var app = builder.Build();
 
@@ -134,6 +137,21 @@ using (var scope = app.Services.CreateScope())
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole<int>>>();
         
         await DbInitializer.SeedDataAsync(context, userManager, roleManager);
+
+        // Chuyển SMTP password từ biến môi trường/User Secrets vào SystemSettings lần đầu.
+        var smtpPassword = builder.Configuration["EmailSettings:Password"];
+        if (!string.IsNullOrWhiteSpace(smtpPassword))
+        {
+            var settingService = services.GetRequiredService<ISystemSettingService>();
+            var savedPassword = await settingService.GetValueAsync(Dms.Domain.Common.SystemSettingKeys.SmtpPassword);
+            if (string.IsNullOrWhiteSpace(savedPassword))
+            {
+                await settingService.SetValueAsync(
+                    Dms.Domain.Common.SystemSettingKeys.SmtpPassword,
+                    smtpPassword,
+                    "SMTP App Password dùng gửi email thông báo booking");
+            }
+        }
     }
     catch (Exception ex)
     {

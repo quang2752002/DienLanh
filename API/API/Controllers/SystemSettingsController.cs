@@ -5,6 +5,7 @@ using Dms.Domain.Common;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace API.Controllers
@@ -21,20 +22,24 @@ namespace API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var list = await _settingService.GetAllAsync();
+            var list = (await _settingService.GetAllAsync())
+                .Where(setting => setting.Key != SystemSettingKeys.SmtpPassword)
+                .ToList();
             var dict = await _settingService.GetAllSettingsDictionaryAsync();
+            dict.Remove(SystemSettingKeys.SmtpPassword);
             return Ok(new { list, dict });
         }
 
         [HttpGet("{key}")]
         public async Task<IActionResult> GetByKey(string key)
         {
-            var value = await _settingService.GetValueAsync(key);
             var item = await _settingService.GetByKeyAsync(key);
             if (item == null)
             {
                 return NotFound(new { message = $"Không tìm thấy cài đặt với key: {key}" });
             }
+            if (key == SystemSettingKeys.SmtpPassword)
+                item.Value = string.Empty;
             return Ok(item);
         }
 
@@ -48,6 +53,8 @@ namespace API.Controllers
             }
 
             var result = await _settingService.SetValueAsync(dto.Key, dto.Value, dto.Description);
+            if (dto.Key == SystemSettingKeys.SmtpPassword)
+                result.Value = string.Empty;
             return Ok(new { success = true, data = result });
         }
 

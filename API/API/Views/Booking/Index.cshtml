@@ -21,36 +21,41 @@
 <!-- Hero Banner Carousel -->
 <partial name="_HeroCarousel" />
 
-<!-- Page Header Banner -->
-<div class="bg-dark text-white py-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
-    <div class="container py-4">
-        <!-- Breadcrumb -->
+<!-- Booking Introduction -->
+<section class="booking-intro" aria-labelledby="bookingIntroTitle">
+    <div class="container">
         <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-3">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-white-50 text-decoration-none"><i class="bi bi-house-door me-1"></i>Trang chủ</a></li>
-                <li class="breadcrumb-item active text-white" aria-current="page">Đặt Lịch Sửa Chữa</li>
+            <ol class="breadcrumb booking-intro-breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i>Trang chủ</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Đặt lịch dịch vụ</li>
             </ol>
         </nav>
-        <div class="row align-items-center">
+        <div class="row align-items-center g-4 g-xl-5">
             <div class="col-lg-8">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold mb-3">
-                    <i class="bi bi-lightning-charge-fill me-1"></i> Phục Vụ Tận Nơi 24/7
+                <span class="booking-intro-badge">
+                    <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Phục vụ tận nơi 24/7
                 </span>
-                <h1 class="fw-bold display-6 mb-2">Đăng Ký Đặt Lịch Sửa Chữa & Bảo Dưỡng</h1>
-                <p class="text-white-50 fs-6 mb-0">Kỹ thuật viên có mặt sau 30 phút • Kiểm tra lỗi miễn phí • Báo giá công khai trước khi sửa</p>
+                <h1 id="bookingIntroTitle" class="booking-intro-title">Đặt lịch sửa chữa<br /><span>& bảo dưỡng điện lạnh</span></h1>
+                <p class="booking-intro-description">Để lại thông tin, chúng tôi sẽ liên hệ xác nhận và sắp xếp kỹ thuật viên đến tận nhà.</p>
+                <ul class="booking-intro-benefits list-unstyled mb-0">
+                    <li><i class="bi bi-clock" aria-hidden="true"></i>Có mặt sau 30 phút</li>
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i>Kiểm tra lỗi miễn phí</li>
+                    <li><i class="bi bi-receipt" aria-hidden="true"></i>Báo giá trước khi sửa</li>
+                </ul>
             </div>
-            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
-                <div class="d-inline-flex align-items-center gap-3 bg-white bg-opacity-10 px-4 py-3 rounded-4 backdrop-blur">
-                    <i class="bi bi-headset text-warning fs-1"></i>
-                    <div class="text-start">
-                        <small class="text-white-50 d-block">Tổng đài tiếp nhận khẩn cấp</small>
-                        <a href="tel:@hotlineRaw" class="text-white fw-bold fs-5 text-decoration-none">@hotline</a>
+            <div class="col-lg-4">
+                <a href="tel:@hotlineRaw" class="booking-intro-support">
+                    <span class="booking-intro-support-icon"><i class="bi bi-headset" aria-hidden="true"></i></span>
+                    <div>
+                        <span class="booking-intro-support-label">Cần hỗ trợ đặt lịch?</span>
+                        <strong class="booking-intro-support-phone">@hotline</strong>
+                        <span class="booking-intro-support-action">Gọi ngay để được tư vấn <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></span>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- Main Form Section -->
 <div class="container py-5">
@@ -83,6 +88,14 @@
 
                 <form asp-action="Index" method="post" id="pageBookingForm">
                     @Html.AntiForgeryToken()
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <p class="small text-secondary">Thông tin đã được điền từ tài khoản. Bạn có thể chỉnh sửa; họ tên và số điện thoại sẽ được ghi nhớ sau khi đặt lịch thành công.</p>
+                    }
+                    else
+                    {
+                        <p class="small"><a href="/dang-nhap?returnUrl=@Uri.EscapeDataString(Context.Request.Path + Context.Request.QueryString)">Đăng nhập bằng Google</a> để ghi nhớ thông tin cho lần đặt lịch sau.</p>
+                    }
 
                     <!-- Service Selection -->
                     <div class="mb-4">

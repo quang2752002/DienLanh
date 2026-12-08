@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Dms.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7bb6b3d3e456e3c9443e8368433915f84d12ee2b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76f5d6635716e9c5dc4925967a438aef2e2f5772")]
 [assembly: System.Reflection.AssemblyProductAttribute("Dms.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Dms.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

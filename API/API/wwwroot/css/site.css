@@ -20,9 +20,163 @@ body {
 }
 
 /* Header & Navbar */
+.site-navbar-account {
+    flex-shrink: 0;
+    margin-left: 0.75rem;
+}
+
+.customer-account-name {
+    max-width: 160px;
+}
+
+.customer-account-toggle {
+    color: #111111;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    padding: 0.2rem 0.625rem;
+    font-size: inherit;
+}
+
+.customer-account-toggle:hover,
+.customer-account-toggle:focus,
+.customer-account-toggle.show {
+    color: #111111;
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.customer-account-menu .dropdown-menu {
+    color: #111111;
+    background-color: #ffffff;
+}
+
+.customer-account-menu .dropdown-item {
+    color: #111111;
+}
+
+@media (max-width: 1399.98px) {
+    .site-navbar > .container-fluid {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 0 0.5rem;
+    }
+
+    .site-navbar .navbar-toggler {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .site-navbar .navbar-brand {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        margin-right: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .site-navbar-account {
+        grid-column: 3;
+        grid-row: 1;
+        margin-left: 0;
+        justify-self: end;
+    }
+
+    .site-navbar #navbarMain {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .site-navbar-actions {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+
+    .site-navbar-account .dropdown-menu-end {
+        right: 0;
+        left: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .site-navbar .navbar-brand {
+        font-size: 0.95rem;
+    }
+
+    .site-navbar .navbar-toggler {
+        padding: 0.2rem 0.4rem;
+    }
+
+    .site-navbar-account {
+        font-size: 0.8rem;
+    }
+
+    .site-navbar-account > .nav-link {
+        padding: 0.5rem 0 !important;
+    }
+
+    .site-navbar-account .customer-account-name {
+        display: none !important;
+    }
+
+    .site-navbar-account .customer-account-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        font-size: 1.25rem;
+    }
+
+    .site-navbar-account .customer-account-toggle::after {
+        display: none;
+    }
+
+    .site-navbar-account .customer-account-toggle > i {
+        margin-right: 0 !important;
+    }
+}
+
 .site-navbar {
     transition: all 0.3s ease;
     background-color: #ffffff !important;
+}
+
+.site-navbar .nav-link,
+.site-navbar-actions > a,
+.site-navbar .customer-account-toggle {
+    white-space: nowrap;
+}
+
+.site-navbar-actions {
+    flex-shrink: 0;
+}
+
+@media (min-width: 1400px) {
+    .site-navbar .navbar-nav {
+        align-items: center;
+    }
+
+    .site-navbar .nav-link {
+        padding-right: 0.625rem !important;
+        padding-left: 0.625rem !important;
+    }
+}
+
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+    .site-navbar {
+        font-size: 0.875rem;
+    }
+
+    .site-navbar .brand-text {
+        font-size: 1.2rem;
+    }
+
+    .site-navbar-actions .btn {
+        font-size: inherit;
+    }
 }
 
 .brand-text {
@@ -60,6 +214,160 @@ body {
 .hotline-pill:hover {
     transform: translateY(-2px);
     color: #ffffff !important;
+}
+
+/* Booking introduction */
+.booking-intro {
+    padding: 30px 0 44px;
+    background: linear-gradient(115deg, #f0f9ff 0%, #eaf6ff 55%, #f8fcff 100%);
+    border-bottom: 1px solid #dbeef9;
+}
+
+.booking-intro-breadcrumb {
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+}
+
+.booking-intro-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+}
+
+.booking-intro-breadcrumb a:hover {
+    color: #0369a1;
+}
+
+.booking-intro-breadcrumb .active {
+    color: #334155;
+}
+
+.booking-intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.booking-intro-title {
+    margin-bottom: 16px;
+    color: #0f172a;
+    font-size: clamp(1.75rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.booking-intro-title span {
+    color: #0284c7;
+}
+
+.booking-intro-description {
+    max-width: 570px;
+    margin-bottom: 22px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.booking-intro-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    color: #334155;
+    font-size: 0.875rem;
+}
+
+.booking-intro-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.booking-intro-benefits i {
+    color: #0284c7;
+}
+
+.booking-intro-support {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(3, 105, 161, 0.06);
+    text-decoration: none;
+}
+
+.booking-intro-support:hover {
+    border-color: #7dd3fc;
+    box-shadow: 0 10px 30px rgba(3, 105, 161, 0.12);
+}
+
+.booking-intro-support:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 3px;
+}
+
+.booking-intro-support-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 1.75rem;
+}
+
+.booking-intro-support-label,
+.booking-intro-support-phone,
+.booking-intro-support-action {
+    display: block;
+}
+
+.booking-intro-support-label {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+.booking-intro-support-phone {
+    margin: 4px 0 6px;
+    color: #0f172a;
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+.booking-intro-support-action {
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .booking-intro {
+        padding: 22px 0 28px;
+    }
+
+    .booking-intro-breadcrumb {
+        margin-bottom: 20px;
+    }
+
+    .booking-intro-support {
+        padding: 20px;
+    }
+
+    .booking-intro-benefits {
+        flex-direction: column;
+    }
 }
 
 /* Hero Image Banner Carousel */

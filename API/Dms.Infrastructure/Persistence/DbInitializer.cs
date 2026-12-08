@@ -490,6 +490,71 @@ namespace Dms.Infrastructure.Persistence
                 });
             }
 
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.SmtpHost))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.SmtpHost,
+                    Value = "smtp.gmail.com",
+                    Description = "Máy chủ SMTP gửi email",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.SmtpPort))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.SmtpPort,
+                    Value = "587",
+                    Description = "Cổng SMTP gửi email",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.SmtpEnableSsl))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.SmtpEnableSsl,
+                    Value = "true",
+                    Description = "Bật mã hóa SSL/TLS cho SMTP",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.SmtpFrom))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.SmtpFrom,
+                    Value = "quang2752002@gmail.com",
+                    Description = "Địa chỉ email gửi thông báo booking",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
+            if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.SmtpUsername))
+            {
+                settingsToAdd.Add(new SystemSetting
+                {
+                    Key = Dms.Domain.Common.SystemSettingKeys.SmtpUsername,
+                    Value = "quang2752002@gmail.com",
+                    Description = "Tên đăng nhập máy chủ SMTP",
+                    Created = DateTime.UtcNow,
+                    CreatedBy = "System",
+                    IsDeleted = false
+                });
+            }
+
             if (!existingSettings.Any(s => s.Key == Dms.Domain.Common.SystemSettingKeys.WorkingHours))
             {
                 settingsToAdd.Add(new SystemSetting

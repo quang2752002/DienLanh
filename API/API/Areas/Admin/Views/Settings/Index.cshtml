@@ -7,12 +7,18 @@
     var email = Model.GetValueOrDefault(SystemSettingKeys.Email, "hotro@dienlanhdms.com");
     var workingHours = Model.GetValueOrDefault(SystemSettingKeys.WorkingHours, "7h30 - 20h00 (Tất cả các ngày)");
     var companyName = Model.GetValueOrDefault(SystemSettingKeys.CompanyName, "DMS ĐIỆN LẠNH");
+    var smtpHost = Model.GetValueOrDefault(SystemSettingKeys.SmtpHost, "smtp.gmail.com");
+    var smtpPort = Model.GetValueOrDefault(SystemSettingKeys.SmtpPort, "587");
+    var smtpEnableSsl = bool.TryParse(Model.GetValueOrDefault(SystemSettingKeys.SmtpEnableSsl, "true"), out var parsedSmtpSsl) && parsedSmtpSsl;
+    var smtpFrom = Model.GetValueOrDefault(SystemSettingKeys.SmtpFrom, "quang2752002@gmail.com");
+    var smtpUsername = Model.GetValueOrDefault(SystemSettingKeys.SmtpUsername, "quang2752002@gmail.com");
+    var hasSmtpPassword = Model.TryGetValue(SystemSettingKeys.SmtpPassword, out var smtpPasswordValue) && !string.IsNullOrWhiteSpace(smtpPasswordValue);
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h4 class="fw-bold mb-1"><i class="bi bi-gear-fill text-primary me-2"></i>Cấu Hình Hệ Thống (SystemSetting)</h4>
-        <small class="text-secondary">Quản lý các thông tin liên hệ, hotline, Zalo, trụ sở và giờ làm việc được truy vấn qua các hằng số key <code>SystemSettingKeys</code></small>
+        <small class="text-secondary">Quản lý thông tin liên hệ và cấu hình SMTP bằng các key <code>SystemSettingKeys</code> trong bảng SystemSettings.</small>
     </div>
 </div>
 
@@ -79,6 +85,40 @@
                             <input type="text" name="settings[@SystemSettingKeys.Zalo]" class="form-control rounded-end-3" value="@zalo" placeholder="0909 123 456 hoặc https://zalo.me/..." required />
                         </div>
                         <small class="text-muted">Dùng cho nút icon Zalo cố định (tự tạo link zalo.me/...).</small>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mt-4 mb-3 pb-2 border-bottom text-dark">
+                    <i class="bi bi-envelope-at me-2 text-primary"></i>Cấu Hình Email Gửi Thông Báo
+                </h5>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">SMTP Host <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpHost</span></label>
+                        <input type="text" name="settings[@SystemSettingKeys.SmtpHost]" class="form-control rounded-3" value="@smtpHost" required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">SMTP Port <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpPort</span></label>
+                        <input type="number" name="settings[@SystemSettingKeys.SmtpPort]" class="form-control rounded-3" value="@smtpPort" min="1" max="65535" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email gửi <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpFrom</span></label>
+                        <input type="email" name="settings[@SystemSettingKeys.SmtpFrom]" class="form-control rounded-3" value="@smtpFrom" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">SMTP Username <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpUsername</span></label>
+                        <input type="text" name="settings[@SystemSettingKeys.SmtpUsername]" class="form-control rounded-3" value="@smtpUsername" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">SMTP Password / App Password <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpPassword</span></label>
+                        <input type="password" name="settings[@SystemSettingKeys.SmtpPassword]" class="form-control rounded-3" value="" placeholder="@(hasSmtpPassword ? "Đã lưu — nhập mã mới nếu muốn thay đổi" : "Nhập App Password")" autocomplete="new-password" />
+                        <small class="text-muted">Mật khẩu được lưu trong SystemSettings, không hiển thị lại trong form hoặc API đọc cấu hình. Để trống để giữ nguyên.</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Mã hóa SSL/TLS <span class="badge bg-light text-secondary border font-monospace ms-1">Key: @SystemSettingKeys.SmtpEnableSsl</span></label>
+                        <select name="settings[@SystemSettingKeys.SmtpEnableSsl]" class="form-select rounded-3">
+                            <option value="true" selected="@(smtpEnableSsl ? "selected" : null)">Bật</option>
+                            <option value="false" selected="@(!smtpEnableSsl ? "selected" : null)">Tắt</option>
+                        </select>
                     </div>
                 </div>
 
@@ -165,6 +205,12 @@
                     <li>SystemSettingKeys.Hotline</li>
                     <li>SystemSettingKeys.Zalo</li>
                     <li>SystemSettingKeys.Email</li>
+                    <li>SystemSettingKeys.SmtpHost</li>
+                    <li>SystemSettingKeys.SmtpPort</li>
+                    <li>SystemSettingKeys.SmtpEnableSsl</li>
+                    <li>SystemSettingKeys.SmtpFrom</li>
+                    <li>SystemSettingKeys.SmtpUsername</li>
+                    <li>SystemSettingKeys.SmtpPassword</li>
                     <li>SystemSettingKeys.WorkingHours</li>
                 </ul>
             </div>

@@ -18,18 +18,21 @@ namespace Dms.Infrastructure.Services
         {
             try
             {
+                var clientId = _configuration["Authentication:Google:ClientId"];
+                if (string.IsNullOrWhiteSpace(clientId) || string.IsNullOrWhiteSpace(idToken)) return null;
                 var settings = new GoogleJsonWebSignature.ValidationSettings()
                 {
-                    Audience = new List<string>() { _configuration["Authentication:Google:ClientId"]! }
+                    Audience = new List<string>() { clientId }
                 };
 
                 var payload = await GoogleJsonWebSignature.ValidateAsync(idToken, settings);
-                if (payload == null) return null;
+                if (payload == null || !payload.EmailVerified || string.IsNullOrWhiteSpace(payload.Subject) || string.IsNullOrWhiteSpace(payload.Email)) return null;
 
                 return new GoogleUserDto
                 {
+                    Subject = payload.Subject,
                     Email = payload.Email,
-                    Name = payload.Name,
+                    Name = payload.Name ?? payload.Email,
                     FirstName = payload.GivenName,
                     LastName = payload.FamilyName
                 };

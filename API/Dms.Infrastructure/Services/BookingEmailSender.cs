@@ -1,7 +1,6 @@
 using Dms.Application.DTOs;
 using Dms.Application.Interfaces;
 using Dms.Domain.Common;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Net.Mail;
@@ -13,16 +12,13 @@ namespace Dms.Infrastructure.Services
     public sealed class BookingEmailSender : IBookingEmailSender
     {
         private readonly ISystemSettingService _settings;
-        private readonly IConfiguration _configuration;
         private readonly ILogger<BookingEmailSender> _logger;
 
         public BookingEmailSender(
             ISystemSettingService settings,
-            IConfiguration configuration,
             ILogger<BookingEmailSender> logger)
         {
             _settings = settings;
-            _configuration = configuration;
             _logger = logger;
         }
 
@@ -35,12 +31,17 @@ namespace Dms.Infrastructure.Services
                 return;
             }
 
-            var smtp = _configuration.GetSection("EmailSettings");
-            var host = smtp["Host"];
-            var from = smtp["From"];
-            if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(from))
+            var host = await _settings.GetValueAsync(SystemSettingKeys.SmtpHost);
+            var from = await _settings.GetValueAsync(SystemSettingKeys.SmtpFrom);
+            var username = await _settings.GetValueAsync(SystemSettingKeys.SmtpUsername);
+            var password = await _settings.GetValueAsync(SystemSettingKeys.SmtpPassword);
+            var portValue = await _settings.GetValueAsync(SystemSettingKeys.SmtpPort, "587");
+            var enableSslValue = await _settings.GetValueAsync(SystemSettingKeys.SmtpEnableSsl, "true");
+
+            if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(from) ||
+                string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                _logger.LogWarning("Bỏ qua email booking {BookingId}: thiếu cấu hình EmailSettings:Host hoặc EmailSettings:From.", booking.Id);
+                _logger.LogWarning("Bỏ qua email booking {BookingId}: chưa cấu hình đầy đủ SMTP trong SystemSettings.", booking.Id);
                 return;
             }
 
@@ -57,16 +58,13 @@ namespace Dms.Infrastructure.Services
             });
 
             using var message = new MailMessage(from, recipient, $"Đăng ký dịch vụ mới #{booking.Id}", body);
-            using var client = new SmtpClient(host, int.TryParse(smtp["Port"], out var port) ? port : 587)
+            using var client = new SmtpClient(host, int.TryParse(portValue, out var port) ? port : 587)
             {
-                EnableSsl = bool.TryParse(smtp["EnableSsl"], out var enableSsl) ? enableSsl : true,
+                EnableSsl = bool.TryParse(enableSslValue, out var enableSsl) ? enableSsl : true,
                 DeliveryMethod = SmtpDeliveryMethod.Network
             };
 
-            var username = smtp["Username"];
-            var password = smtp["Password"];
-            if (!string.IsNullOrWhiteSpace(username))
-                client.Credentials = new System.Net.NetworkCredential(username, password ?? string.Empty);
+            client.Credentials = new System.Net.NetworkCredential(username, password);
 
             cancellationToken.ThrowIfCancellationRequested();
             await client.SendMailAsync(message);

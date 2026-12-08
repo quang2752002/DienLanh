@@ -28,6 +28,9 @@ namespace API.Areas.Admin.Controllers
         {
             if (settings != null && settings.Count > 0)
             {
+                if (settings.TryGetValue(SystemSettingKeys.SmtpPassword, out var smtpPassword) && string.IsNullOrWhiteSpace(smtpPassword))
+                    settings.Remove(SystemSettingKeys.SmtpPassword);
+
                 await _settingService.UpdateSettingsAsync(settings);
                 TempData["SuccessMessage"] = "Cập nhật thông tin cấu hình hệ thống thành công!";
             }

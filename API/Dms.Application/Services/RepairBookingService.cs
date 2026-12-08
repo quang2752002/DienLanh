@@ -32,7 +32,15 @@ namespace Dms.Application.Services
         public async Task<IEnumerable<RepairBookingDto>> GetByUserIdAsync(int userId)
         {
             var items = await _unitOfWork.RepairBookings.FindAsync(b => b.IsDeleted != true && b.UserId == userId);
-            return _mapper.Map<IEnumerable<RepairBookingDto>>(items.OrderByDescending(b => b.Created ?? DateTime.MinValue));
+            var bookings = _mapper.Map<List<RepairBookingDto>>(items.OrderByDescending(b => b.Created ?? DateTime.MinValue));
+            if (bookings.Count == 0) return bookings;
+
+            var repairIds = bookings.Select(b => b.RepairId).Distinct().ToList();
+            var repairs = await _unitOfWork.Repairs.FindAsync(r => repairIds.Contains(r.Id));
+            var repairNames = repairs.ToDictionary(r => r.Id, r => r.Name);
+            foreach (var booking in bookings)
+                booking.RepairName = repairNames.GetValueOrDefault(booking.RepairId);
+            return bookings;
         }
 
         public async Task<RepairBookingDto?> GetByIdAsync(int id)

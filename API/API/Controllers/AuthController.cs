@@ -1,4 +1,5 @@
 using Dms.Application.DTOs;
+using API.Services;
 using Dms.Application.Interfaces;
 using Dms.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -14,17 +15,19 @@ namespace API.Controllers
         private readonly ITokenService _tokenService;
         private readonly IGoogleAuthService _googleAuthService;
         private readonly IRecaptchaService _recaptchaService;
+        private readonly CustomerAccountService _customers;
 
         public AuthController(
             UserManager<ApplicationUser> userManager,
             ITokenService tokenService,
             IGoogleAuthService googleAuthService,
-            IRecaptchaService recaptchaService)
+            IRecaptchaService recaptchaService, CustomerAccountService customers)
         {
             _userManager = userManager;
             _tokenService = tokenService;
             _googleAuthService = googleAuthService;
             _recaptchaService = recaptchaService;
+            _customers = customers;
         }
 
         [HttpPost("login")]
@@ -57,36 +60,16 @@ namespace API.Controllers
         [HttpPost("google-login")]
         public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginRequestDto request)
         {
-            var googleUser = await _googleAuthService.VerifyGoogleTokenAsync(request.IdToken);
-            if (googleUser == null)
+            try
             {
-                return Unauthorized("Invalid Google Token.");
+                var user = await _customers.GetGoogleCustomerAsync(request.IdToken);
+                var authResponse = await _tokenService.CreateAuthResponse(user);
+                return Ok(authResponse);
             }
-
-            var user = await _userManager.FindByEmailAsync(googleUser.Email);
-            if (user == null)
+            catch (UnauthorizedAccessException ex)
             {
-                // Create user if not exists
-                user = new ApplicationUser
-                {
-                    UserName = googleUser.Email, // or some generated username
-                    Email = googleUser.Email,
-                    FullName = googleUser.Name,
-                    EmailConfirmed = true // Since they authenticated with Google
-                };
-
-                var createResult = await _userManager.CreateAsync(user);
-                if (!createResult.Succeeded)
-                {
-                    return BadRequest("Failed to create user.");
-                }
-
-                // Default role could be added here if needed
-                // await _userManager.AddToRoleAsync(user, "User");
+                return Unauthorized(new { message = ex.Message });
             }
-
-            var authResponse = await _tokenService.CreateAuthResponse(user);
-            return Ok(authResponse);
         }
 
         [HttpPost("refresh")]

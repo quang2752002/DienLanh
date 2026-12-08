@@ -1,4 +1,5 @@
 using Dms.Application.DTOs;
+using API.Services;
 using Dms.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,10 +14,12 @@ namespace API.Controllers
     public class RepairBookingsController : ControllerBase
     {
         private readonly IRepairBookingService _bookingService;
+        private readonly CustomerAccountService _customers;
 
-        public RepairBookingsController(IRepairBookingService bookingService)
+        public RepairBookingsController(IRepairBookingService bookingService, CustomerAccountService customers)
         {
             _bookingService = bookingService;
+            _customers = customers;
         }
 
         /// <summary>
@@ -72,7 +75,8 @@ namespace API.Controllers
             }
 
             // Tự động gán UserId nếu người dùng đã đăng nhập và chưa truyền UserId
-            if (!dto.UserId.HasValue && User.Identity?.IsAuthenticated == true)
+            dto.UserId = null;
+            if (User.Identity?.IsAuthenticated == true)
             {
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
                 if (int.TryParse(userIdClaim, out int loggedUserId))
@@ -82,6 +86,7 @@ namespace API.Controllers
             }
 
             var createdBooking = await _bookingService.CreateAsync(dto);
+            await _customers.SaveBookingProfileAsync(User, createdBooking);
             return CreatedAtAction(nameof(GetById), new { id = createdBooking.Id }, createdBooking);
         }
 
