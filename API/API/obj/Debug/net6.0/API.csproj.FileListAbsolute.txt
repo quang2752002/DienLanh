@@ -356,3 +356,12 @@ D:\Project\DienLanh\.codex-build\booking-intro\API.deps.json
 D:\Project\DienLanh\.codex-build\booking-intro\API.runtimeconfig.json
 D:\Project\DienLanh\.codex-build\booking-intro\API.dll
 D:\Project\DienLanh\.codex-build\booking-intro\API.pdb
+D:\Project\DienLanh\.codex-build\login-ui\appsettings.example.json
+D:\Project\DienLanh\.codex-build\login-ui\appsettings.json
+D:\Project\DienLanh\.codex-build\login-ui\API.staticwebassets.runtime.json
+D:\Project\DienLanh\.codex-build\login-ui\API.staticwebassets.endpoints.json
+D:\Project\DienLanh\.codex-build\login-ui\API.exe
+D:\Project\DienLanh\.codex-build\login-ui\API.deps.json
+D:\Project\DienLanh\.codex-build\login-ui\API.runtimeconfig.json
+D:\Project\DienLanh\.codex-build\login-ui\API.dll
+D:\Project\DienLanh\.codex-build\login-ui\API.pdb

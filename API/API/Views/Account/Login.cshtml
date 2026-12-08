@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Đăng Nhập - DMS Điện Lạnh";
+    ViewData["Title"] = "Đăng nhập - Điện Lạnh Hà Nội";
     Layout = null;
 }
 <!DOCTYPE html>
@@ -15,92 +15,84 @@
     <!-- SweetAlert2 -->
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet" />
 
-    <style>
-        body {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-        .login-card {
-            width: 100%;
-            max-width: 440px;
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-            overflow: hidden;
-        }
-        .login-header {
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-            padding: 35px 30px;
-            color: #ffffff;
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
 </head>
-<body>
-    <div class="p-3 w-100 d-flex justify-content-center">
-        <div class="login-card">
-            <div class="login-header">
-                <i class="bi bi-snow2 fs-1 mb-2 d-inline-block"></i>
-                <h4 class="fw-bold mb-1">DMS ĐIỆN LẠNH</h4>
-                <p class="mb-0 text-white-50 small">Đăng nhập để đặt lịch thuận tiện hơn</p>
+<body class="login-page">
+    <header class="login-topbar">
+        <a href="/" class="login-brand"><i class="bi bi-snow2" aria-hidden="true"></i><span>ĐIỆN LẠNH <strong>HÀ NỘI</strong></span></a>
+        <a href="/" class="login-home-link"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>Về trang chủ</span></a>
+    </header>
+    <main class="login-shell">
+        <aside class="login-intro" aria-label="Tiện ích tài khoản">
+            <span class="login-intro-badge"><i class="bi bi-house-check" aria-hidden="true"></i>Chăm sóc thiết bị, an tâm mỗi ngày</span>
+            <h2>Đặt lịch dễ dàng.<br /><span>Theo dõi thuận tiện.</span></h2>
+            <p>Mọi lịch hẹn sửa chữa và bảo dưỡng điện lạnh của bạn, cùng một nơi.</p>
+            <div class="login-appointment" aria-hidden="true">
+                <span class="login-appointment-icon"><i class="bi bi-calendar2-check"></i></span>
+                <div><strong>Lịch hẹn của bạn</strong><span>Sẵn sàng khi bạn cần</span></div>
+                <i class="bi bi-check-circle-fill login-appointment-check"></i>
             </div>
+            <ul class="login-benefits">
+                <li><i class="bi bi-person-check" aria-hidden="true"></i><span>Ghi nhớ thông tin, đặt lịch nhanh hơn</span></li>
+                <li><i class="bi bi-clock-history" aria-hidden="true"></i><span>Xem lại lịch sử dịch vụ bất cứ lúc nào</span></li>
+                <li><i class="bi bi-calendar-event" aria-hidden="true"></i><span>Theo dõi trạng thái từng lịch hẹn</span></li>
+            </ul>
+            <span class="login-intro-footer"><i class="bi bi-snow2" aria-hidden="true"></i>Đồng hành cùng ngôi nhà của bạn</span>
+        </aside>
+        <section class="login-form-panel" aria-labelledby="loginTitle">
+                <span class="login-eyebrow">TÀI KHOẢN CỦA BẠN</span>
+                <h1 id="loginTitle">Chào mừng trở lại</h1>
+                <p class="login-description">Đăng nhập để đặt lịch và quản lý dịch vụ của bạn.</p>
 
-            <div class="p-4 p-md-5">
-                <form id="ajaxLoginForm">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" id="returnUrl" value="@ViewBag.ReturnUrl" />
-                    
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold small text-secondary">Tên đăng nhập / Email</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
-                            <input type="text" class="form-control border-start-0" id="loginUsername" placeholder="Nhập tên đăng nhập" required autofocus />
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold small text-secondary">Mật khẩu</label>
-                        <div class="input-group">
-                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
-                            <input type="password" class="form-control border-start-0" id="loginPassword" placeholder="••••••••" required />
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100 py-2 rounded-3 fw-bold shadow-sm" id="btnLoginSubmit">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Đăng Nhập
-                    </button>
-
-                    <div class="text-center mt-4">
-                        <a href="/" class="small text-secondary text-decoration-none">
-                            <i class="bi bi-arrow-left me-1"></i> Quay về Trang chủ
-                        </a>
-                    </div>
-                </form>
-                <div class="border-top mt-4 pt-4">
-                    <p class="text-center text-secondary small">Đăng nhập Google dành cho khách hàng</p>
+                <div class="login-google-section">
                     @if (!string.IsNullOrWhiteSpace(ViewBag.GoogleClientId as string))
                     {
                         <div id="g_id_onload" data-client_id="@ViewBag.GoogleClientId"
                              data-callback="handleGoogleLogin" data-auto_prompt="false"
                              data-auto_select="false" data-button_auto_select="false"></div>
-                        @* Google không cá nhân hóa nút cỡ medium: không hiển thị tên/email trước khi đăng nhập. *@
-                        <div class="g_id_signin d-flex justify-content-center" data-type="standard" data-size="medium"
-                             data-width="280" data-theme="outline" data-text="signin_with" data-shape="rectangular" data-locale="vi"></div>
-                        <div id="googleLoginStatus" class="small text-secondary mt-2" role="status"></div>
+                        @* Cỡ medium giữ nút Google chung, không hiển thị sẵn tên/email. *@
+                        <div class="g_id_signin" data-type="standard" data-size="medium"
+                             data-width="230" data-theme="outline" data-text="signin_with" data-shape="rectangular" data-locale="vi"></div>
+                        <div id="googleLoginStatus" class="login-google-status" role="status" aria-live="polite"></div>
                     }
                     else
                     {
                         <button type="button" class="btn btn-outline-secondary w-100" disabled>Đăng nhập bằng Google</button>
-                        <p class="text-muted small mt-2">Đăng nhập Google đang được thiết lập.</p>
+                        <p class="small text-secondary mt-2 mb-0">Đăng nhập Google đang được thiết lập.</p>
                     }
                 </div>
-            </div>
-        </div>
-    </div>
+
+                <div class="login-divider"><span>hoặc dùng tài khoản đã đăng ký</span></div>
+                <form id="ajaxLoginForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="returnUrl" value="@ViewBag.ReturnUrl" />
+                    
+                    <div class="mb-3">
+                        <label for="loginUsername" class="form-label">Tên đăng nhập</label>
+                        <div class="login-input-wrap">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                            <input type="text" class="form-control" id="loginUsername" placeholder="Nhập tên đăng nhập của bạn" autocomplete="username" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="loginPassword" class="form-label">Mật khẩu</label>
+                        <div class="login-input-wrap login-password-wrap">
+                            <i class="bi bi-lock" aria-hidden="true"></i>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Nhập mật khẩu" autocomplete="current-password" required />
+                            <button type="button" id="toggleLoginPassword" class="login-password-toggle" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="loginPassword"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn login-submit w-100" id="btnLoginSubmit">
+                        Đăng nhập <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                    </button>
+
+                </form>
+                <div class="login-guest"><span>Bạn muốn đặt lịch ngay?</span><a href="/dat-lich">Tiếp tục không cần đăng nhập <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+        </section>
+    </main>
+    <footer class="login-page-footer">Điện lạnh Hà Nội · Sửa chữa & bảo dưỡng tận nhà</footer>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -108,6 +100,15 @@
     <script src="~/js/dms-api.js"></script>
 
     <script>
+        document.getElementById('toggleLoginPassword').addEventListener('click', function () {
+            const input = document.getElementById('loginPassword');
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            this.setAttribute('aria-pressed', String(show));
+            this.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+            this.innerHTML = `<i class="bi ${show ? 'bi-eye-slash' : 'bi-eye'}" aria-hidden="true"></i>`;
+        });
+
         document.getElementById('ajaxLoginForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
@@ -129,7 +130,7 @@
             } catch (err) {
                 DMS.notify.error('Đăng nhập thất bại', err.message || 'Tên đăng nhập hoặc mật khẩu không chính xác.');
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> Đăng Nhập';
+                submitBtn.innerHTML = 'Đăng nhập <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>';
             }
         });
 

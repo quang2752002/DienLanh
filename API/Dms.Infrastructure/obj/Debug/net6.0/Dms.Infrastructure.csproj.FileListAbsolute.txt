@@ -92,3 +92,7 @@ D:\Project\DienLanh\.codex-build\booking-intro\Dms.Infrastructure.deps.json
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Infrastructure.runtimeconfig.json
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Infrastructure.dll
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Infrastructure.pdb
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Infrastructure.deps.json
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Infrastructure.runtimeconfig.json
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Infrastructure.dll
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Infrastructure.pdb

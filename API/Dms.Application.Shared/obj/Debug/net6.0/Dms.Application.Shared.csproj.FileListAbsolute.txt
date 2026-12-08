@@ -55,3 +55,6 @@ D:\Project\DienLanh\.codex-build\mobile-header\Dms.Application.Shared.pdb
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.Shared.deps.json
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.Shared.dll
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.Shared.pdb
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.Shared.deps.json
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.Shared.dll
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.Shared.pdb

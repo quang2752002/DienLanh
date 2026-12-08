@@ -73,3 +73,6 @@ D:\Project\DienLanh\.codex-build\mobile-header\Dms.Application.pdb
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.deps.json
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.dll
 D:\Project\DienLanh\.codex-build\booking-intro\Dms.Application.pdb
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.deps.json
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.dll
+D:\Project\DienLanh\.codex-build\login-ui\Dms.Application.pdb
